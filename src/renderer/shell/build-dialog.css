@@ -1,0 +1,23 @@
+.lf-build { width: min(640px, 92vw); margin-top: 8vh; display: flex; flex-direction: column; background: var(--bg); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); font-family: var(--font); font-size: 13px; }
+.lf-build-head { padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--panel); font-weight: 600; }
+.lf-build-body { display: flex; min-height: 300px; }
+.lf-build-list { width: 160px; flex: none; display: flex; flex-direction: column; gap: 2px; padding: 8px; border-right: 1px solid var(--border); background: var(--panel); }
+.lf-build-list button { text-align: left; font: inherit; padding: 5px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--fg); }
+.lf-build-list button.on { background: var(--accent-soft); color: var(--accent); }
+.lf-build-list .lf-build-add { margin-top: 8px; color: var(--muted); }
+.lf-build-form { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; }
+.lf-build-form > label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+.lf-build-form input, .lf-build-form select { font: inherit; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); }
+.lf-build-row { display: flex; gap: 6px; }
+.lf-build-row input { flex: 1; }
+.lf-build-form fieldset { border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; color: var(--muted); }
+.lf-build-check { display: flex; align-items: center; gap: 6px; color: var(--fg); }
+.lf-build-muted { color: var(--muted); margin: 0; }
+.lf-build-foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); }
+.lf-build-status { flex: 1; color: var(--muted); }
+.lf-build-status.bad { color: var(--bad); }
+.lf-build button { font: inherit; padding: 4px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--card); color: var(--fg); }
+.lf-build button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.lf-build button:disabled { opacity: 0.5; }
+.lf-build .lf-build-list button { border: 0; }

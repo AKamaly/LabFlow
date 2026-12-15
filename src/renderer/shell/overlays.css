@@ -1,0 +1,43 @@
+/* Floating shell layers (I1, I6, I8). Tokens only. */
+.lf-palettes { position: fixed; top: 92px; inset-inline-end: 16px; bottom: 216px; display: flex; gap: 8px; z-index: 30; pointer-events: none; }
+.lf-palettes > * { pointer-events: auto; box-shadow: var(--shadow); }
+
+.lf-modal-backdrop, .lf-sheet-backdrop { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 16vh; background: color-mix(in srgb, var(--fg) 18%, transparent); }
+.lf-modal { min-width: 340px; max-width: 480px; background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 18px 18px 14px; }
+.lf-modal.wide { max-width: 640px; width: 640px; }
+.lf-modal-title { font-weight: 600; margin-bottom: 10px; }
+.lf-modal-text { white-space: pre-wrap; line-height: 1.45; margin-bottom: 12px; }
+.lf-modal-input { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel); color: var(--fg); margin-bottom: 12px; }
+.lf-modal-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+.lf-modal button, .lf-sheet-head button, .lf-recovery-list button { font: inherit; padding: 4px 14px; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--card); color: var(--fg); cursor: pointer; }
+.lf-modal button.primary, .lf-recovery-list button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.lf-recovery-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lf-recovery-list li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; }
+.lf-recovery-name { font-weight: 600; }
+.lf-recovery-meta { color: var(--subtle); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.lf-sheet-backdrop { padding-top: 6vh; }
+/* A question the user must answer (a shell prompt, a run dialog) sits above sheets and tool windows. */
+.lf-modal-backdrop.lf-modal-top { z-index: 100; }
+.lf-sheet { width: min(1100px, 92vw); height: 82vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.lf-sheet.git { width: min(720px, 92vw); }
+.lf-sheet > :last-child { flex: 1; min-height: 0; }
+.lf-sheet-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--panel); color: var(--muted); }
+
+.lf-panel-slot-live { height: 100%; min-height: 0; }
+.lf-runbar .lf-tool.on { background: var(--accent-soft); color: var(--accent); }
+.lf-runbar .lf-tool.paused { box-shadow: inset 0 0 0 1px var(--accent); }
+.lf-runbar .lf-tool:disabled { opacity: 0.4; cursor: default; }
+.lf-status.running { color: var(--accent); }
+.lf-log { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 12px; }
+.lf-log li { padding: 2px 4px; }
+.lf-log li.bad { color: var(--bad); }
+.lf-panel-toolbar { flex-wrap: wrap; }
+.lf-panel-toolbar button { white-space: nowrap; }
+.lf-sheet.tools { width: min(820px, 92vw); }
+.lf-sheet.packs { width: min(760px, 92vw); }

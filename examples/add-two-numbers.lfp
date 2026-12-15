@@ -1,0 +1,148 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-add-two-numbers",
+  "name": "Add Two Numbers",
+  "description": "Adds two numbers.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "a",
+        "kind": "numeric",
+        "role": "control",
+        "label": "A",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 2,
+        "props": {}
+      },
+      {
+        "id": "b",
+        "kind": "numeric",
+        "role": "control",
+        "label": "B",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 3,
+        "props": {}
+      },
+      {
+        "id": "sum",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Sum",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "a",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "a"
+        }
+      },
+      {
+        "id": "b",
+        "kind": "terminal",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "item": "b"
+        }
+      },
+      {
+        "id": "add",
+        "kind": "num.add",
+        "x": 240,
+        "y": 72,
+        "config": {}
+      },
+      {
+        "id": "sum",
+        "kind": "terminal",
+        "x": 440,
+        "y": 72,
+        "config": {
+          "item": "sum"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "a",
+          "port": "value"
+        },
+        "to": {
+          "node": "add",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "b",
+          "port": "value"
+        },
+        "to": {
+          "node": "add",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "add",
+          "port": "value"
+        },
+        "to": {
+          "node": "sum",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "a",
+      "b"
+    ],
+    "outputs": [
+      "sum"
+    ]
+  },
+  "icon": {
+    "text": "Add Two Numb",
+    "glyph": "none"
+  }
+}

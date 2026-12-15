@@ -1,0 +1,15 @@
+/* Dev-only stand-in for src/renderer/theme/tokens.css so the harness renders on its own.
+   The harness loads the real tokens.css after this file when it exists, and its values win. */
+:root {
+  --bg: #faf9f5; --panel: #ffffff; --card: #ffffff; --border: #e6e4dd; --fg: #282725; --muted: #5f5d58; --subtle: #6b6963;
+  --accent: #5e16a4; --accent-soft: #efe7f8; --ok: #2b6e43; --warn: #83560f; --bad: #a8372a; --grid: #ecebe6;
+  --wire-number: #2f5f9e; --wire-bool: #1f7a7a; --wire-string: #9a6a12; --wire-record: #4d5a6a; --wire-error: #8a8780; --wire-session: #5e16a4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151515; --panel: #1a1a19; --card: #20201f; --border: #2c2c2a; --fg: #f0efec; --muted: #c3c2b7; --subtle: #898781;
+    --accent: #c4b5fd; --accent-soft: #2a2540; --ok: #35b231; --warn: #db9300; --bad: #ec7e7e; --grid: #202020;
+    --wire-number: #7ea6e0; --wire-bool: #5cc8c8; --wire-string: #e2b55c; --wire-record: #9fb0c4; --wire-error: #b9b6ad; --wire-session: #c4b5fd;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }

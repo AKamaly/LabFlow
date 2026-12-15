@@ -1,0 +1,10 @@
+{
+  "id": "daq-labjack",
+  "name": "LabJack DAQ",
+  "version": "1.0.0",
+  "engineApi": 1,
+  "entry": "entry.ts",
+  "description": "Analog and digital I/O and hardware-timed scans on LabJack T4, T7 and T8 devices, through LabJack's LJM library. Needs LJM from LabJack's macOS installer. Includes a SIM device. Tested against a fake library only; not yet on real hardware.",
+  "author": "TestFlow Technologies Inc.",
+  "permissions": ["instruments", "native"]
+}

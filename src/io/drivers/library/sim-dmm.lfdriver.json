@@ -1,0 +1,12 @@
+{
+  "format": "labflow.driver",
+  "version": 1,
+  "class": "dmm",
+  "name": "LabFlow simulated DMM",
+  "match": { "idn": "^LabFlow,SIM-DMM," },
+  "ops": {
+    "configure.vdc": { "write": ["CONF:VOLT:DC {{range}}"] },
+    "configure.vdc.auto": { "write": ["CONF:VOLT:DC AUTO"] },
+    "read": { "query": "READ?", "parse": "number" }
+  }
+}

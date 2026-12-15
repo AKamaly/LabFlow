@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # The Mac: typecheck, every unit test, the production bundle. The Playwright e2e suites are not run here: they
+  # open Electron windows, and they have not been proven reliable on a hosted macOS runner yet (they run locally).
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  # Linux: the same unit tests on a third platform (paths, libc.so.6 for native calls, XDG data folders).
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  # Windows x64: unit tests, then the real packaged app. electron-builder stages the exact win32-x64 koffi build
+  # from the lockfile (scripts/before-pack.cjs) and refuses to finish without it (scripts/after-pack.cjs).
+  # e2e/packaged-win.spec.ts then launches dist/win-unpacked/LabFlow.exe and checks: the
+  # bundled files, first run, the system frame and menu bar, add-two-numbers, a subprogram in
+  # a subfolder, save with .bak, a file from the command line and from a second launch, native.call into msvcrt
+  # through koffi and the native host, and a standalone app built from the packaged folder.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Package the unpacked Windows folder (test build keeps the inspect fuse for Playwright)
+        run: npx electron-builder --config electron-builder.config.cjs --win --x64 --dir
+        env:
+          LF_TEST_BUILD: '1'
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Packaged smoke test
+        run: npx playwright test e2e/packaged-win.spec.ts
+        env:
+          LF_REQUIRE_PACKAGED: '1'
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-e2e
+          path: |
+            test-results/
+            e2e/screenshots/packaged-win-*.png
+          if-no-files-found: ignore

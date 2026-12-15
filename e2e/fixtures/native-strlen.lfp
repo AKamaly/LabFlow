@@ -1,0 +1,28 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "e2e-native-strlen",
+  "name": "Native Strlen",
+  "description": "Calls libc strlen through the native host, to prove koffi loads from app.asar.unpacked.",
+  "panel": {
+    "width": 400,
+    "height": 200,
+    "items": [
+      { "id": "len", "kind": "numeric", "role": "indicator", "label": "Length", "showLabel": true, "x": 40, "y": 40, "w": 112, "h": 28, "type": { "k": "f64" }, "value": 0, "props": {} }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      { "id": "s", "kind": "const", "x": 40, "y": 40, "config": { "type": { "k": "string" }, "value": "abcd" } },
+      { "id": "call", "kind": "native.call", "x": 200, "y": 40, "config": { "lib": "libc", "symbol": "strlen", "ret": "u32", "args": [{ "name": "s", "type": "cstr", "dir": "in" }] } },
+      { "id": "len", "kind": "terminal", "x": 400, "y": 40, "config": { "item": "len" } }
+    ],
+    "wires": [
+      { "id": "w1", "from": { "node": "s", "port": "value" }, "to": { "node": "call", "port": "s" } },
+      { "id": "w2", "from": { "node": "call", "port": "ret" }, "to": { "node": "len", "port": "value" } }
+    ],
+    "notes": []
+  },
+  "connector": { "inputs": [], "outputs": ["len"] },
+  "icon": { "text": "strlen", "glyph": "none" }
+}

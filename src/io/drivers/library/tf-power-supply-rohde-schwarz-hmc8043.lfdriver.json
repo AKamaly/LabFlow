@@ -1,0 +1,43 @@
+{
+  "format": "labflow.driver",
+  "version": 1,
+  "class": "psu",
+  "name": "Rohde & Schwarz HMC8043",
+  "source": "testflow-catalog:Power-Supply-Rohde---Schwarz-HMC8043",
+  "match": {
+    "idn": "^[^,]*,\\s*HMC8043(?![A-Z0-9])"
+  },
+  "ops": {
+    "set": {
+      "write": [
+        "APPLy {{volts}},{{amps}},OUT{{channel}}"
+      ]
+    },
+    "output.on": {
+      "write": [
+        "INSTrument:NSELect {{channel}}",
+        "OUTPut:CHANnel ON"
+      ]
+    },
+    "output.off": {
+      "write": [
+        "INSTrument:NSELect {{channel}}",
+        "OUTPut:CHANnel OFF"
+      ]
+    },
+    "measure.volts": {
+      "write": [
+        "INSTrument:NSELect {{channel}}"
+      ],
+      "query": "MEASure:VOLTage?",
+      "parse": "number"
+    },
+    "measure.amps": {
+      "write": [
+        "INSTrument:NSELect {{channel}}"
+      ],
+      "query": "MEASure:CURRent?",
+      "parse": "number"
+    }
+  }
+}

@@ -1,0 +1,202 @@
+/* Diagram look. Colours come from theme tokens only. */
+.lf-diagram { position: relative; width: 100%; height: 100%; background: var(--bg); }
+.lf-diagram:focus { outline: none; }
+.lf-diagram .react-flow {
+  --xy-background-color: var(--bg);
+  --xy-background-pattern-color: var(--grid);
+  --xy-edge-stroke: var(--subtle);
+  --xy-connectionline-stroke: var(--accent);
+  --xy-attribution-background-color: transparent;
+  --xy-selection-background-color: var(--accent-soft);
+  --xy-selection-border: 1px dashed var(--accent);
+  --xy-resize-background-color: var(--accent);
+  font-family: var(--font);
+  color: var(--fg);
+}
+.lf-diagram .react-flow__attribution { opacity: 0.5; font-size: 9px; }
+.lf-diagram .react-flow__attribution a { color: var(--subtle); }
+
+/* Wire colour families, used by ports, terminals and constants. */
+.wire-number { --wire: var(--wire-number); }
+.wire-bool { --wire: var(--wire-bool); }
+.wire-string { --wire: var(--wire-string); }
+.wire-record { --wire: var(--wire-record); }
+.wire-error { --wire: var(--wire-error); }
+.wire-session { --wire: var(--wire-session); }
+.wire-other { --wire: var(--wire-other); }
+
+/* Ports: 8x8 squares. */
+.react-flow .lf-port {
+  width: 8px; height: 8px; min-width: 8px; min-height: 8px;
+  border-radius: 0; border: 1px solid var(--panel); background: var(--wire);
+}
+.react-flow .lf-port.inner { width: 6px; height: 6px; min-width: 6px; min-height: 6px; transform: none; border: none; }
+/* Structure ports sit above the border squares so they can start and take wires. */
+.lf-structure .react-flow__handle { z-index: 3; }
+.react-flow .lf-structure .lf-bport { background: transparent; border-color: transparent; }
+.react-flow .lf-port.react-flow__handle-left { border-right: none; }
+
+/* Primitive node: 48x48 box, glyph, title below. */
+.lf-node { position: relative; width: 48px; }
+.lf-node-box {
+  width: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  background: var(--card); border: 1px solid var(--muted); border-radius: 4px;
+}
+.lf-glyph { font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--fg); }
+.lf-node-title {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px;
+  font-size: 10px; color: var(--muted); white-space: nowrap; pointer-events: none;
+}
+.lf-node.selected .lf-node-box { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.lf-node.has-error .lf-node-box { border-color: var(--bad); border-width: 2px; }
+.lf-node.unknown .lf-node-box { border-style: dashed; }
+
+/* Terminal: 64x28 pill. Controls get a heavier border than indicators. */
+.lf-terminal {
+  /* Wide enough for the whole label ("Numeric" and "Numeric 2" must read differently), up to a limit. */
+  width: max-content; min-width: 64px; max-width: 200px; height: 28px; box-sizing: border-box; border-radius: 14px; padding: 0 10px;
+  display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+  background: var(--card); border: 1px solid var(--wire);
+}
+.lf-terminal.is-control { border-width: 2px; }
+.lf-terminal.selected { box-shadow: 0 0 0 2px var(--accent-soft); outline: 1px solid var(--accent); }
+.lf-term-label { font-size: 10px; line-height: 11px; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-term-type { font-size: 8px; line-height: 10px; color: var(--wire); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Constant: inline-editable box. */
+.lf-const {
+  min-width: 36px; height: 24px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center;
+  background: var(--card); border: 1px solid var(--wire); border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; color: var(--wire);
+}
+.lf-const.selected { outline: 1px solid var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.lf-const-value { white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.lf-const-input {
+  width: 96px; font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--accent); border-radius: 2px; padding: 1px 3px;
+}
+
+/* Wires. */
+.lf-wire { fill: none; }
+.lf-coerce-dot { fill: var(--warn); stroke: var(--panel); stroke-width: 1px; }
+.react-flow__edge.selected .lf-wire { filter: drop-shadow(0 0 2px var(--accent)); }
+
+/* Structures: a 2 px --muted border; the body lets clicks through to the canvas. */
+.react-flow .react-flow__node.react-flow__node-lfStructure { pointer-events: none; }
+.lf-structure { position: relative; width: 100%; height: 100%; box-sizing: border-box; border: 2px solid var(--muted); border-radius: 3px; }
+.lf-structure.kind-loop-while, .lf-structure.kind-loop-for { border-radius: 6px; }
+.lf-structure.kind-sequence { border-style: double; border-width: 4px; }
+.lf-structure.selected { border-color: var(--accent); }
+.lf-structure.has-error { border-color: var(--bad); }
+.lf-structure > * { pointer-events: auto; }
+.lf-border { position: absolute; cursor: move; }
+.lf-border.top { top: -6px; left: 0; right: 0; height: 8px; }
+.lf-border.bottom { bottom: -6px; left: 0; right: 0; height: 8px; }
+.lf-border.left { left: -6px; top: 0; bottom: 0; width: 8px; }
+.lf-border.right { right: -6px; top: 0; bottom: 0; width: 8px; }
+
+.lf-border-port {
+  position: absolute; width: 10px; height: 10px; box-sizing: border-box; z-index: 2;
+  background: var(--wire, var(--muted)); border: 1px solid var(--panel);
+  font-size: 7px; line-height: 8px; text-align: center; color: var(--on-accent); font-family: var(--mono);
+}
+.lf-border-port.left { left: -6px; }
+.lf-border-port.right { right: -6px; }
+.lf-border-port.tunnel.mode-index { background: var(--card); color: var(--wire); border-color: var(--wire); font-size: 7px; letter-spacing: -1px; }
+.lf-border-port.tunnel.mode-last::after {
+  content: ''; position: absolute; left: 2px; right: 2px; bottom: 1px; height: 2px; background: var(--card);
+}
+.lf-border-port.shift { width: 10px; height: 12px; font-size: 8px; line-height: 11px; }
+.lf-border-port.select { background: var(--card); border-color: var(--muted); color: var(--fg); font-size: 8px; }
+
+.lf-pill {
+  position: absolute; min-width: 16px; height: 16px; box-sizing: border-box; padding: 0 4px; border-radius: 3px;
+  font-family: var(--mono); font-size: 10px; line-height: 14px; text-align: center;
+  background: var(--card); border: 1px solid var(--wire-number); color: var(--wire-number);
+}
+.lf-pill.count { left: 4px; top: 10px; }
+.lf-pill.iter { left: 6px; bottom: 9px; }
+.lf-pill.stop { right: 6px; bottom: 9px; border-color: var(--wire-bool); color: var(--bad); }
+.lf-pill.stop.continue { color: var(--ok); }
+
+.lf-case-header, .lf-seq-tabs {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 3;
+  display: flex; align-items: center; gap: 2px; height: 22px; padding: 0 2px;
+  background: var(--panel); border: 1px solid var(--muted); border-radius: 4px; font-size: 11px; white-space: nowrap;
+}
+.lf-seq-tabs { left: 8px; transform: none; }
+.lf-case-header button, .lf-seq-tabs button {
+  border: none; background: transparent; color: var(--muted); font-size: 10px; padding: 0 4px; height: 18px; border-radius: 3px; cursor: pointer;
+}
+.lf-case-header button:hover, .lf-seq-tabs button:hover { background: var(--accent-soft); color: var(--fg); }
+.lf-seq-tabs button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.lf-match { padding: 0 6px; color: var(--fg); min-width: 40px; text-align: center; cursor: text; }
+.lf-match-input { width: 100px; font: inherit; border: 1px solid var(--accent); background: var(--card); color: var(--fg); border-radius: 2px; }
+
+.react-flow .lf-resize-handle { width: 8px; height: 8px; border-radius: 1px; background: var(--accent); border: 1px solid var(--panel); }
+.react-flow .lf-resize-line { border-color: var(--accent); }
+
+/* Context menu. */
+.lf-menu {
+  position: fixed; z-index: 1000; min-width: 200px; padding: 4px; border-radius: 8px;
+  background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 13px;
+}
+.lf-menu-item {
+  display: flex; width: 100%; align-items: center; gap: 4px; padding: 4px 10px 4px 4px; border: none; border-radius: 4px;
+  background: transparent; color: var(--fg); text-align: left; font: inherit; cursor: default;
+}
+.lf-menu-item:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
+.lf-menu-item:disabled { color: var(--subtle); }
+.lf-menu-check { width: 16px; text-align: center; }
+.lf-menu-sep { height: 1px; margin: 4px 6px; background: var(--border); }
+
+/* Event structure: hatched border, timeout terminal at top left, header rows, event data on the inner left. */
+.lf-structure.kind-event { border-width: 5px; border-style: solid; border-image: repeating-linear-gradient(45deg, var(--warn) 0 3px, var(--panel) 3px 6px) 5; border-radius: 0; }
+.lf-structure.kind-event.selected { border-image: repeating-linear-gradient(45deg, var(--accent) 0 3px, var(--panel) 3px 6px) 5; }
+.lf-structure.kind-event.has-error { border-image: repeating-linear-gradient(45deg, var(--bad) 0 3px, var(--panel) 3px 6px) 5; }
+.lf-border-port.timeout { width: 14px; height: 14px; font-size: 10px; line-height: 14px; text-align: center; background: var(--panel); color: var(--fg); border: 1px solid var(--muted); border-radius: 3px; }
+.lf-event-header {
+  position: absolute; top: 2px; left: 22px; right: 6px; z-index: 3;
+  display: flex; align-items: flex-start; gap: 2px; padding: 2px;
+  background: var(--panel); border: 1px solid var(--muted); border-radius: 4px; font-size: 11px;
+}
+.lf-event-header button { border: none; background: transparent; color: var(--muted); font-size: 10px; padding: 0 4px; height: 16px; border-radius: 3px; cursor: pointer; }
+.lf-event-header button:hover { background: var(--accent-soft); color: var(--fg); }
+.lf-event-rows { flex: 1; min-width: 0; color: var(--fg); cursor: text; text-align: center; }
+.lf-event-index { float: left; color: var(--muted); }
+.lf-event-row { line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-event-data {
+  position: absolute; left: 0; width: 56px; height: 16px; box-sizing: border-box; padding: 0 4px;
+  font-size: 10px; line-height: 14px; color: var(--fg); background: var(--panel); border: 1px solid var(--muted); border-left: none;
+}
+.lf-ev-backdrop { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-start; justify-content: center; padding-top: 80px; background: color-mix(in srgb, var(--bg) 40%, transparent); }
+.lf-ev-dialog {
+  min-width: 280px; padding: 12px; background: var(--panel); color: var(--fg); border: 1px solid var(--muted); border-radius: 6px;
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--fg) 25%, transparent); font-size: 12px;
+}
+.lf-ev-dialog h3 { margin: 0 0 4px; font-size: 13px; }
+.lf-ev-muted { color: var(--muted); }
+.lf-ev-dialog ul { list-style: none; margin: 8px 0; padding: 0; }
+.lf-ev-dialog li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.lf-event-add { display: flex; gap: 4px; margin: 8px 0; }
+.lf-event-timeout { display: block; margin: 6px 0; }
+.lf-ev-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+/* In Place Element border pairs (shell integration 3): outlined squares, the index input as a small number square. */
+.lf-border-port.pair { width: 12px; height: 12px; background: var(--card); color: var(--wire); border: 1.5px solid var(--wire); font-size: 7px; line-height: 9px; letter-spacing: -1px; }
+.lf-border-port.pair.left { left: -7px; }
+.lf-border-port.pair.right { right: -7px; }
+.lf-border-port.pair-index { background: var(--card); color: var(--wire); border-color: var(--wire); }
+
+/* Keyboard focus and wire mode. */
+.lf-diagram:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.react-flow .lf-port.lf-port-kbd { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 6; }
+.react-flow__node.lf-wire-target > * { outline: 2px dashed var(--accent); outline-offset: 3px; }
+.lf-wire-bar {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 10; max-width: 80%;
+  padding: 6px 12px; border-radius: 6px; background: var(--panel); color: var(--fg); border: 1px solid var(--accent);
+  box-shadow: var(--shadow); font-size: 12px; pointer-events: none;
+}
+.lf-rename-input {
+  position: absolute; z-index: 10; width: 160px; font: inherit; font-size: 12px; padding: 2px 6px;
+  color: var(--fg); background: var(--panel); border: 1px solid var(--accent); border-radius: 4px;
+}
+.lf-flow-dot.still { animation: none; }

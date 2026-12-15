@@ -1,0 +1,11 @@
+{
+  "name": "Workers",
+  "description": "A main program that starts N workers in the background and collects their results from one queue.",
+  "params": [
+    {
+      "key": "name",
+      "label": "Project name",
+      "default": "Workers"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-produce-then-consume",
+  "name": "Produce Then Consume",
+  "description": "One loop produces a list and a second loop consumes it.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "made",
+        "kind": "array",
+        "role": "indicator",
+        "label": "Produced",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 200,
+        "h": 80,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      },
+      {
+        "id": "squares",
+        "kind": "array",
+        "role": "indicator",
+        "label": "Squares",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 200,
+        "h": 80,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      },
+      {
+        "id": "total",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Total",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "n",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 8
+        }
+      },
+      {
+        "id": "P",
+        "kind": "loop.for",
+        "x": 160,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "items",
+              "dir": "out",
+              "mode": "index"
+            }
+          ],
+          "shifts": []
+        },
+        "w": 300,
+        "h": 160,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "mul",
+                  "kind": "num.mul",
+                  "x": 80,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "k",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 140,
+                  "config": {
+                    "type": {
+                      "k": "f64"
+                    },
+                    "value": 0.5
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "i"
+                  },
+                  "to": {
+                    "node": "mul",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "k",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "mul",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "mul",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:items"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "loop.for",
+        "x": 520,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "items",
+              "dir": "in",
+              "mode": "index"
+            },
+            {
+              "id": "sq",
+              "dir": "out",
+              "mode": "index"
+            }
+          ],
+          "shifts": []
+        },
+        "w": 300,
+        "h": 160,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "sq",
+                  "kind": "num.mul",
+                  "x": 80,
+                  "y": 40,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:items"
+                  },
+                  "to": {
+                    "node": "sq",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:items"
+                  },
+                  "to": {
+                    "node": "sq",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "sq",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:sq"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "sum",
+        "kind": "arr.sum",
+        "x": 880,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "made",
+        "kind": "terminal",
+        "x": 160,
+        "y": 240,
+        "config": {
+          "item": "made"
+        }
+      },
+      {
+        "id": "squares",
+        "kind": "terminal",
+        "x": 520,
+        "y": 240,
+        "config": {
+          "item": "squares"
+        }
+      },
+      {
+        "id": "total",
+        "kind": "terminal",
+        "x": 1020,
+        "y": 40,
+        "config": {
+          "item": "total"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "P",
+          "port": "count"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "P",
+          "port": "tun:items"
+        },
+        "to": {
+          "node": "C",
+          "port": "tun:items"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "P",
+          "port": "tun:items"
+        },
+        "to": {
+          "node": "made",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "C",
+          "port": "tun:sq"
+        },
+        "to": {
+          "node": "squares",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "C",
+          "port": "tun:sq"
+        },
+        "to": {
+          "node": "sum",
+          "port": "arr"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "sum",
+          "port": "value"
+        },
+        "to": {
+          "node": "total",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "made",
+      "squares",
+      "total"
+    ]
+  },
+  "icon": {
+    "text": "Produce Then",
+    "glyph": "loop"
+  }
+}

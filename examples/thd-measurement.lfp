@@ -1,0 +1,269 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-thd-measurement",
+  "name": "THD Measurement",
+  "description": "Measures harmonic distortion.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "thdv",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "THD (%)",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "fund",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Fundamental (Hz)",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "amp2",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Amplitude",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "f",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 1000
+        }
+      },
+      {
+        "id": "amp",
+        "kind": "const",
+        "x": 40,
+        "y": 100,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 1
+        }
+      },
+      {
+        "id": "n",
+        "kind": "const",
+        "x": 40,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 4096
+        }
+      },
+      {
+        "id": "fs",
+        "kind": "const",
+        "x": 40,
+        "y": 220,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 65536
+        }
+      },
+      {
+        "id": "dt",
+        "kind": "const",
+        "x": 220,
+        "y": 300,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 0.0000152587890625
+        }
+      },
+      {
+        "id": "sin",
+        "kind": "sig.sine",
+        "x": 220,
+        "y": 80,
+        "config": {}
+      },
+      {
+        "id": "thd",
+        "kind": "dsp.thd",
+        "x": 400,
+        "y": 80,
+        "config": {}
+      },
+      {
+        "id": "thdv",
+        "kind": "terminal",
+        "x": 600,
+        "y": 40,
+        "config": {
+          "item": "thdv"
+        }
+      },
+      {
+        "id": "fund",
+        "kind": "terminal",
+        "x": 600,
+        "y": 100,
+        "config": {
+          "item": "fund"
+        }
+      },
+      {
+        "id": "amp2",
+        "kind": "terminal",
+        "x": 600,
+        "y": 160,
+        "config": {
+          "item": "amp2"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "f",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "freq"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "amp",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "amp"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "n"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "fs",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "fs"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "sin",
+          "port": "wave"
+        },
+        "to": {
+          "node": "thd",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "thd",
+          "port": "thd"
+        },
+        "to": {
+          "node": "thdv",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "thd",
+          "port": "fundamental"
+        },
+        "to": {
+          "node": "fund",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "thd",
+          "port": "amplitude"
+        },
+        "to": {
+          "node": "amp2",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "thdv",
+      "fund",
+      "amp2"
+    ]
+  },
+  "icon": {
+    "text": "THD Measurem",
+    "glyph": "wave"
+  }
+}

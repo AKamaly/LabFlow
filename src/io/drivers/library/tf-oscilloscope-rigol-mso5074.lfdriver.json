@@ -1,0 +1,40 @@
+{
+  "format": "labflow.driver",
+  "version": 1,
+  "class": "scope",
+  "name": "Rigol MSO5074",
+  "source": "testflow-catalog:Oscilloscope-Rigol-MSO5074",
+  "match": {
+    "idn": "^[^,]*,\\s*MSO5074(?![A-Z0-9])"
+  },
+  "ops": {
+    "configure": {
+      "write": [
+        ":CHANnel{{channel}}:SCALe {{vdiv}}",
+        ":CHANnel{{channel}}:COUPling {{coupling}}",
+        ":TIMebase:MAIN:SCALe {{timebase}}",
+        ":TRIGger:EDGE:LEVel {{trigger}}"
+      ],
+      "map": {
+        "coupling": {
+          "dc": "DC",
+          "ac": "AC",
+          "gnd": "GND"
+        }
+      }
+    },
+    "acquire": {
+      "write": [
+        ":WAVeform:SOURce CHANnel{{channel}}",
+        ":WAVeform:MODE NORMal",
+        ":WAVeform:FORMat ASCii"
+      ],
+      "query": ":WAVeform:DATA?",
+      "parse": "ieee488Block"
+    },
+    "acquire.dt": {
+      "query": ":WAVeform:XINCrement?",
+      "parse": "number"
+    }
+  }
+}

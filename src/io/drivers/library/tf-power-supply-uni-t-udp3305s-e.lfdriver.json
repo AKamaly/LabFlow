@@ -1,0 +1,35 @@
+{
+  "format": "labflow.driver",
+  "version": 1,
+  "class": "psu",
+  "name": "UNI-T UDP3305S-E",
+  "source": "testflow-catalog:Power-Supply-UNI-T-UDP3305S-E",
+  "match": {
+    "idn": "^[^,]*,\\s*UDP3305S-E(?![A-Z0-9])"
+  },
+  "ops": {
+    "set": {
+      "write": [
+        ":APPLy CH{{channel}}, {{volts}}, {{amps}}"
+      ]
+    },
+    "output.on": {
+      "write": [
+        ":OUTPut:STATe CH{{channel}}, ON"
+      ]
+    },
+    "output.off": {
+      "write": [
+        ":OUTPut:STATe CH{{channel}}, OFF"
+      ]
+    },
+    "measure.volts": {
+      "query": ":MEASure:VOLTage? CH{{channel}}",
+      "parse": "number"
+    },
+    "measure.amps": {
+      "query": ":MEASure:CURRent? CH{{channel}}",
+      "parse": "number"
+    }
+  }
+}

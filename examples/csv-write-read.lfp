@@ -1,0 +1,195 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-csv-write-read",
+  "name": "CSV Round Trip",
+  "description": "Writes a CSV row and reads it back.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "path",
+        "kind": "path",
+        "role": "control",
+        "label": "File",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 240,
+        "h": 28,
+        "type": {
+          "k": "path"
+        },
+        "value": "/tmp/labflow-example.csv",
+        "props": {
+          "mode": "save"
+        }
+      },
+      {
+        "id": "rows",
+        "kind": "table",
+        "role": "indicator",
+        "label": "Rows",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 240,
+        "h": 100,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "array",
+            "of": {
+              "k": "string"
+            }
+          }
+        },
+        "value": [],
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "path",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "path"
+        }
+      },
+      {
+        "id": "hdr",
+        "kind": "const",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "type": {
+            "k": "array",
+            "of": {
+              "k": "string"
+            }
+          },
+          "value": [
+            "time",
+            "volts"
+          ]
+        }
+      },
+      {
+        "id": "row",
+        "kind": "const",
+        "x": 40,
+        "y": 200,
+        "config": {
+          "type": {
+            "k": "array",
+            "of": {
+              "k": "string"
+            }
+          },
+          "value": [
+            "0",
+            "3.30"
+          ]
+        }
+      },
+      {
+        "id": "app",
+        "kind": "file.appendCsvRow",
+        "x": 260,
+        "y": 80,
+        "config": {}
+      },
+      {
+        "id": "rd",
+        "kind": "file.readCsv",
+        "x": 460,
+        "y": 80,
+        "config": {}
+      },
+      {
+        "id": "rows",
+        "kind": "terminal",
+        "x": 640,
+        "y": 80,
+        "config": {
+          "item": "rows"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "path",
+          "port": "value"
+        },
+        "to": {
+          "node": "app",
+          "port": "path"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "row",
+          "port": "value"
+        },
+        "to": {
+          "node": "app",
+          "port": "values"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "hdr",
+          "port": "value"
+        },
+        "to": {
+          "node": "app",
+          "port": "header"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "app",
+          "port": "path"
+        },
+        "to": {
+          "node": "rd",
+          "port": "path"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "rd",
+          "port": "rows"
+        },
+        "to": {
+          "node": "rows",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "path"
+    ],
+    "outputs": [
+      "rows"
+    ]
+  },
+  "icon": {
+    "text": "CSV Round Tr",
+    "glyph": "file"
+  }
+}

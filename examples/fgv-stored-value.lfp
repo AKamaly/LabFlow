@@ -1,0 +1,386 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-fgv-stored-value",
+  "name": "Stored Value",
+  "description": "A functional global: Set stores the value, Add adds to it, Get gives it back. Non-reentrant, so every call shares one stored value.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "action",
+        "kind": "enum",
+        "role": "control",
+        "label": "Action",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "enum",
+          "items": [
+            "Get",
+            "Set",
+            "Add"
+          ]
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "value",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Value",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "stored",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Stored",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "action",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "action"
+        }
+      },
+      {
+        "id": "value",
+        "kind": "terminal",
+        "x": 40,
+        "y": 140,
+        "config": {
+          "item": "value"
+        }
+      },
+      {
+        "id": "L",
+        "kind": "loop.while",
+        "x": 180,
+        "y": 20,
+        "config": {
+          "tunnels": [
+            {
+              "id": "a",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "v",
+              "dir": "in",
+              "mode": "value"
+            }
+          ],
+          "shifts": [
+            {
+              "id": "s",
+              "type": {
+                "k": "f64"
+              }
+            }
+          ],
+          "stopWhen": "true"
+        },
+        "w": 400,
+        "h": 240,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "stop",
+                  "kind": "const",
+                  "x": 300,
+                  "y": 170,
+                  "config": {
+                    "type": {
+                      "k": "bool"
+                    },
+                    "value": true
+                  }
+                },
+                {
+                  "id": "c",
+                  "kind": "case",
+                  "x": 40,
+                  "y": 30,
+                  "config": {
+                    "tunnels": [
+                      {
+                        "id": "v",
+                        "dir": "in",
+                        "mode": "value"
+                      },
+                      {
+                        "id": "old",
+                        "dir": "in",
+                        "mode": "value"
+                      },
+                      {
+                        "id": "o",
+                        "dir": "out",
+                        "mode": "value"
+                      }
+                    ],
+                    "shifts": []
+                  },
+                  "w": 220,
+                  "h": 140,
+                  "frames": [
+                    {
+                      "id": "f0",
+                      "match": [
+                        "Get"
+                      ],
+                      "diagram": {
+                        "nodes": [],
+                        "wires": [
+                          {
+                            "id": "w1",
+                            "from": {
+                              "node": "@in",
+                              "port": "tun:old"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:o"
+                            }
+                          }
+                        ],
+                        "notes": []
+                      }
+                    },
+                    {
+                      "id": "f1",
+                      "match": [
+                        "Set"
+                      ],
+                      "diagram": {
+                        "nodes": [],
+                        "wires": [
+                          {
+                            "id": "w1",
+                            "from": {
+                              "node": "@in",
+                              "port": "tun:v"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:o"
+                            }
+                          }
+                        ],
+                        "notes": []
+                      }
+                    },
+                    {
+                      "id": "f2",
+                      "match": [
+                        "Add"
+                      ],
+                      "diagram": {
+                        "nodes": [
+                          {
+                            "id": "add",
+                            "kind": "num.add",
+                            "x": 60,
+                            "y": 40,
+                            "config": {}
+                          }
+                        ],
+                        "wires": [
+                          {
+                            "id": "w1",
+                            "from": {
+                              "node": "@in",
+                              "port": "tun:old"
+                            },
+                            "to": {
+                              "node": "add",
+                              "port": "a"
+                            }
+                          },
+                          {
+                            "id": "w2",
+                            "from": {
+                              "node": "@in",
+                              "port": "tun:v"
+                            },
+                            "to": {
+                              "node": "add",
+                              "port": "b"
+                            }
+                          },
+                          {
+                            "id": "w3",
+                            "from": {
+                              "node": "add",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:o"
+                            }
+                          }
+                        ],
+                        "notes": []
+                      }
+                    }
+                  ]
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:a"
+                  },
+                  "to": {
+                    "node": "c",
+                    "port": "select"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:v"
+                  },
+                  "to": {
+                    "node": "c",
+                    "port": "tun:v"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "@in",
+                    "port": "sr:s"
+                  },
+                  "to": {
+                    "node": "c",
+                    "port": "tun:old"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "c",
+                    "port": "tun:o"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "sr:s"
+                  }
+                },
+                {
+                  "id": "w5",
+                  "from": {
+                    "node": "stop",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "stop"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "stored",
+        "kind": "terminal",
+        "x": 660,
+        "y": 120,
+        "config": {
+          "item": "stored"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "action",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:a"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "value",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:v"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "L",
+          "port": "sr:s"
+        },
+        "to": {
+          "node": "stored",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "action",
+      "value"
+    ],
+    "outputs": [
+      "stored"
+    ]
+  },
+  "icon": {
+    "text": "Stored Value",
+    "glyph": "gear"
+  },
+  "reentrancy": "nonReentrant"
+}

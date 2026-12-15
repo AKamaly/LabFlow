@@ -1,0 +1,54 @@
+/* Start screen, dock sizes, palettes clear of the panel toolbar, shortcuts sheet, print. Tokens only. */
+
+/* ---- Start screen ---- */
+.lf-start { width: min(760px, 92%); text-align: start; }
+.lf-start .lf-welcome-title, .lf-start .lf-welcome-text { text-align: center; }
+.lf-start .lf-welcome-actions { flex-wrap: wrap; }
+.lf-start-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; margin-top: 22px; }
+.lf-start h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); }
+.lf-start-recent ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.lf-start-recent button { width: 100%; display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 8px; text-align: start;
+  border: none; background: transparent; color: var(--fg); padding: 6px 8px; border-radius: 7px; cursor: pointer; font: inherit; }
+.lf-start-recent button:hover { background: var(--accent-soft); }
+.lf-start-name { font-weight: 500; white-space: nowrap; }
+.lf-start-tag { font-size: 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 4px; }
+.lf-start-folder { color: var(--subtle); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
+.lf-start-muted { color: var(--muted); margin: 6px 8px; }
+.lf-start-side { display: flex; flex-direction: column; gap: 8px; }
+.lf-start-tile { display: flex; flex-direction: column; gap: 2px; text-align: start; font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+button.lf-start-tile { cursor: pointer; }
+button.lf-start-tile:hover { border-color: var(--accent); }
+.lf-start-tile span { color: var(--muted); font-size: 12px; }
+.lf-start-steps ol { margin: 4px 0 6px; padding-inline-start: 18px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.lf-start-link { align-self: flex-start; border: none; background: none; padding: 0; color: var(--accent); cursor: pointer; font: inherit; font-size: 12px; }
+@media (max-width: 1100px) { .lf-start-grid { grid-template-columns: 1fr; } }
+
+/* ---- Dock sizes: an empty Errors dock folds to its tab strip ---- */
+.lf-center.bottom-min { grid-template-rows: 40px minmax(0, 1fr) auto; }
+.lf-bottom.collapsed .lf-bottom-tabs { border-bottom: none; }
+.lf-bottom-tabs button.lf-bottom-fold { font-size: 14px; padding: 0 8px; }
+.lf-bottom-note { color: var(--subtle); font-size: 12px; margin-inline-start: 8px; }
+
+/* ---- Floating palettes: below the run bar and the panel's layout toolbar, clear of the docks ---- */
+.lf-app .lf-palettes { top: max(128px, var(--lf-palette-floor, 0px)); }
+.lf-app.bottom-min .lf-palettes { bottom: 52px; }
+.lf-app.bottom-hidden .lf-palettes { bottom: 16px; }
+
+/* ---- Help > Keyboard Shortcuts ---- */
+.lf-shortcuts { display: flex; flex-direction: column; max-height: 72vh; }
+.lf-shortcuts-body { overflow: auto; flex: 1; columns: 2 260px; column-gap: 24px; margin-bottom: 12px; }
+.lf-shortcuts section { break-inside: avoid; margin-bottom: 10px; }
+.lf-shortcuts h4 { margin: 0 0 4px; font-size: 12px; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.04em; }
+.lf-shortcuts dl { margin: 0; }
+.lf-shortcut-row { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; font-size: 13px; }
+.lf-shortcut-row dt { color: var(--fg); }
+.lf-shortcut-row dd { margin: 0; color: var(--muted); white-space: nowrap; direction: ltr; }
+
+/* ---- File > Print to PDF: only the program's surface (diagram, panel or both) goes on the page ---- */
+@media print {
+  body * { visibility: hidden !important; }
+  .lf-surface, .lf-surface * { visibility: visible !important; }
+  .lf-surface { position: fixed !important; inset: 0 !important; }
+  .react-flow__attribution, .react-flow__controls, .react-flow__minimap, .lf-panel-toolbar { display: none !important; }
+}

@@ -1,0 +1,225 @@
+{
+ "about": "Primitive ids seen in the public set (public-vis/, see docs/interop/PUBLIC-RESULTS.md), named by us from the evidence in each line. 'label' evidence means a diagram node with this id carried that function name as its visible label in a public file; 'inferred' means reasoned from terminal types and neighbouring ids, and is weaker. LabVIEW is a trademark of National Instruments.",
+ "ids": {
+  "1050": {
+   "name": "Add",
+   "evidence": "inferred: two numeric inputs, one numeric output, id next to Subtract (1051), Multiply (1052) and Divide (1053); confirmed by run results in PUBLIC-RESULTS.md"
+  },
+  "1051": {
+   "name": "Subtract",
+   "evidence": "label: a node labelled with this name in 5 public file(s)"
+  },
+  "1052": {
+   "name": "Multiply",
+   "evidence": "label: a node labelled with this name in 4 public file(s)"
+  },
+  "1053": {
+   "name": "Divide",
+   "evidence": "inferred: two numeric inputs, one output that is floating point in 79 of 91 uses, id after Multiply (1052)"
+  },
+  "1056": {
+   "name": "Quotient & Remainder",
+   "evidence": "label: a node labelled with this name in 2 public file(s)"
+  },
+  "1057": {
+   "name": "Increment",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "1058": {
+   "name": "Decrement",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "1061": {
+   "name": "And",
+   "evidence": "label: a node labelled with this name in 5 public file(s)"
+  },
+  "1062": {
+   "name": "Or",
+   "evidence": "inferred: two boolean inputs, one boolean output, id after And (1061)"
+  },
+  "1063": {
+   "name": "Exclusive Or",
+   "evidence": "inferred: two integer inputs, one integer output, id after Or; used inside CRC loops"
+  },
+  "1064": {
+   "name": "Not",
+   "evidence": "inferred: one boolean input, one boolean output, id after Exclusive Or"
+  },
+  "1069": {
+   "name": "Negate",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "1081": {
+   "name": "Logical Shift",
+   "evidence": "label: a node labelled with this name in 12 public file(s)"
+  },
+  "1082": {
+   "name": "Rotate",
+   "evidence": "label: a node labelled with this name in 10 public file(s)"
+  },
+  "1102": {
+   "name": "Equal?",
+   "evidence": "label: a node labelled with this name in 3 public file(s)"
+  },
+  "1142": {
+   "name": "To Long Integer",
+   "evidence": "label: a node labelled with this name in 4 public file(s)"
+  },
+  "1143": {
+   "name": "To Unsigned Byte Integer",
+   "evidence": "inferred: one numeric input, output always u8 (33 of 33)"
+  },
+  "1144": {
+   "name": "To Unsigned Word Integer",
+   "evidence": "inferred: one numeric input, output u16 (18 of 18 scalar uses)"
+  },
+  "1145": {
+   "name": "To Unsigned Long Integer",
+   "evidence": "inferred: one numeric input, output u32 (22 of 22 scalar uses)"
+  },
+  "1147": {
+   "name": "To Double Precision Float",
+   "evidence": "inferred: one numeric input, output DBL (14 of 14 scalar uses)"
+  },
+  "1156": {
+   "name": "To Unsigned Quad Integer",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "1164": {
+   "name": "Flatten To String",
+   "evidence": "label: a node labelled with this name in 2 public file(s)"
+  },
+  "1166": {
+   "name": "Type Cast",
+   "evidence": "label: a node labelled with this name in 3 public file(s)"
+  },
+  "1187": {
+   "name": "Fract/Exp String To Number",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "1300": {
+   "name": "Tick Count (ms)",
+   "evidence": "inferred: no inputs, one u32 output (35 of 35)"
+  },
+  "1302": {
+   "name": "Wait (ms)",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "1419": {
+   "name": "Build Path",
+   "evidence": "label: a node labelled with this name in 1 public file(s) ('Adding the File Name to Path'); inputs path and string, output path (31 of 31)"
+  },
+  "1502": {
+   "name": "String Length",
+   "evidence": "inferred: one string input, one i32 output (105 of 109)"
+  },
+  "1503": {
+   "name": "String Subset",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "1511": {
+   "name": "Append True/False String",
+   "evidence": "label: a node labelled with this name in 2 public file(s)"
+  },
+  "1516": {
+   "name": "Select",
+   "evidence": "label: a node labelled with this name in 4 public file(s)"
+  },
+  "1535": {
+   "name": "Match Pattern",
+   "evidence": "inferred: string and regular expression in, three strings and an offset out"
+  },
+  "1539": {
+   "name": "Spreadsheet String To Array",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "1606": {
+   "name": "Rotate Left With Carry",
+   "evidence": "label: a node labelled with this name in 14 public file(s)"
+  },
+  "1607": {
+   "name": "Rotate Right With Carry",
+   "evidence": "label: a node labelled with this name in 8 public file(s)"
+  },
+  "1608": {
+   "name": "String To Byte Array",
+   "evidence": "label: a node labelled with this name in 2 public file(s)"
+  },
+  "1609": {
+   "name": "Byte Array To String",
+   "evidence": "label: a node labelled with this name in 2 public file(s)"
+  },
+  "1716": {
+   "name": "TCP Read",
+   "evidence": "label: a node labelled with this name in 7 public file(s)"
+  },
+  "1809": {
+   "name": "Array Size",
+   "evidence": "label: a node labelled with this name in 3 public file(s)"
+  },
+  "1925": {
+   "name": "VISA Read",
+   "evidence": "inferred: same terminal layout as VISA Write (1926) with a count in and a string out"
+  },
+  "1926": {
+   "name": "VISA Write",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "1993": {
+   "name": "VISA Lock",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "2458": {
+   "name": "Look In Map",
+   "evidence": "label: a node labelled with this name in 2 public file(s)"
+  },
+  "8003": {
+   "name": "Variant To Data",
+   "evidence": "inferred: inputs variant, a type and an error cluster, outputs a value and an error cluster, the value typed as the type input in the uses surveyed; the documented terminal list of Variant To Data"
+  },
+  "8052": {
+   "name": "Close File",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "8055": {
+   "name": "Create Folder",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "8073": {
+   "name": "Set File Position",
+   "evidence": "label: a node labelled with this name in 2 public file(s)"
+  },
+  "8201": {
+   "name": "To Variant",
+   "evidence": "inferred: one input of any type (string, variant, boolean and others across 55 uses), one variant output; id just before Flattened String To Variant (8202) and Variant To Flattened String (8203, label)"
+  },
+  "8203": {
+   "name": "Variant To Flattened String",
+   "evidence": "label: a node labelled with this name in 2 public file(s)"
+  },
+  "8204": {
+   "name": "Set Variant Attribute",
+   "evidence": "inferred: inputs variant, name text, a value of any type and an error cluster; outputs variant, a boolean and an error cluster in all 45 uses; the documented terminal list of Set Variant Attribute; id next to 8205 and 8206"
+  },
+  "8205": {
+   "name": "Get Variant Attribute",
+   "evidence": "inferred: inputs variant, name text, a default value and an error cluster; outputs variant, a boolean, a value of the default's type and an error cluster (or lists of names and values when the name is left unwired); the documented terminal list of Get Variant Attribute"
+  },
+  "8206": {
+   "name": "Delete Variant Attribute",
+   "evidence": "inferred: inputs variant, name text and an error cluster; outputs variant, a boolean and an error cluster in all 25 uses; the documented terminal list of Delete Variant Attribute"
+  },
+  "9104": {
+   "name": "Send Notification",
+   "evidence": "label: a node labelled with this name in 2 public file(s)"
+  },
+  "9105": {
+   "name": "Wait on Notification",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  },
+  "9111": {
+   "name": "Enqueue Element",
+   "evidence": "label: a node labelled with this name in 1 public file(s)"
+  }
+ }
+}

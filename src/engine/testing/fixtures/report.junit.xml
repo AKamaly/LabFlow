@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="LabFlow" tests="4" failures="1" errors="1" time="0.046">
+  <testsuite name="a.test.lfp" tests="1" failures="0" errors="0" skipped="0" time="0.012">
+    <testcase name="three" classname="a.test.lfp" time="0.000"/>
+  </testsuite>
+  <testsuite name="b &amp; c.test.lfp" tests="2" failures="1" errors="0" skipped="0" time="0.034">
+    <testcase name="volts &lt;5V&gt;" classname="b &amp; c.test.lfp" time="0.000">
+      <failure message="actual 1.05, expected 1, tolerance 0.01 (off by 0.05)">actual 1.05, expected 1, tolerance 0.01 (off by 0.05) (node n)</failure>
+    </testcase>
+    <testcase name="ok" classname="b &amp; c.test.lfp" time="0.000"/>
+  </testsuite>
+  <testsuite name="c.test.lfp" tests="1" failures="0" errors="1" skipped="0" time="0.000">
+    <testcase name="c.test.lfp" classname="c.test.lfp" time="0.000">
+      <error message="The test did not finish.">The test did not finish.</error>
+    </testcase>
+  </testsuite>
+</testsuites>

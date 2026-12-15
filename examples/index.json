@@ -1,0 +1,338 @@
+[
+  {
+    "path": "add-two-numbers.lfp",
+    "title": "Add two numbers",
+    "tags": [
+      "basics"
+    ],
+    "description": "Two number controls feed an Add node and the sum shows on an indicator. The smallest complete program."
+  },
+  {
+    "path": "temperature-convert.lfp",
+    "title": "Celsius to Fahrenheit",
+    "tags": [
+      "basics",
+      "math"
+    ],
+    "description": "Multiplies by 1.8 and adds 32. Shows constants on the diagram and a number indicator with a unit."
+  },
+  {
+    "path": "list-statistics.lfp",
+    "title": "List statistics",
+    "tags": [
+      "basics",
+      "lists",
+      "math"
+    ],
+    "description": "A constant list of readings goes through Sum, Mean, Standard Deviation and Min and Max."
+  },
+  {
+    "path": "for-loop-sum.lfp",
+    "title": "For Loop with a shift register",
+    "tags": [
+      "structures",
+      "loops"
+    ],
+    "description": "Adds 1 to N using a For Loop. The shift register carries the running total from one pass to the next."
+  },
+  {
+    "path": "while-until-limit.lfp",
+    "title": "While Loop until a limit",
+    "tags": [
+      "structures",
+      "loops"
+    ],
+    "description": "Counts up on every pass and stops when the count reaches the limit. Shows the stop condition and an input tunnel."
+  },
+  {
+    "path": "case-pass-fail.lfp",
+    "title": "Case: pass or fail",
+    "tags": [
+      "structures",
+      "case"
+    ],
+    "description": "A comparison picks which frame of a Case runs. Each frame writes its own verdict text to an output tunnel."
+  },
+  {
+    "path": "state-machine.lfp",
+    "title": "State machine",
+    "tags": [
+      "structures",
+      "patterns",
+      "case"
+    ],
+    "description": "A While Loop carries the current state in a shift register. A Case picks what to do and writes the next state, until the Done state stops the loop."
+  },
+  {
+    "path": "format-message.lfp",
+    "title": "Format a message",
+    "tags": [
+      "basics",
+      "text"
+    ],
+    "description": "Builds a sentence from a number using Format Text and joins it with a prefix."
+  },
+  {
+    "path": "csv-write-read.lfp",
+    "title": "Write and read a CSV file",
+    "tags": [
+      "files",
+      "data"
+    ],
+    "description": "Appends a header and a row to a CSV file, then reads the file back as a table of text."
+  },
+  {
+    "path": "dmm-chart.lfp",
+    "title": "Read a multimeter into a graph",
+    "tags": [
+      "instruments",
+      "simulated"
+    ],
+    "description": "Opens the simulated multimeter, takes 20 readings in a For Loop and plots them. Swap the resource text for a real address to use a real instrument."
+  },
+  {
+    "path": "psu-ramp-csv.lfp",
+    "title": "Ramp a power supply and log to CSV",
+    "tags": [
+      "instruments",
+      "simulated",
+      "files"
+    ],
+    "description": "Steps the simulated supply from 0 to 3.5 V, reads the voltage back at each step and appends each pair to a CSV file."
+  },
+  {
+    "path": "limit-report.lfp",
+    "title": "Limit check report",
+    "tags": [
+      "reports",
+      "instruments"
+    ],
+    "description": "Checks one measurement against its limits, adds it to a report with a verdict, and saves the report as HTML."
+  },
+  {
+    "path": "sine-statistics.lfp",
+    "title": "Sine wave and statistics",
+    "tags": [
+      "signals",
+      "graphs"
+    ],
+    "description": "Generates a 50 Hz sine wave, shows it on a graph and reports its mean, RMS and peak to peak."
+  },
+  {
+    "path": "fft-spectrum.lfp",
+    "title": "Spectrum of a tone",
+    "tags": [
+      "signals",
+      "graphs"
+    ],
+    "description": "Generates a 1 kHz tone and shows its FFT spectrum with a Hann window, next to the time trace."
+  },
+  {
+    "path": "thd-measurement.lfp",
+    "title": "Harmonic distortion of a tone",
+    "tags": [
+      "signals",
+      "analysis"
+    ],
+    "description": "Measures total harmonic distortion and the fundamental of a generated tone with the Harmonic Distortion node."
+  },
+  {
+    "path": "moving-average.lfp",
+    "title": "Smooth a noisy signal",
+    "tags": [
+      "signals",
+      "filters",
+      "graphs"
+    ],
+    "description": "A Moving Average smooths generated noise. Compare the raw and smoothed graphs, and change the window width in the node settings."
+  },
+  {
+    "path": "peak-finder.lfp",
+    "title": "Find peaks in a signal",
+    "tags": [
+      "signals",
+      "analysis"
+    ],
+    "description": "Finds the peaks of a sine wave above a threshold and reports how many there are and where."
+  },
+  {
+    "path": "pid-simulation.lfp",
+    "title": "PID control of a simulated plant",
+    "tags": [
+      "control",
+      "simulation",
+      "loops"
+    ],
+    "description": "A PID node drives a first order plant for 100 steps. The graph shows the response settling on the setpoint, with no hardware."
+  },
+  {
+    "path": "setpoint-ramp.lfp",
+    "title": "Setpoint ramp and rate limit",
+    "tags": [
+      "control",
+      "math"
+    ],
+    "description": "Ramps a setpoint toward a target at a fixed rate and limits how quickly a value may change."
+  },
+  {
+    "path": "data-log.lfp",
+    "title": "Write and read a data log",
+    "tags": [
+      "files",
+      "data"
+    ],
+    "description": "Writes a list of readings to a data log file, closes it, then reads the same channel back."
+  },
+  {
+    "path": "sqlite-database.lfp",
+    "title": "SQLite database",
+    "tags": [
+      "database",
+      "data"
+    ],
+    "description": "Creates a table in a SQLite file, inserts a row with bound parameters and reads the rows back."
+  },
+  {
+    "path": "excel-report.lfp",
+    "title": "Excel workbook report",
+    "tags": [
+      "reports",
+      "files"
+    ],
+    "description": "Opens a workbook, writes a header cell and a table of results, and saves it."
+  },
+  {
+    "path": "image-blobs.lfp",
+    "title": "Find blobs in an image",
+    "tags": [
+      "images",
+      "vision"
+    ],
+    "description": "Grabs a frame from the simulated camera, thresholds it and counts the bright blobs."
+  },
+  {
+    "path": "config-file.lfp",
+    "title": "Write a setting to a config file",
+    "tags": [
+      "files",
+      "data"
+    ],
+    "description": "Opens a config file, sets one value in a section, saves it and closes it. The session wire carries the order."
+  },
+  {
+    "path": "produce-then-consume.lfp",
+    "title": "Produce, then consume",
+    "tags": [
+      "structures",
+      "patterns",
+      "loops"
+    ],
+    "description": "One loop produces a list of values, and a second loop steps through that list. Two stages of a pipeline with no queue needed."
+  },
+  {
+    "path": "set-psu-voltage.lfp",
+    "title": "Set PSU Voltage",
+    "tags": [
+      "instruments",
+      "subprograms"
+    ],
+    "description": "A subprogram the LDO Vout sweep calls: sets the supply voltage and current limit and turns the output on (VOLT, CURR, OUTP ON)."
+  },
+  {
+    "path": "read-dmm-vout.lfp",
+    "title": "Read DMM Vout",
+    "tags": [
+      "instruments",
+      "subprograms"
+    ],
+    "description": "A subprogram the LDO Vout sweep calls: waits the settle time, then reads the DC voltage from the multimeter (MEAS:VOLT:DC?)."
+  },
+  {
+    "path": "ldo-vout-sweep.lfp",
+    "title": "LDO Vout sweep",
+    "tags": [
+      "instruments",
+      "simulated",
+      "subprograms",
+      "graphs"
+    ],
+    "description": "Steps a simulated supply from 3.6 V to 5.5 V in 0.1 V steps (0.5 A limit, 50 ms settle), reads Vout at each step and checks it stays within 3.234 V to 3.366 V. Shows Vout against Vin, the worst Vout, line regulation in mV and a PASS light. Calls Set PSU Voltage and Read DMM Vout."
+  },
+  {
+    "path": "event-structure.lfp",
+    "title": "Event Structure: a button and a timeout",
+    "tags": [
+      "structures",
+      "events",
+      "patterns"
+    ],
+    "description": "A While Loop waits in an Event Structure. Every 100 ms with no event the timeout frame counts a tick, and Ticks shows the count live. Press Stop, or reach the limit, and the loop ends."
+  },
+  {
+    "path": "queue-producer-consumer.lfp",
+    "title": "Producer and consumer with a queue",
+    "tags": [
+      "structures",
+      "patterns",
+      "queues",
+      "loops"
+    ],
+    "description": "A producer loop adds ten values to a queue while a consumer loop, running at the same time, takes them in order and sums them. The queue is closed at the end."
+  },
+  {
+    "path": "sensor-classes.lfp",
+    "title": "Classes: inheritance and a cast",
+    "tags": [
+      "classes",
+      "records"
+    ],
+    "description": "Makes a Thermocouple, a child of the Sensor class, sets its own and inherited fields, casts it to Sensor and computes offset + gain * 25."
+  },
+  {
+    "path": "fgv-stored-value.lfp",
+    "title": "Stored Value (functional global)",
+    "tags": [
+      "structures",
+      "subprograms",
+      "loops"
+    ],
+    "description": "The functional global that Functional global calls. Its shift register has nothing wired outside, so it keeps the value between calls. Set the program to Non-reentrant so all callers share it."
+  },
+  {
+    "path": "functional-global.lfp",
+    "title": "Functional global (action engine)",
+    "tags": [
+      "structures",
+      "subprograms",
+      "loops"
+    ],
+    "description": "Shares one value between call sites with a non-reentrant subprogram that keeps it in an uninitialized shift register. Stores 5, adds 2 three times (7, 9, 11) and reads 11 back."
+  },
+  {
+    "path": "tdms-log.lfp",
+    "title": "TDMS data log",
+    "tags": [
+      "files",
+      "signals"
+    ],
+    "description": "Writes a 50 Hz sine to a TDMS file as a waveform channel with properties, then reads it back and lists the groups."
+  },
+  {
+    "path": "xml-config.lfp",
+    "title": "XML station file",
+    "tags": [
+      "files",
+      "text"
+    ],
+    "description": "Parses an XML station file, queries a limit and an address with paths, and builds XML from a record."
+  },
+  {
+    "path": "report-graph.lfp",
+    "title": "Report with a graph",
+    "tags": [
+      "reports",
+      "signals"
+    ],
+    "description": "Measures the peak of a tone, checks it against limits and saves an HTML report with the waveform drawn as a graph."
+  }
+]

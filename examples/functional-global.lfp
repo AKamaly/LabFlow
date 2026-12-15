@@ -1,0 +1,404 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-functional-global",
+  "name": "Functional Global",
+  "description": "Stores 5, adds 2 three times and reads the result, through three different call sites of one functional global.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "adds",
+        "kind": "array",
+        "role": "indicator",
+        "label": "After each Add",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      },
+      {
+        "id": "final",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Final value",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "seq",
+        "kind": "sequence",
+        "x": 40,
+        "y": 30,
+        "config": {
+          "tunnels": [
+            {
+              "id": "adds",
+              "dir": "out",
+              "mode": "value"
+            },
+            {
+              "id": "final",
+              "dir": "out",
+              "mode": "value"
+            }
+          ],
+          "shifts": []
+        },
+        "w": 760,
+        "h": 300,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "seta",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 100,
+                  "config": {
+                    "type": {
+                      "k": "enum",
+                      "items": [
+                        "Get",
+                        "Set",
+                        "Add"
+                      ]
+                    },
+                    "value": 1
+                  }
+                },
+                {
+                  "id": "set",
+                  "kind": "sub",
+                  "x": 140,
+                  "y": 40,
+                  "config": {
+                    "path": "fgv-stored-value.lfp"
+                  }
+                },
+                {
+                  "id": "five",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 160,
+                  "config": {
+                    "type": {
+                      "k": "f64"
+                    },
+                    "value": 5
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "seta",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "set",
+                    "port": "in:action"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "five",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "set",
+                    "port": "in:value"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          },
+          {
+            "id": "f1",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "n",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 20,
+                  "config": {
+                    "type": {
+                      "k": "i32"
+                    },
+                    "value": 3
+                  }
+                },
+                {
+                  "id": "L",
+                  "kind": "loop.for",
+                  "x": 60,
+                  "y": 40,
+                  "config": {
+                    "tunnels": [
+                      {
+                        "id": "r",
+                        "dir": "out",
+                        "mode": "index"
+                      }
+                    ],
+                    "shifts": []
+                  },
+                  "w": 300,
+                  "h": 200,
+                  "frames": [
+                    {
+                      "id": "f0",
+                      "diagram": {
+                        "nodes": [
+                          {
+                            "id": "adda",
+                            "kind": "const",
+                            "x": 20,
+                            "y": 90,
+                            "config": {
+                              "type": {
+                                "k": "enum",
+                                "items": [
+                                  "Get",
+                                  "Set",
+                                  "Add"
+                                ]
+                              },
+                              "value": 2
+                            }
+                          },
+                          {
+                            "id": "add",
+                            "kind": "sub",
+                            "x": 140,
+                            "y": 30,
+                            "config": {
+                              "path": "fgv-stored-value.lfp"
+                            }
+                          },
+                          {
+                            "id": "two",
+                            "kind": "const",
+                            "x": 20,
+                            "y": 140,
+                            "config": {
+                              "type": {
+                                "k": "f64"
+                              },
+                              "value": 2
+                            }
+                          }
+                        ],
+                        "wires": [
+                          {
+                            "id": "w1",
+                            "from": {
+                              "node": "adda",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "add",
+                              "port": "in:action"
+                            }
+                          },
+                          {
+                            "id": "w2",
+                            "from": {
+                              "node": "two",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "add",
+                              "port": "in:value"
+                            }
+                          },
+                          {
+                            "id": "w3",
+                            "from": {
+                              "node": "add",
+                              "port": "out:stored"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:r"
+                            }
+                          }
+                        ],
+                        "notes": []
+                      }
+                    }
+                  ]
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "n",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "L",
+                    "port": "count"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "L",
+                    "port": "tun:r"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:adds"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          },
+          {
+            "id": "f2",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "geta",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 100,
+                  "config": {
+                    "type": {
+                      "k": "enum",
+                      "items": [
+                        "Get",
+                        "Set",
+                        "Add"
+                      ]
+                    },
+                    "value": 0
+                  }
+                },
+                {
+                  "id": "get",
+                  "kind": "sub",
+                  "x": 140,
+                  "y": 40,
+                  "config": {
+                    "path": "fgv-stored-value.lfp"
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "geta",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "get",
+                    "port": "in:action"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "get",
+                    "port": "out:stored"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:final"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "adds",
+        "kind": "terminal",
+        "x": 860,
+        "y": 80,
+        "config": {
+          "item": "adds"
+        }
+      },
+      {
+        "id": "final",
+        "kind": "terminal",
+        "x": 860,
+        "y": 200,
+        "config": {
+          "item": "final"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "seq",
+          "port": "tun:adds"
+        },
+        "to": {
+          "node": "adds",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "seq",
+          "port": "tun:final"
+        },
+        "to": {
+          "node": "final",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "adds",
+      "final"
+    ]
+  },
+  "icon": {
+    "text": "Functional G",
+    "glyph": "gear"
+  }
+}

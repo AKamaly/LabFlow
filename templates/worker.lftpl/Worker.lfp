@@ -1,0 +1,310 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "template-worker",
+  "name": "{{name}} worker",
+  "description": "One worker: reads the meter, scales the reading by its index and puts the result on the shared results queue.",
+  "panel": {
+    "width": 640,
+    "height": 480,
+    "items": [
+      {
+        "id": "index",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Worker index",
+        "showLabel": true,
+        "x": 32,
+        "y": 48,
+        "w": 160,
+        "h": 24,
+        "type": {
+          "k": "i32"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "value",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Value",
+        "showLabel": true,
+        "x": 320,
+        "y": 112,
+        "w": 160,
+        "h": 24,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "qname",
+        "kind": "const",
+        "x": 20,
+        "y": 20,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "results"
+        }
+      },
+      {
+        "id": "mkq",
+        "kind": "q.create",
+        "x": 120,
+        "y": 20,
+        "config": {
+          "type": {
+            "k": "f64"
+          }
+        }
+      },
+      {
+        "id": "res",
+        "kind": "const",
+        "x": 20,
+        "y": 100,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "DMM"
+        }
+      },
+      {
+        "id": "open",
+        "kind": "instr.open",
+        "x": 120,
+        "y": 100,
+        "config": {}
+      },
+      {
+        "id": "cmd",
+        "kind": "const",
+        "x": 120,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "MEAS:VOLT:DC?"
+        }
+      },
+      {
+        "id": "read",
+        "kind": "instr.queryNumber",
+        "x": 260,
+        "y": 100,
+        "config": {}
+      },
+      {
+        "id": "index",
+        "kind": "terminal",
+        "x": 260,
+        "y": 200,
+        "config": {
+          "item": "index"
+        }
+      },
+      {
+        "id": "one",
+        "kind": "num.inc",
+        "x": 360,
+        "y": 200,
+        "config": {}
+      },
+      {
+        "id": "scale",
+        "kind": "num.mul",
+        "x": 460,
+        "y": 120,
+        "config": {}
+      },
+      {
+        "id": "enq",
+        "kind": "q.enqueue",
+        "x": 580,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "release",
+        "kind": "q.release",
+        "x": 720,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "close",
+        "kind": "instr.close",
+        "x": 580,
+        "y": 160,
+        "config": {}
+      },
+      {
+        "id": "value",
+        "kind": "terminal",
+        "x": 720,
+        "y": 160,
+        "config": {
+          "item": "value"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "qname",
+          "port": "value"
+        },
+        "to": {
+          "node": "mkq",
+          "port": "name"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "res",
+          "port": "value"
+        },
+        "to": {
+          "node": "open",
+          "port": "resource"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "open",
+          "port": "session"
+        },
+        "to": {
+          "node": "read",
+          "port": "session"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "cmd",
+          "port": "value"
+        },
+        "to": {
+          "node": "read",
+          "port": "command"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "index",
+          "port": "value"
+        },
+        "to": {
+          "node": "one",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "read",
+          "port": "value"
+        },
+        "to": {
+          "node": "scale",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "one",
+          "port": "value"
+        },
+        "to": {
+          "node": "scale",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "mkq",
+          "port": "queue"
+        },
+        "to": {
+          "node": "enq",
+          "port": "queue"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "scale",
+          "port": "value"
+        },
+        "to": {
+          "node": "enq",
+          "port": "element"
+        }
+      },
+      {
+        "id": "w10",
+        "from": {
+          "node": "enq",
+          "port": "queueOut"
+        },
+        "to": {
+          "node": "release",
+          "port": "queue"
+        }
+      },
+      {
+        "id": "w11",
+        "from": {
+          "node": "read",
+          "port": "session"
+        },
+        "to": {
+          "node": "close",
+          "port": "session"
+        }
+      },
+      {
+        "id": "w12",
+        "from": {
+          "node": "scale",
+          "port": "value"
+        },
+        "to": {
+          "node": "value",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "index"
+    ],
+    "outputs": [
+      "value"
+    ]
+  },
+  "icon": {
+    "text": "{{name}}",
+    "glyph": "loop"
+  }
+}

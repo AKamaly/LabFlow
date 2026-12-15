@@ -1,0 +1,314 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-data-log",
+  "name": "Data Log",
+  "description": "Logs and reads back readings.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "path",
+        "kind": "path",
+        "role": "control",
+        "label": "Log file",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 240,
+        "h": 28,
+        "type": {
+          "k": "path"
+        },
+        "value": "/tmp/example.lflog",
+        "props": {
+          "mode": "save"
+        }
+      },
+      {
+        "id": "back",
+        "kind": "array",
+        "role": "indicator",
+        "label": "Values read back",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 200,
+        "h": 80,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "path",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "path"
+        }
+      },
+      {
+        "id": "S",
+        "kind": "sequence",
+        "x": 240,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "p",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "back",
+              "dir": "out",
+              "mode": "value"
+            }
+          ],
+          "shifts": []
+        },
+        "w": 560,
+        "h": 260,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "vals",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 120,
+                  "config": {
+                    "type": {
+                      "k": "array",
+                      "of": {
+                        "k": "f64"
+                      }
+                    },
+                    "value": [
+                      3.3,
+                      3.31,
+                      3.29,
+                      3.32
+                    ]
+                  }
+                },
+                {
+                  "id": "open",
+                  "kind": "log.open",
+                  "x": 60,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "wr",
+                  "kind": "log.write",
+                  "x": 220,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "close",
+                  "kind": "log.close",
+                  "x": 380,
+                  "y": 40,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:p"
+                  },
+                  "to": {
+                    "node": "open",
+                    "port": "path"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "open",
+                    "port": "ref"
+                  },
+                  "to": {
+                    "node": "wr",
+                    "port": "ref"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "vals",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "wr",
+                    "port": "values"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "wr",
+                    "port": "ref"
+                  },
+                  "to": {
+                    "node": "close",
+                    "port": "ref"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          },
+          {
+            "id": "f1",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "grp",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 120,
+                  "config": {
+                    "type": {
+                      "k": "string"
+                    },
+                    "value": "data"
+                  }
+                },
+                {
+                  "id": "chn",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 180,
+                  "config": {
+                    "type": {
+                      "k": "string"
+                    },
+                    "value": "value"
+                  }
+                },
+                {
+                  "id": "rd",
+                  "kind": "log.read",
+                  "x": 160,
+                  "y": 40,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:p"
+                  },
+                  "to": {
+                    "node": "rd",
+                    "port": "path"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "grp",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "rd",
+                    "port": "group"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "chn",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "rd",
+                    "port": "channel"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "rd",
+                    "port": "values"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:back"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "kind": "terminal",
+        "x": 900,
+        "y": 200,
+        "config": {
+          "item": "back"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "path",
+          "port": "value"
+        },
+        "to": {
+          "node": "S",
+          "port": "tun:p"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "S",
+          "port": "tun:back"
+        },
+        "to": {
+          "node": "back",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "path"
+    ],
+    "outputs": [
+      "back"
+    ]
+  },
+  "icon": {
+    "text": "Data Log",
+    "glyph": "file"
+  }
+}

@@ -1,0 +1,901 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "template-message-handler",
+  "name": "{{name}}",
+  "description": "A message handler: an event loop puts { msg, data } messages on a queue, and a handler loop takes them off and runs the frame for each msg. The Exit message stops both loops. Replace the command list with your own events.",
+  "panel": {
+    "width": 640,
+    "height": 480,
+    "items": [
+      {
+        "id": "commands",
+        "kind": "array",
+        "role": "control",
+        "label": "Commands",
+        "showLabel": true,
+        "x": 32,
+        "y": 48,
+        "w": 160,
+        "h": 24,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "string"
+          }
+        },
+        "value": [
+          "Init",
+          "Measure",
+          "Measure",
+          "Exit"
+        ],
+        "props": {}
+      },
+      {
+        "id": "reading",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Reading (V)",
+        "showLabel": true,
+        "x": 320,
+        "y": 112,
+        "w": 160,
+        "h": 24,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "handled",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Messages handled",
+        "showLabel": true,
+        "x": 320,
+        "y": 176,
+        "w": 160,
+        "h": 24,
+        "type": {
+          "k": "i32"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "mkq",
+        "kind": "q.create",
+        "x": 40,
+        "y": 200,
+        "config": {
+          "type": {
+            "fields": [
+              {
+                "name": "msg",
+                "type": {
+                  "k": "string"
+                }
+              },
+              {
+                "name": "data",
+                "type": {
+                  "k": "string"
+                }
+              }
+            ],
+            "k": "record"
+          }
+        }
+      },
+      {
+        "id": "commands",
+        "kind": "terminal",
+        "x": 40,
+        "y": 60,
+        "config": {
+          "item": "commands"
+        }
+      },
+      {
+        "id": "events",
+        "kind": "loop.while",
+        "x": 200,
+        "y": 40,
+        "w": 480,
+        "h": 260,
+        "label": "Event loop",
+        "config": {
+          "stopWhen": "true",
+          "tunnels": [
+            {
+              "dir": "in",
+              "id": "q"
+            },
+            {
+              "dir": "in",
+              "id": "cmds",
+              "mode": "index"
+            }
+          ]
+        },
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "empty",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 80,
+                  "config": {
+                    "type": {
+                      "k": "string"
+                    },
+                    "value": ""
+                  }
+                },
+                {
+                  "id": "bundle",
+                  "kind": "rec.bundle",
+                  "x": 120,
+                  "y": 40,
+                  "config": {
+                    "fields": [
+                      {
+                        "name": "msg",
+                        "type": {
+                          "k": "string"
+                        }
+                      },
+                      {
+                        "name": "data",
+                        "type": {
+                          "k": "string"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "enq",
+                  "kind": "q.enqueue",
+                  "x": 260,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "exit",
+                  "kind": "const",
+                  "x": 120,
+                  "y": 140,
+                  "config": {
+                    "type": {
+                      "k": "string"
+                    },
+                    "value": "Exit"
+                  }
+                },
+                {
+                  "id": "isExit",
+                  "kind": "cmp.eq",
+                  "x": 260,
+                  "y": 140,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:cmds"
+                  },
+                  "to": {
+                    "node": "bundle",
+                    "port": "msg"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "empty",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "bundle",
+                    "port": "data"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:q"
+                  },
+                  "to": {
+                    "node": "enq",
+                    "port": "queue"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "bundle",
+                    "port": "rec"
+                  },
+                  "to": {
+                    "node": "enq",
+                    "port": "element"
+                  }
+                },
+                {
+                  "id": "w5",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:cmds"
+                  },
+                  "to": {
+                    "node": "isExit",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w6",
+                  "from": {
+                    "node": "exit",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "isExit",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w7",
+                  "from": {
+                    "node": "isExit",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "stop"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "res",
+        "kind": "const",
+        "x": 40,
+        "y": 400,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "DMM"
+        }
+      },
+      {
+        "id": "open",
+        "kind": "instr.open",
+        "x": 100,
+        "y": 400,
+        "config": {}
+      },
+      {
+        "id": "handler",
+        "kind": "loop.while",
+        "x": 200,
+        "y": 340,
+        "w": 480,
+        "h": 260,
+        "label": "Message handler",
+        "config": {
+          "shifts": [
+            {
+              "id": "reading",
+              "type": {
+                "k": "f64"
+              }
+            }
+          ],
+          "stopWhen": "true",
+          "tunnels": [
+            {
+              "dir": "in",
+              "id": "q"
+            },
+            {
+              "dir": "in",
+              "id": "sess"
+            },
+            {
+              "dir": "out",
+              "id": "qOut",
+              "mode": "last"
+            },
+            {
+              "dir": "out",
+              "id": "sessOut",
+              "mode": "last"
+            },
+            {
+              "dir": "out",
+              "id": "n",
+              "mode": "last"
+            }
+          ]
+        },
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "deq",
+                  "kind": "q.dequeue",
+                  "x": 20,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "unb",
+                  "kind": "rec.unbundle",
+                  "x": 140,
+                  "y": 40,
+                  "config": {
+                    "names": [
+                      "msg"
+                    ]
+                  }
+                },
+                {
+                  "id": "sw",
+                  "kind": "case",
+                  "x": 260,
+                  "y": 20,
+                  "w": 480,
+                  "h": 260,
+                  "label": "Messages",
+                  "config": {
+                    "tunnels": [
+                      {
+                        "dir": "in",
+                        "id": "sess"
+                      },
+                      {
+                        "dir": "in",
+                        "id": "prev"
+                      },
+                      {
+                        "dir": "out",
+                        "id": "stop"
+                      },
+                      {
+                        "dir": "out",
+                        "id": "reading"
+                      }
+                    ]
+                  },
+                  "frames": [
+                    {
+                      "id": "init",
+                      "match": [
+                        "Init"
+                      ],
+                      "diagram": {
+                        "nodes": [
+                          {
+                            "id": "no",
+                            "kind": "const",
+                            "x": 20,
+                            "y": 20,
+                            "config": {
+                              "type": {
+                                "k": "bool"
+                              },
+                              "value": false
+                            }
+                          }
+                        ],
+                        "wires": [
+                          {
+                            "id": "w8",
+                            "from": {
+                              "node": "no",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:stop"
+                            }
+                          },
+                          {
+                            "id": "w9",
+                            "from": {
+                              "node": "@in",
+                              "port": "tun:prev"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:reading"
+                            }
+                          }
+                        ],
+                        "notes": []
+                      }
+                    },
+                    {
+                      "id": "measure",
+                      "match": [
+                        "Measure"
+                      ],
+                      "diagram": {
+                        "nodes": [
+                          {
+                            "id": "no",
+                            "kind": "const",
+                            "x": 20,
+                            "y": 20,
+                            "config": {
+                              "type": {
+                                "k": "bool"
+                              },
+                              "value": false
+                            }
+                          },
+                          {
+                            "id": "cmd",
+                            "kind": "const",
+                            "x": 20,
+                            "y": 60,
+                            "config": {
+                              "type": {
+                                "k": "string"
+                              },
+                              "value": "MEAS:VOLT:DC?"
+                            }
+                          },
+                          {
+                            "id": "read",
+                            "kind": "instr.queryNumber",
+                            "x": 160,
+                            "y": 40,
+                            "config": {}
+                          }
+                        ],
+                        "wires": [
+                          {
+                            "id": "w10",
+                            "from": {
+                              "node": "no",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:stop"
+                            }
+                          },
+                          {
+                            "id": "w11",
+                            "from": {
+                              "node": "@in",
+                              "port": "tun:sess"
+                            },
+                            "to": {
+                              "node": "read",
+                              "port": "session"
+                            }
+                          },
+                          {
+                            "id": "w12",
+                            "from": {
+                              "node": "cmd",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "read",
+                              "port": "command"
+                            }
+                          },
+                          {
+                            "id": "w13",
+                            "from": {
+                              "node": "read",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:reading"
+                            }
+                          }
+                        ],
+                        "notes": []
+                      }
+                    },
+                    {
+                      "id": "exit",
+                      "match": [
+                        "Exit"
+                      ],
+                      "diagram": {
+                        "nodes": [
+                          {
+                            "id": "yes",
+                            "kind": "const",
+                            "x": 20,
+                            "y": 20,
+                            "config": {
+                              "type": {
+                                "k": "bool"
+                              },
+                              "value": true
+                            }
+                          }
+                        ],
+                        "wires": [
+                          {
+                            "id": "w14",
+                            "from": {
+                              "node": "yes",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:stop"
+                            }
+                          },
+                          {
+                            "id": "w15",
+                            "from": {
+                              "node": "@in",
+                              "port": "tun:prev"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:reading"
+                            }
+                          }
+                        ],
+                        "notes": []
+                      }
+                    },
+                    {
+                      "id": "other",
+                      "isDefault": true,
+                      "diagram": {
+                        "nodes": [
+                          {
+                            "id": "no",
+                            "kind": "const",
+                            "x": 20,
+                            "y": 20,
+                            "config": {
+                              "type": {
+                                "k": "bool"
+                              },
+                              "value": false
+                            }
+                          }
+                        ],
+                        "wires": [
+                          {
+                            "id": "w16",
+                            "from": {
+                              "node": "no",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:stop"
+                            }
+                          },
+                          {
+                            "id": "w17",
+                            "from": {
+                              "node": "@in",
+                              "port": "tun:prev"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:reading"
+                            }
+                          }
+                        ],
+                        "notes": []
+                      }
+                    }
+                  ]
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w18",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:q"
+                  },
+                  "to": {
+                    "node": "deq",
+                    "port": "queue"
+                  }
+                },
+                {
+                  "id": "w19",
+                  "from": {
+                    "node": "deq",
+                    "port": "element"
+                  },
+                  "to": {
+                    "node": "unb",
+                    "port": "rec"
+                  }
+                },
+                {
+                  "id": "w20",
+                  "from": {
+                    "node": "unb",
+                    "port": "msg"
+                  },
+                  "to": {
+                    "node": "sw",
+                    "port": "select"
+                  }
+                },
+                {
+                  "id": "w21",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:sess"
+                  },
+                  "to": {
+                    "node": "sw",
+                    "port": "tun:sess"
+                  }
+                },
+                {
+                  "id": "w22",
+                  "from": {
+                    "node": "@in",
+                    "port": "sr:reading"
+                  },
+                  "to": {
+                    "node": "sw",
+                    "port": "tun:prev"
+                  }
+                },
+                {
+                  "id": "w23",
+                  "from": {
+                    "node": "sw",
+                    "port": "tun:stop"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "stop"
+                  }
+                },
+                {
+                  "id": "w24",
+                  "from": {
+                    "node": "sw",
+                    "port": "tun:reading"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "sr:reading"
+                  }
+                },
+                {
+                  "id": "w25",
+                  "from": {
+                    "node": "deq",
+                    "port": "queueOut"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:qOut"
+                  }
+                },
+                {
+                  "id": "w26",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:sess"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:sessOut"
+                  }
+                },
+                {
+                  "id": "w27",
+                  "from": {
+                    "node": "@in",
+                    "port": "i"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:n"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "release",
+        "kind": "q.release",
+        "x": 760,
+        "y": 340,
+        "config": {}
+      },
+      {
+        "id": "close",
+        "kind": "instr.close",
+        "x": 760,
+        "y": 420,
+        "config": {}
+      },
+      {
+        "id": "reading",
+        "kind": "terminal",
+        "x": 760,
+        "y": 500,
+        "config": {
+          "item": "reading"
+        }
+      },
+      {
+        "id": "count",
+        "kind": "num.inc",
+        "x": 760,
+        "y": 560,
+        "config": {}
+      },
+      {
+        "id": "handled",
+        "kind": "terminal",
+        "x": 860,
+        "y": 560,
+        "config": {
+          "item": "handled"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w28",
+        "from": {
+          "node": "mkq",
+          "port": "queue"
+        },
+        "to": {
+          "node": "events",
+          "port": "tun:q"
+        }
+      },
+      {
+        "id": "w29",
+        "from": {
+          "node": "commands",
+          "port": "value"
+        },
+        "to": {
+          "node": "events",
+          "port": "tun:cmds"
+        }
+      },
+      {
+        "id": "w30",
+        "from": {
+          "node": "mkq",
+          "port": "queue"
+        },
+        "to": {
+          "node": "handler",
+          "port": "tun:q"
+        }
+      },
+      {
+        "id": "w31",
+        "from": {
+          "node": "res",
+          "port": "value"
+        },
+        "to": {
+          "node": "open",
+          "port": "resource"
+        }
+      },
+      {
+        "id": "w32",
+        "from": {
+          "node": "open",
+          "port": "session"
+        },
+        "to": {
+          "node": "handler",
+          "port": "tun:sess"
+        }
+      },
+      {
+        "id": "w33",
+        "from": {
+          "node": "handler",
+          "port": "tun:qOut"
+        },
+        "to": {
+          "node": "release",
+          "port": "queue"
+        }
+      },
+      {
+        "id": "w34",
+        "from": {
+          "node": "handler",
+          "port": "tun:sessOut"
+        },
+        "to": {
+          "node": "close",
+          "port": "session"
+        }
+      },
+      {
+        "id": "w35",
+        "from": {
+          "node": "handler",
+          "port": "sr:reading"
+        },
+        "to": {
+          "node": "reading",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w36",
+        "from": {
+          "node": "handler",
+          "port": "tun:n"
+        },
+        "to": {
+          "node": "count",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w37",
+        "from": {
+          "node": "count",
+          "port": "value"
+        },
+        "to": {
+          "node": "handled",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": []
+  },
+  "icon": {
+    "text": "{{name}}",
+    "glyph": "loop"
+  }
+}

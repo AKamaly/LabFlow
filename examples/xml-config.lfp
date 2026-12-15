@@ -1,0 +1,459 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-xml-config",
+  "name": "XML Config",
+  "description": "Reads a limit from an XML station file and builds XML from a record.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "high",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Vout high limit",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 160,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "addr",
+        "kind": "text",
+        "role": "indicator",
+        "label": "DMM address",
+        "showLabel": true,
+        "x": 40,
+        "y": 100,
+        "w": 200,
+        "h": 28,
+        "type": {
+          "k": "string"
+        },
+        "value": "",
+        "props": {}
+      },
+      {
+        "id": "names",
+        "kind": "array",
+        "role": "indicator",
+        "label": "Limit names",
+        "showLabel": true,
+        "x": 40,
+        "y": 160,
+        "w": 200,
+        "h": 90,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "string"
+          }
+        },
+        "value": [],
+        "props": {}
+      },
+      {
+        "id": "xml",
+        "kind": "textArea",
+        "role": "indicator",
+        "label": "Built XML",
+        "showLabel": true,
+        "x": 280,
+        "y": 40,
+        "w": 360,
+        "h": 200,
+        "type": {
+          "k": "string"
+        },
+        "value": "",
+        "props": {}
+      },
+      {
+        "id": "err",
+        "kind": "errorBox",
+        "role": "indicator",
+        "label": "Error",
+        "showLabel": true,
+        "x": 280,
+        "y": 260,
+        "w": 220,
+        "h": 90,
+        "type": {
+          "k": "error"
+        },
+        "value": {
+          "status": false,
+          "code": 0,
+          "source": ""
+        },
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "text",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "<?xml version=\"1.0\"?>\n<station name=\"Bench A\">\n  <dmm addr=\"GPIB0::22\"><range>10</range></dmm>\n  <limits>\n    <limit name=\"Vout\" low=\"3.135\" high=\"3.465\"/>\n    <limit name=\"Iq\" low=\"0\" high=\"0.002\"/>\n  </limits>\n</station>\n"
+        }
+      },
+      {
+        "id": "parse",
+        "kind": "xml.parse",
+        "x": 220,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "p1",
+        "kind": "const",
+        "x": 220,
+        "y": 140,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "/station/limits/limit[@name='Vout']/@high"
+        }
+      },
+      {
+        "id": "p2",
+        "kind": "const",
+        "x": 220,
+        "y": 200,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "//dmm/@addr"
+        }
+      },
+      {
+        "id": "p3",
+        "kind": "const",
+        "x": 220,
+        "y": 260,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "/station/limits/limit/@name"
+        }
+      },
+      {
+        "id": "q1",
+        "kind": "xml.query",
+        "x": 420,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "q2",
+        "kind": "xml.query",
+        "x": 420,
+        "y": 160,
+        "config": {}
+      },
+      {
+        "id": "q3",
+        "kind": "xml.query",
+        "x": 420,
+        "y": 280,
+        "config": {}
+      },
+      {
+        "id": "rec",
+        "kind": "const",
+        "x": 220,
+        "y": 360,
+        "config": {
+          "type": {
+            "k": "record",
+            "fields": [
+              {
+                "name": "@serial",
+                "type": {
+                  "k": "string"
+                }
+              },
+              {
+                "name": "vout",
+                "type": {
+                  "k": "f64"
+                }
+              },
+              {
+                "name": "pass",
+                "type": {
+                  "k": "bool"
+                }
+              }
+            ]
+          },
+          "value": {
+            "@serial": "SN-0042",
+            "vout": 3.301,
+            "pass": true
+          }
+        }
+      },
+      {
+        "id": "root",
+        "kind": "const",
+        "x": 220,
+        "y": 420,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "result"
+        }
+      },
+      {
+        "id": "build",
+        "kind": "xml.format",
+        "x": 420,
+        "y": 380,
+        "config": {}
+      },
+      {
+        "id": "high",
+        "kind": "terminal",
+        "x": 620,
+        "y": 40,
+        "config": {
+          "item": "high"
+        }
+      },
+      {
+        "id": "addr",
+        "kind": "terminal",
+        "x": 620,
+        "y": 160,
+        "config": {
+          "item": "addr"
+        }
+      },
+      {
+        "id": "names",
+        "kind": "terminal",
+        "x": 620,
+        "y": 280,
+        "config": {
+          "item": "names"
+        }
+      },
+      {
+        "id": "xml",
+        "kind": "terminal",
+        "x": 620,
+        "y": 380,
+        "config": {
+          "item": "xml"
+        }
+      },
+      {
+        "id": "err",
+        "kind": "terminal",
+        "x": 780,
+        "y": 40,
+        "config": {
+          "item": "err"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "text",
+          "port": "value"
+        },
+        "to": {
+          "node": "parse",
+          "port": "text"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "parse",
+          "port": "element"
+        },
+        "to": {
+          "node": "q1",
+          "port": "xml"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "p1",
+          "port": "value"
+        },
+        "to": {
+          "node": "q1",
+          "port": "path"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "parse",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "q1",
+          "port": "errIn"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "parse",
+          "port": "element"
+        },
+        "to": {
+          "node": "q2",
+          "port": "xml"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "p2",
+          "port": "value"
+        },
+        "to": {
+          "node": "q2",
+          "port": "path"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "parse",
+          "port": "element"
+        },
+        "to": {
+          "node": "q3",
+          "port": "xml"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "p3",
+          "port": "value"
+        },
+        "to": {
+          "node": "q3",
+          "port": "path"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "q1",
+          "port": "number"
+        },
+        "to": {
+          "node": "high",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w10",
+        "from": {
+          "node": "q2",
+          "port": "text"
+        },
+        "to": {
+          "node": "addr",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w11",
+        "from": {
+          "node": "q3",
+          "port": "texts"
+        },
+        "to": {
+          "node": "names",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w12",
+        "from": {
+          "node": "rec",
+          "port": "value"
+        },
+        "to": {
+          "node": "build",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w13",
+        "from": {
+          "node": "root",
+          "port": "value"
+        },
+        "to": {
+          "node": "build",
+          "port": "root"
+        }
+      },
+      {
+        "id": "w14",
+        "from": {
+          "node": "build",
+          "port": "text"
+        },
+        "to": {
+          "node": "xml",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w15",
+        "from": {
+          "node": "q1",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "err",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "high",
+      "addr"
+    ]
+  },
+  "icon": {
+    "text": "XML",
+    "glyph": "none"
+  }
+}

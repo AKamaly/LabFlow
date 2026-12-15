@@ -1,0 +1,441 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-queue-producer-consumer",
+  "name": "Queue Producer Consumer",
+  "description": "A producer loop and a consumer loop share a queue.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "got",
+        "kind": "array",
+        "role": "indicator",
+        "label": "Consumed",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 200,
+        "h": 80,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      },
+      {
+        "id": "total",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Sum",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "n",
+        "kind": "const",
+        "x": 40,
+        "y": 200,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 10
+        }
+      },
+      {
+        "id": "mk",
+        "kind": "q.create",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "f64"
+          }
+        }
+      },
+      {
+        "id": "zero",
+        "kind": "const",
+        "x": 520,
+        "y": 260,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 0
+        }
+      },
+      {
+        "id": "P",
+        "kind": "loop.for",
+        "x": 200,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "q",
+              "dir": "in",
+              "mode": "value"
+            }
+          ],
+          "shifts": []
+        },
+        "w": 300,
+        "h": 180,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "mul",
+                  "kind": "num.mul",
+                  "x": 60,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "k",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 140,
+                  "config": {
+                    "type": {
+                      "k": "f64"
+                    },
+                    "value": 0.5
+                  }
+                },
+                {
+                  "id": "enq",
+                  "kind": "q.enqueue",
+                  "x": 220,
+                  "y": 60,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "i"
+                  },
+                  "to": {
+                    "node": "mul",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "k",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "mul",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:q"
+                  },
+                  "to": {
+                    "node": "enq",
+                    "port": "queue"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "mul",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "enq",
+                    "port": "element"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "loop.for",
+        "x": 200,
+        "y": 240,
+        "config": {
+          "tunnels": [
+            {
+              "id": "q",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "q2",
+              "dir": "out",
+              "mode": "last"
+            },
+            {
+              "id": "items",
+              "dir": "out",
+              "mode": "index"
+            }
+          ],
+          "shifts": [
+            {
+              "id": "sum",
+              "type": {
+                "k": "f64"
+              }
+            }
+          ]
+        },
+        "w": 360,
+        "h": 200,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "deq",
+                  "kind": "q.dequeue",
+                  "x": 60,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "add",
+                  "kind": "num.add",
+                  "x": 240,
+                  "y": 120,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:q"
+                  },
+                  "to": {
+                    "node": "deq",
+                    "port": "queue"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "deq",
+                    "port": "queueOut"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:q2"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "deq",
+                    "port": "element"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:items"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "deq",
+                    "port": "element"
+                  },
+                  "to": {
+                    "node": "add",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w5",
+                  "from": {
+                    "node": "@in",
+                    "port": "sr:sum"
+                  },
+                  "to": {
+                    "node": "add",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w6",
+                  "from": {
+                    "node": "add",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "sr:sum"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "rel",
+        "kind": "q.release",
+        "x": 620,
+        "y": 260,
+        "config": {}
+      },
+      {
+        "id": "got",
+        "kind": "terminal",
+        "x": 720,
+        "y": 120,
+        "config": {
+          "item": "got"
+        }
+      },
+      {
+        "id": "total",
+        "kind": "terminal",
+        "x": 720,
+        "y": 260,
+        "config": {
+          "item": "total"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "mk",
+          "port": "queue"
+        },
+        "to": {
+          "node": "P",
+          "port": "tun:q"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "mk",
+          "port": "queue"
+        },
+        "to": {
+          "node": "C",
+          "port": "tun:q"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "P",
+          "port": "count"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "C",
+          "port": "count"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "zero",
+          "port": "value"
+        },
+        "to": {
+          "node": "C",
+          "port": "sr:sum"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "C",
+          "port": "tun:q2"
+        },
+        "to": {
+          "node": "rel",
+          "port": "queue"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "C",
+          "port": "tun:items"
+        },
+        "to": {
+          "node": "got",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "C",
+          "port": "sr:sum"
+        },
+        "to": {
+          "node": "total",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "got",
+      "total"
+    ]
+  },
+  "icon": {
+    "text": "Queue Produc",
+    "glyph": "loop"
+  }
+}

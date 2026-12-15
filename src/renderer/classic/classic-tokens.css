@@ -1,0 +1,70 @@
+/* The Classic token set. Grey window chrome and panel, a white diagram, bevelled control borders and
+   the Classic wire families (numbers blue with a second shade for integers, true/false green, text pink, records
+   brown, references purple). Values are LabFlow's own. LabFlow's tokens.css stays the default everywhere else. */
+.lf-classic {
+  --bg: #e2e2df;
+  --panel: #f2f2ef;
+  --card: #ffffff;
+  --border: #a7a7a1;
+  --fg: #1f1f1d;
+  --muted: #474743;
+  --subtle: #6a6964;
+  --grid: #cdcdc8;
+
+  --cw-chrome: #e6e6e3;
+  --cw-panel-bg: #d6d6d2;
+  --cw-panel-grid: #c9c9c4;
+  --cw-diagram-bg: #ffffff;
+  --cw-node: #fbf5d6;
+  --cw-node-edge: #6f6746;
+  --cw-field: #ffffff;
+  --cw-field-ind: #e3e3df;
+  --cw-tip: #fff8cf;
+  --bevel-hi: #ffffff;
+  --bevel-lo: #8f8f89;
+  --bevel-dark: #55554f;
+  --glyph-run: #ffffff;
+
+  --wire-number: #3474d6;
+  --wire-integer: #1c3f99;
+  --wire-bool: #24873a;
+  --wire-string: #c23a8c;
+  --wire-record: #8a5a2a;
+  --wire-error: #6f4f16;
+  --wire-session: #6b3fa0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lf-classic {
+    --bg: #262625;
+    --panel: #2e2e2c;
+    --card: #1d1d1c;
+    --border: #4a4a46;
+    --fg: #ecebe6;
+    --muted: #c0bfb6;
+    --subtle: #8f8e88;
+    --grid: #3b3b38;
+
+    --cw-chrome: #2c2c2a;
+    --cw-panel-bg: #353533;
+    --cw-panel-grid: #3e3e3b;
+    --cw-diagram-bg: #1a1a19;
+    --cw-node: #3a3627;
+    --cw-node-edge: #a79d72;
+    --cw-field: #151514;
+    --cw-field-ind: #262624;
+    --cw-tip: #4a4428;
+    --bevel-hi: #4f4f4b;
+    --bevel-lo: #121211;
+    --bevel-dark: #0a0a0a;
+    --glyph-run: #ecebe6;
+
+    --wire-number: #7aa9ef;
+    --wire-integer: #4f7fe0;
+    --wire-bool: #5cc874;
+    --wire-string: #ef86c4;
+    --wire-record: #c99a63;
+    --wire-error: #d8b25a;
+    --wire-session: #b597e6;
+  }
+}

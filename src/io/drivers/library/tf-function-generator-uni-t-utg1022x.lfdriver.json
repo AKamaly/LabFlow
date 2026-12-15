@@ -1,0 +1,40 @@
+{
+  "format": "labflow.driver",
+  "version": 1,
+  "class": "fgen",
+  "name": "UNI-T UTG1022X",
+  "source": "testflow-catalog:Function-Generator-UNI-T-UTG1022X",
+  "match": {
+    "idn": "^[^,]*,\\s*UTG1022X(?![A-Z0-9])"
+  },
+  "ops": {
+    "set": {
+      "write": [
+        ":CHANnel{{channel}}:BASE:WAVe {{shape}}",
+        ":CHANnel{{channel}}:BASE:FREQuency {{frequency}}",
+        ":CHANnel{{channel}}:BASE:AMPLitude {{amplitude}}",
+        ":CHANnel{{channel}}:BASE:OFFSet {{offset}}"
+      ],
+      "map": {
+        "shape": {
+          "sine": "SINe",
+          "square": "SQUare",
+          "ramp": "RAMP",
+          "pulse": "PULSe",
+          "noise": "NOISe",
+          "dc": "DC"
+        }
+      }
+    },
+    "output.on": {
+      "write": [
+        ":CHANnel{{channel}}:OUTPut ON"
+      ]
+    },
+    "output.off": {
+      "write": [
+        ":CHANnel{{channel}}:OUTPut OFF"
+      ]
+    }
+  }
+}

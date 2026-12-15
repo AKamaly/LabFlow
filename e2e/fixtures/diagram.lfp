@@ -1,0 +1,20 @@
+{
+  "format": "labflow.program", "version": 1, "id": "e2e-diagram", "name": "List Total", "description": "",
+  "panel": { "width": 800, "height": 600, "items": [
+    { "id": "total", "kind": "numeric", "role": "indicator", "label": "Total", "showLabel": true, "x": 40, "y": 40, "w": 96, "h": 28,
+      "type": { "k": "f64" }, "value": 0, "props": { "format": "%.3f", "unit": "" } } ] },
+  "diagram": {
+    "nodes": [
+      { "id": "c1", "kind": "const", "x": 40, "y": 64, "config": { "type": { "k": "array", "of": { "k": "f64" } }, "value": [3.3, 3.31, 3.29] } },
+      { "id": "s1", "kind": "arr.sum", "x": 280, "y": 48, "config": {} },
+      { "id": "t1", "kind": "terminal", "x": 440, "y": 56, "config": { "item": "total" } }
+    ],
+    "wires": [
+      { "id": "w1", "from": { "node": "c1", "port": "value" }, "to": { "node": "s1", "port": "arr" } },
+      { "id": "w2", "from": { "node": "s1", "port": "value" }, "to": { "node": "t1", "port": "value" } }
+    ],
+    "notes": []
+  },
+  "connector": { "inputs": [], "outputs": ["total"] },
+  "icon": { "text": "Total", "glyph": "none" }
+}

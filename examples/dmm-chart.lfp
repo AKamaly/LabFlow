@@ -1,0 +1,284 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-dmm-chart",
+  "name": "DMM Chart",
+  "description": "Reads a simulated multimeter into a chart.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "trace",
+        "kind": "graph",
+        "role": "indicator",
+        "label": "Voltage",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 360,
+        "h": 200,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "res",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "SIM::DMM"
+        }
+      },
+      {
+        "id": "open",
+        "kind": "instr.open",
+        "x": 200,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "L",
+        "kind": "loop.for",
+        "x": 360,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "s",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "s2",
+              "dir": "out",
+              "mode": "last"
+            },
+            {
+              "id": "v",
+              "dir": "out",
+              "mode": "index"
+            }
+          ],
+          "shifts": []
+        },
+        "w": 400,
+        "h": 260,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "q",
+                  "kind": "instr.queryNumber",
+                  "x": 80,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "cmd",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 160,
+                  "config": {
+                    "type": {
+                      "k": "string"
+                    },
+                    "value": "MEAS:VOLT:DC?"
+                  }
+                },
+                {
+                  "id": "w",
+                  "kind": "time.wait",
+                  "x": 260,
+                  "y": 160,
+                  "config": {}
+                },
+                {
+                  "id": "ms",
+                  "kind": "const",
+                  "x": 180,
+                  "y": 220,
+                  "config": {
+                    "type": {
+                      "k": "f64"
+                    },
+                    "value": 100
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:s"
+                  },
+                  "to": {
+                    "node": "q",
+                    "port": "session"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "cmd",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "q",
+                    "port": "command"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "q",
+                    "port": "session"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:s2"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "q",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:v"
+                  }
+                },
+                {
+                  "id": "w5",
+                  "from": {
+                    "node": "ms",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "w",
+                    "port": "ms"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "close",
+        "kind": "instr.close",
+        "x": 820,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "cnt",
+        "kind": "const",
+        "x": 360,
+        "y": 340,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 20
+        }
+      },
+      {
+        "id": "trace",
+        "kind": "terminal",
+        "x": 820,
+        "y": 140,
+        "config": {
+          "item": "trace"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "res",
+          "port": "value"
+        },
+        "to": {
+          "node": "open",
+          "port": "resource"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "open",
+          "port": "session"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:s"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "cnt",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "count"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "L",
+          "port": "tun:s2"
+        },
+        "to": {
+          "node": "close",
+          "port": "session"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "L",
+          "port": "tun:v"
+        },
+        "to": {
+          "node": "trace",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "trace"
+    ]
+  },
+  "icon": {
+    "text": "DMM Chart",
+    "glyph": "meter"
+  }
+}

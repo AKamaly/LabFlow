@@ -1,0 +1,11 @@
+{
+  "name": "Message handler",
+  "description": "An event loop that queues messages and a handler loop that runs them, with Exit stopping both.",
+  "params": [
+    {
+      "key": "name",
+      "label": "Project name",
+      "default": "Message Handler"
+    }
+  ]
+}

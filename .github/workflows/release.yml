@@ -1,0 +1,108 @@
+name: Release
+
+# Builds LabFlow for every platform and attaches the files to the GitHub release of the tag, as a draft when the
+# release does not exist yet. Publish the draft by hand (as latest or as a pre-release): installed copies of LabFlow
+# find it either way. The update feeds (latest.yml, latest-mac.yml, latest-linux.yml) must stay attached next to the
+# installers, zips and blockmaps, or the updater finds nothing.
+#
+#   1. Set "version" in package.json to X.Y.Z and commit.
+#   2. git tag vX.Y.Z && git push origin vX.Y.Z   (or run this workflow by hand with the tag)
+#
+# The builds are not code-signed.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The tag to build and release, for example v1.1.0 (it must exist)'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # macos-13 is retired on GitHub; macos-15-intel is the x64 Mac runner (supported until August 2027).
+          - { name: mac-arm64, os: macos-15, builder: --mac --arm64 }
+          - { name: mac-x64, os: macos-15-intel, builder: --mac --x64 }
+          - { name: win-x64, os: windows-latest, builder: --win --x64 }
+          - { name: linux-x64, os: ubuntu-latest, builder: --linux --x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check the tag matches package.json
+        shell: bash
+        run: node scripts/release-assets.mjs check-version "$TAG"
+      - run: npm run typecheck
+      - run: npx vitest run
+      - run: npm run build
+      - name: Third-party notices for what this platform bundles
+        run: node scripts/third-party-notices.mjs
+      - name: Package
+        # --publish never: this workflow attaches the files itself (job release below).
+        run: npx electron-builder --config electron-builder.config.cjs ${{ matrix.builder }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.name }}
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/*.exe
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.blockmap
+            dist/latest*.yml
+
+  release:
+    name: Attach to the release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          path: artifacts
+      - name: Collect the files, merge latest-mac.yml, write SHA256SUMS.txt
+        run: node scripts/release-assets.mjs collect artifacts release
+      - name: Create the draft release if needed, then upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "LabFlow ${TAG#v}" \
+              --notes "LabFlow ${TAG#v}. Unsigned builds. Check downloads against SHA256SUMS.txt."
+          fi
+          gh release upload "$TAG" release/* --repo "$GITHUB_REPOSITORY" --clobber

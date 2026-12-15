@@ -1,0 +1,40 @@
+/* Shell integration 3: Settings, the class sheet, New from Template and Build Packed Library. Tokens only. */
+.lf-sheet.lf-settings { width: min(640px, 92vw); height: auto; max-height: 82vh; }
+.lf-set-body { padding: 16px 18px; overflow: auto; }
+.lf-set-section + .lf-set-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.lf-set-section h3 { margin: 0 0 6px; font-size: 14px; color: var(--fg); }
+.lf-set-help { margin: 0 0 12px; color: var(--muted); line-height: 1.45; }
+.lf-set-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lf-set-list li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+.lf-set-list button, .lf-set-form button, .lf-tpl-folder button { font: inherit; padding: 4px 12px; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--card); color: var(--fg); cursor: pointer; }
+.lf-set-form button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.lf-set-form button:disabled { opacity: 0.5; cursor: default; }
+.lf-set-name { font-family: var(--mono); color: var(--fg); }
+.lf-set-meta { color: var(--subtle); font-size: 12px; }
+.lf-set-empty { color: var(--subtle); border-style: dashed !important; }
+.lf-set-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+.lf-set-form label, .lf-tpl-fields label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+.lf-set-form input, .lf-tpl-fields input { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel); color: var(--fg); }
+.lf-set-message { margin-top: 10px; color: var(--ok); }
+.lf-set-message.bad { color: var(--bad); }
+
+.lf-sheet.lf-class-sheet { width: min(760px, 92vw); }
+.lf-class-sheet-body { overflow: auto; }
+.lf-sheet-head button:disabled { opacity: 0.5; cursor: default; }
+
+.lf-tpl-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow: auto; }
+.lf-tpl-list li { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.lf-tpl-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+.lf-tpl-name { font-weight: 600; color: var(--fg); }
+.lf-tpl-desc { color: var(--muted); font-size: 12px; }
+.lf-tpl-fields { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.lf-tpl-folder { display: flex; gap: 8px; }
+.lf-tpl-folder input { flex: 1; min-width: 0; }
+.lf-tpl-error { color: var(--bad); margin-bottom: 10px; }
+.lf-tpl-note { color: var(--subtle); margin-bottom: 10px; }
+.lf-lib-label { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.lf-lib-programs { list-style: none; margin: 0 0 10px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; max-height: 200px; overflow: auto; }
+.lf-lib-programs label, .lf-lib-source { display: flex; align-items: center; gap: 6px; color: var(--fg); }
+.lf-lib-source { margin-bottom: 12px; }

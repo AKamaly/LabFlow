@@ -1,0 +1,10 @@
+{
+  "id": "acme",
+  "name": "Acme Example Pack",
+  "version": "1.0.0",
+  "engineApi": 1,
+  "entry": "entry.mjs",
+  "description": "An example pack with one node that scales a number and one panel control.",
+  "author": "Acme Test Co.",
+  "permissions": []
+}

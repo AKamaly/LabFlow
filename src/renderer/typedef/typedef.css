@@ -1,0 +1,26 @@
+/* Type definition editor. Tokens only. */
+.lf-td { display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; background: var(--panel); color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 13px; }
+.lf-td-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.lf-td-kicker { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.lf-td-name { font: inherit; font-size: 15px; font-weight: 600; padding: 3px 6px; border: 1px solid transparent; border-radius: 6px;
+  background: transparent; color: var(--fg); min-width: 0; flex: 1; }
+.lf-td-name:hover, .lf-td-name:focus { border-color: var(--border); background: var(--card); outline: none; }
+.lf-td-body { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
+.lf-td-row { display: flex; align-items: center; gap: 8px; }
+.lf-td-label { width: 92px; flex: none; color: var(--muted); font-size: 12px; }
+.lf-td-select, .lf-td-input { font: inherit; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); }
+.lf-td-input { flex: 1; min-width: 0; }
+.lf-td-input[aria-invalid='true'] { border-color: var(--bad); }
+.lf-td-list { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.lf-td-list-h { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--muted); }
+.lf-td-btn { font: inherit; padding: 4px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
+.lf-td-btn:disabled { color: var(--subtle); cursor: default; }
+.lf-td-btn[data-primary='true'] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.lf-td-x { font: inherit; width: 26px; height: 26px; flex: none; border: 1px solid transparent; border-radius: 6px; background: transparent;
+  color: var(--subtle); cursor: pointer; }
+.lf-td-x:hover { border-color: var(--border); color: var(--bad); }
+.lf-td-err { color: var(--bad); font-size: 12px; }
+.lf-td-foot { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--border); }
+.lf-td-uses { flex: 1; min-width: 0; color: var(--muted); font-size: 12px; line-height: 22px; }
+.lf-td-chip { display: inline-block; padding: 0 6px; margin-inline-start: 4px; line-height: 18px; white-space: nowrap; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }

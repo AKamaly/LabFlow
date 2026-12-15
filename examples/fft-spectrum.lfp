@@ -1,0 +1,218 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-fft-spectrum",
+  "name": "FFT Spectrum",
+  "description": "Spectrum of a tone.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "trace",
+        "kind": "graph",
+        "role": "indicator",
+        "label": "Time trace",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 320,
+        "h": 160,
+        "type": {
+          "k": "waveform"
+        },
+        "value": {
+          "t0": 0,
+          "dt": 1,
+          "y": []
+        },
+        "props": {}
+      },
+      {
+        "id": "spec",
+        "kind": "graph",
+        "role": "indicator",
+        "label": "Spectrum",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 320,
+        "h": 160,
+        "type": {
+          "k": "waveform"
+        },
+        "value": {
+          "t0": 0,
+          "dt": 1,
+          "y": []
+        },
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "f",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 1000
+        }
+      },
+      {
+        "id": "n",
+        "kind": "const",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 2048
+        }
+      },
+      {
+        "id": "fs",
+        "kind": "const",
+        "x": 40,
+        "y": 180,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 16384
+        }
+      },
+      {
+        "id": "tone",
+        "kind": "sig.sine",
+        "x": 220,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "fft",
+        "kind": "sig.fft",
+        "x": 400,
+        "y": 120,
+        "config": {
+          "window": "hann"
+        }
+      },
+      {
+        "id": "trace",
+        "kind": "terminal",
+        "x": 560,
+        "y": 20,
+        "config": {
+          "item": "trace"
+        }
+      },
+      {
+        "id": "spec",
+        "kind": "terminal",
+        "x": 560,
+        "y": 200,
+        "config": {
+          "item": "spec"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "f",
+          "port": "value"
+        },
+        "to": {
+          "node": "tone",
+          "port": "freq"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "tone",
+          "port": "n"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "fs",
+          "port": "value"
+        },
+        "to": {
+          "node": "tone",
+          "port": "fs"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "tone",
+          "port": "wave"
+        },
+        "to": {
+          "node": "trace",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "tone",
+          "port": "wave"
+        },
+        "to": {
+          "node": "fft",
+          "port": "signal"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "fs",
+          "port": "value"
+        },
+        "to": {
+          "node": "fft",
+          "port": "fs"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "fft",
+          "port": "spectrum"
+        },
+        "to": {
+          "node": "spec",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "trace",
+      "spec"
+    ]
+  },
+  "icon": {
+    "text": "FFT Spectrum",
+    "glyph": "wave"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-for-loop-sum",
+  "name": "Sum To N",
+  "description": "Adds 1 to n with a For Loop and a shift register.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "n",
+        "kind": "numeric",
+        "role": "control",
+        "label": "N",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "i32"
+        },
+        "value": 10,
+        "props": {}
+      },
+      {
+        "id": "total",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Total",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "n",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "n"
+        }
+      },
+      {
+        "id": "zero",
+        "kind": "const",
+        "x": 40,
+        "y": 200,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 0
+        }
+      },
+      {
+        "id": "L",
+        "kind": "loop.for",
+        "x": 160,
+        "y": 24,
+        "config": {
+          "tunnels": [],
+          "shifts": [
+            {
+              "id": "s1",
+              "type": {
+                "k": "f64"
+              }
+            }
+          ]
+        },
+        "w": 360,
+        "h": 220,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "inc",
+                  "kind": "num.inc",
+                  "x": 80,
+                  "y": 56,
+                  "config": {}
+                },
+                {
+                  "id": "add",
+                  "kind": "num.add",
+                  "x": 220,
+                  "y": 96,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "i"
+                  },
+                  "to": {
+                    "node": "inc",
+                    "port": "x"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "inc",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "add",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "@in",
+                    "port": "sr:s1"
+                  },
+                  "to": {
+                    "node": "add",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "add",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "sr:s1"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "total",
+        "kind": "terminal",
+        "x": 600,
+        "y": 120,
+        "config": {
+          "item": "total"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "count"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "zero",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "sr:s1"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "L",
+          "port": "sr:s1"
+        },
+        "to": {
+          "node": "total",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "n"
+    ],
+    "outputs": [
+      "total"
+    ]
+  },
+  "icon": {
+    "text": "Sum To N",
+    "glyph": "loop"
+  }
+}

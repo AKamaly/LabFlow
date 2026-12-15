@@ -1,0 +1,40 @@
+/* Class Editor. Tokens only. */
+.lf-cls { display: flex; flex-direction: column; gap: 4px; width: 100%; height: 100%; box-sizing: border-box; overflow: auto; background: var(--bg);
+  color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 13px; }
+.lf-cls-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--panel); }
+.lf-cls-glyph { color: var(--accent); }
+.lf-cls-title { font-size: 15px; font-weight: 600; }
+.lf-cls-parent { color: var(--muted); display: inline-flex; gap: 6px; align-items: baseline; }
+.lf-cls-path { margin-inline-start: auto; color: var(--subtle); font-size: 12px; }
+.lf-cls-link { font: inherit; border: none; background: none; color: var(--accent); cursor: pointer; padding: 0; }
+.lf-cls-err { color: var(--bad); padding: 6px 16px; }
+.lf-cls-sec { padding: 8px 16px 12px; }
+.lf-cls-sec h3 { margin: 4px 0 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.lf-cls-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+.lf-cls-table th { text-align: start; font-weight: 500; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.lf-cls-table td { padding: 4px 8px; border-bottom: 1px solid var(--border); }
+.lf-cls-table tr:last-child td { border-bottom: none; }
+.lf-cls-table input:not([type='checkbox']), .lf-cls-table select, .lf-cls-add input, .lf-cls-method select { font: inherit; color: var(--fg);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; }
+.lf-cls-table input[type='checkbox'], .lf-cls-check input { accent-color: var(--accent); }
+.lf-cls-center { text-align: center; width: 64px; }
+.lf-cls-inherited td { color: var(--muted); }
+.lf-cls-from { color: var(--subtle); font-size: 12px; margin-inline-start: 8px; }
+.lf-cls-empty { color: var(--subtle); padding: 8px; list-style: none; }
+.lf-cls-add { display: flex; gap: 8px; margin-top: 8px; }
+.lf-cls-add input { flex: 1; }
+.lf-cls-btn { font: inherit; padding: 4px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
+.lf-cls-btn:disabled { color: var(--subtle); cursor: default; }
+.lf-cls-primary { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.lf-cls-icon { font: inherit; border: none; background: none; color: var(--muted); cursor: pointer; }
+.lf-cls-methods { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+.lf-cls-method { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.lf-cls-method:last-child { border-bottom: none; }
+.lf-cls-mname { font: inherit; font-weight: 500; border: none; background: none; color: var(--fg); cursor: pointer; padding: 0; }
+.lf-cls-tag { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.lf-cls-spacer { flex: 1; }
+.lf-cls-check { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+.lf-cls-buttons { display: flex; gap: 8px; margin-top: 10px; }
+.lf-cls-pick { display: flex; flex-direction: column; margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.lf-cls-pick-row { font: inherit; text-align: start; padding: 6px 10px; border: none; border-bottom: 1px solid var(--border); background: none; color: var(--fg); cursor: pointer; }
+.lf-cls-pick-row:last-child { border-bottom: none; }

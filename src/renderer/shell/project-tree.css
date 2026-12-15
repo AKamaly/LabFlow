@@ -1,0 +1,42 @@
+/* Project tree. Tokens only. */
+.lf-pt { font-size: 13px; color: var(--fg); }
+.lf-pt-name { font-weight: 600; padding: 2px 6px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-pt-empty { color: var(--subtle); padding: 3px 8px 6px; font-size: 12px; list-style: none; }
+.lf-pt-buttons { display: flex; flex-direction: column; gap: 4px; padding: 4px 6px; }
+.lf-pt-buttons button { text-align: start; border: 1px solid var(--border); background: var(--card); color: var(--fg); border-radius: 6px; padding: 4px 8px; cursor: pointer; font: inherit; }
+.lf-pt-sec { padding-bottom: 4px; }
+.lf-pt-sec-head { display: flex; align-items: center; justify-content: space-between; padding-inline-end: 2px; }
+.lf-pt-twist { display: flex; align-items: center; gap: 4px; border: 0; background: transparent; color: var(--subtle); font: inherit; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 4px; cursor: pointer; }
+.lf-pt-chev { display: inline-block; font-size: 9px; transition: transform 0.12s; }
+.lf-pt-chev[data-open='true'] { transform: rotate(90deg); }
+.lf-pt-count { font-weight: 400; margin-inline-start: 4px; color: var(--subtle); }
+.lf-pt-actions { display: flex; }
+.lf-pt-icon { width: 22px; height: 22px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-size: 14px; line-height: 1; cursor: pointer; }
+.lf-pt-icon:hover { background: var(--accent-soft); color: var(--accent); }
+.lf-pt-list { list-style: none; margin: 0; padding: 0; }
+.lf-pt-row { display: flex; align-items: center; justify-content: space-between; border-radius: 5px; }
+.lf-pt-row:hover, .lf-pt-row:focus-within { background: var(--accent-soft); }
+.lf-pt-row[data-active='true'] { background: var(--accent-soft); color: var(--accent); }
+.lf-pt-row[data-missing='true'] .lf-pt-text { color: var(--bad); }
+.lf-pt-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; text-align: start; border: 0; background: transparent; color: inherit; font: inherit;
+  padding: 4px 6px; border-radius: 5px; cursor: default; }
+.lf-pt-main.static { align-items: flex-start; }
+.lf-pt-glyph { flex: none; width: 14px; text-align: center; color: var(--subtle); font-size: 12px; }
+.lf-pt-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-pt-stack { display: flex; flex-direction: column; min-width: 0; }
+.lf-pt-sub { font-family: var(--mono); font-size: 10px; color: var(--subtle); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-pt-dirty { color: var(--accent); font-size: 8px; margin-inline-start: auto; }
+.lf-pt-hover { display: none; flex: none; padding-inline-end: 2px; }
+.lf-pt-row:hover .lf-pt-hover, .lf-pt-row:focus-within .lf-pt-hover { display: flex; }
+.lf-pt-text-btn { border: 1px solid var(--border); background: var(--card); color: var(--fg); border-radius: 5px; font: inherit; font-size: 11px; padding: 1px 7px; cursor: pointer; }
+.lf-pt-text-btn:disabled { color: var(--subtle); cursor: default; }
+.lf-pt-idn { font-size: 11px; color: var(--ok); white-space: normal; overflow-wrap: anywhere; }
+.lf-pt-idn.error { color: var(--bad); }
+.lf-pt-idn.busy { color: var(--subtle); }
+.lf-pt-edit { padding: 2px 4px; }
+.lf-pt-edit input { width: 100%; box-sizing: border-box; font: inherit; padding: 3px 6px; border: 1px solid var(--accent); border-radius: 5px; background: var(--card); color: var(--fg); outline: none; }
+.lf-pt-error { color: var(--bad); font-size: 11px; padding: 3px 2px 0; }
+/* Classes and packed libraries. */
+.lf-pt-nested { padding-inline-start: 16px; }
+.lf-pt-lock { margin-inline-start: auto; font-size: 11px; color: var(--subtle); }

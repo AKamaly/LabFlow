@@ -1,0 +1,62 @@
+/* Compare window and Git panel. Tokens only. */
+.lf-cmp { display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; background: var(--bg); color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 13px; }
+.lf-cmp-head { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--panel); }
+.lf-cmp-title { font-weight: 600; }
+.lf-cmp-summary { color: var(--muted); }
+.lf-cmp-spacer { flex: 1; }
+.lf-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.lf-seg button { font: inherit; padding: 4px 12px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.lf-seg button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); }
+.lf-cmp-select { font: inherit; padding: 3px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); }
+.lf-cmp-btn { font: inherit; padding: 4px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
+.lf-cmp-btn:disabled { color: var(--subtle); cursor: default; }
+.lf-cmp-body { display: flex; flex: 1; min-height: 0; }
+.lf-cmp-panes { display: flex; flex: 1; min-width: 0; gap: 1px; background: var(--border); }
+.lf-cmp-pane { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
+.lf-cmp-pane-label { padding: 6px 12px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); }
+.lf-cmp-canvas { flex: 1; min-height: 0; display: block; width: 100%; background-color: var(--bg);
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px); background-size: 16px 16px; }
+.lf-cmp-list { width: 300px; flex: none; border-inline-start: 1px solid var(--border); background: var(--panel); overflow: auto; }
+.lf-cmp-list ul { list-style: none; margin: 0; padding: 6px; }
+.lf-cmp-list li { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; cursor: pointer; line-height: 1.35; }
+.lf-cmp-list li[data-selected='true'] { background: var(--accent-soft); }
+.lf-cmp-dot { flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; }
+.lf-cmp-dot[data-change='added'] { background: var(--ok); }
+.lf-cmp-dot[data-change='removed'] { background: var(--bad); }
+.lf-cmp-dot[data-change='changed'] { background: var(--warn); }
+.lf-cmp-none { padding: 16px; color: var(--subtle); }
+.lf-cmp-shape { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+.lf-cmp-shape[data-change='added'] { stroke: var(--ok); stroke-width: 3; }
+.lf-cmp-shape[data-change='removed'] { stroke: var(--bad); stroke-width: 3; }
+.lf-cmp-shape[data-change='changed'] { stroke: var(--warn); stroke-width: 3; }
+.lf-cmp-shape[data-selected='true'] { stroke-dasharray: 6 3; }
+.lf-cmp-text { fill: var(--fg); font-size: 12px; pointer-events: none; }
+.lf-cmp-sub { fill: var(--subtle); font-size: 10px; pointer-events: none; }
+.lf-cmp-wire { stroke: var(--wire-record); stroke-width: 1.5; fill: none; }
+.lf-cmp-wire[data-change='added'] { stroke: var(--ok); stroke-width: 3; }
+.lf-cmp-wire[data-change='removed'] { stroke: var(--bad); stroke-width: 3; }
+.lf-cmp-wire[data-change='changed'] { stroke: var(--warn); stroke-width: 3; }
+
+.lf-git { display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; overflow: auto; background: var(--panel); color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 13px; }
+.lf-git-sec { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.lf-git-h { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.lf-git-files { list-style: none; margin: 0; padding: 0; }
+.lf-git-files li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+.lf-git-path { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-git-flag { width: 16px; text-align: center; font-size: 11px; font-weight: 600; border-radius: 4px; color: var(--muted); }
+.lf-git-flag[data-k='M'] { color: var(--warn); }
+.lf-git-flag[data-k='A'], .lf-git-flag[data-k='?'] { color: var(--ok); }
+.lf-git-flag[data-k='D'] { color: var(--bad); }
+.lf-git-msg { width: 100%; box-sizing: border-box; min-height: 56px; resize: vertical; padding: 6px 8px; font: inherit; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--bg); color: var(--fg); outline: none; }
+.lf-git-msg:focus { border-color: var(--accent); }
+.lf-git-row { display: flex; gap: 8px; margin-top: 6px; align-items: center; }
+.lf-git-hist { list-style: none; margin: 0; padding: 0; }
+.lf-git-hist li { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.lf-git-subject { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-git-meta { color: var(--subtle); font-size: 11px; }
+.lf-git-err { color: var(--bad); padding: 6px 12px; }
+.lf-git-empty { color: var(--subtle); }
+.lf-git-link { font: inherit; font-size: 12px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; }

@@ -1,0 +1,36 @@
+{
+  "format": "labflow.driver",
+  "version": 1,
+  "class": "psu",
+  "name": "Generic SCPI-99 power supply",
+  "fallback": true,
+  "match": {
+    "idn": "^(?!LabFlow,SIM-).+"
+  },
+  "ops": {
+    "set": {
+      "write": [
+        "VOLT {{volts}}",
+        "CURR {{amps}}"
+      ]
+    },
+    "output.on": {
+      "write": [
+        "OUTP ON"
+      ]
+    },
+    "output.off": {
+      "write": [
+        "OUTP OFF"
+      ]
+    },
+    "measure.volts": {
+      "query": "MEAS:VOLT?",
+      "parse": "number"
+    },
+    "measure.amps": {
+      "query": "MEAS:CURR?",
+      "parse": "number"
+    }
+  }
+}

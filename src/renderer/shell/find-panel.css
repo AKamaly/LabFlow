@@ -1,0 +1,15 @@
+/* Find. Tokens only. */
+.lf-find { position: absolute; top: 8px; inset-inline-end: 12px; z-index: 40; width: 420px; max-width: calc(100% - 24px); background: var(--card); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; font-family: var(--font); font-size: 13px; }
+.lf-find-bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; }
+.lf-find-bar input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--fg); font: inherit; font-size: 14px; padding: 4px 0; }
+.lf-find-count { font-size: 11px; color: var(--subtle); white-space: nowrap; }
+.lf-find-close { border: 0; background: transparent; color: var(--subtle); width: 22px; height: 22px; border-radius: 5px; cursor: pointer; }
+.lf-find-close:hover { background: var(--accent-soft); color: var(--fg); }
+.lf-find-list { list-style: none; margin: 0; padding: 4px; border-top: 1px solid var(--border); max-height: 320px; overflow: auto; }
+.lf-find-list li { display: flex; align-items: baseline; gap: 8px; padding: 6px 8px; border-radius: 7px; cursor: pointer; }
+.lf-find-list li[data-active='true'] { background: var(--accent-soft); }
+.lf-find-field { flex: none; width: 70px; font-size: 11px; color: var(--subtle); }
+.lf-find-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-find-detail { flex: none; max-width: 150px; font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-find-none { color: var(--subtle); cursor: default !important; }

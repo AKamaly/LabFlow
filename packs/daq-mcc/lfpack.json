@@ -1,0 +1,10 @@
+{
+  "id": "daq-mcc",
+  "name": "MCC DAQ",
+  "version": "1.0.0",
+  "engineApi": 1,
+  "entry": "entry.ts",
+  "description": "Analog and digital I/O and hardware-timed scans on Measurement Computing (MCC) USB and Ethernet devices, through MCC's uldaq library. Needs uldaq built from MCC's source release. Includes a SIM device. Tested against a fake library only; not yet on real hardware.",
+  "author": "TestFlow Technologies Inc.",
+  "permissions": ["instruments", "native"]
+}

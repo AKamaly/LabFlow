@@ -1,0 +1,2 @@
+Title,SCPI Command,CMD TYPE,Data Name,Arg 1 Type,Arg 1 Values,Arg 2 Type,Arg 2 Values,Arg 3 Type,Arg 3 Values,Description,Library,Library Call,Bound To,Python Example (escaped),Notes
+Main_Template,,Order,Main_Template,None,None,None,None,None,None,Skeleton.,acmedaq,def main(): ...,card,import acmedaq,

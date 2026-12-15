@@ -1,0 +1,8 @@
+{
+  "about": "Fidelity scoreboard cases. fixturesDir holds licensed fixtures (empty while docs/interop/LEGAL.md is pending). synthetic names cases in test/fixtures/interop/synthetic-vis.ts. LabVIEW is a trademark of National Instruments.",
+  "fixturesDir": "docs/interop/fixtures",
+  "synthetic": [
+    "add-two", "scale", "for-sum", "for-index", "while-count", "case-text", "case-bool", "case-bool-default", "sequence", "strings",
+    "arrays", "records", "errors", "match", "compare", "trig", "subvi", "library-call", "unmapped-function", "event-structure"
+  ]
+}

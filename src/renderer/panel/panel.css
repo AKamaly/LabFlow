@@ -1,0 +1,154 @@
+.lf-panel-editor { display: flex; flex-direction: column; height: 100%; background: var(--bg); color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 13px; }
+.lf-panel-toolbar { display: flex; gap: 6px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--panel); }
+.lf-panel-toolbar button, .lf-mini { font: inherit; font-size: 12px; padding: 3px 8px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--card); color: var(--fg); cursor: pointer; }
+.lf-panel-toolbar button:disabled, .lf-mini:disabled { color: var(--subtle); cursor: default; opacity: 0.6; }
+.lf-panel-toolbar button:not(:disabled):hover, .lf-mini:not(:disabled):hover { border-color: var(--accent); }
+.lf-sep { width: 1px; height: 16px; background: var(--border); margin: 0 4px; }
+.lf-panel-scroll { flex: 1; overflow: auto; padding: 16px; }
+.lf-panel-canvas { position: relative; outline: none; background-color: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 8px 8px; }
+.lf-panel-editor[data-mode='run'] .lf-panel-canvas, .lf-panel-editor[data-mode='readonly'] .lf-panel-canvas { background-image: none; }
+.lf-panel-canvas:focus-visible { border-color: var(--accent); }
+.lf-panel-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--subtle); pointer-events: none; }
+.lf-item { position: absolute; box-sizing: border-box; }
+.lf-item[data-editing='true'] { cursor: move; }
+.lf-item[data-selected='true'] { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.lf-item-label { position: absolute; left: 0; bottom: 100%; padding-bottom: 2px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.lf-label-edit { font: inherit; font-size: 11px; padding: 1px 4px; border: 1px solid var(--accent); border-radius: 4px; background: var(--card); color: var(--fg); width: 120px; }
+.lf-item-body { width: 100%; height: 100%; }
+.lf-handle { position: absolute; width: 8px; height: 8px; margin: -4px; background: var(--card); border: 1.5px solid var(--accent); border-radius: 2px; }
+.lf-handle-nw { left: 0; top: 0; cursor: nwse-resize; } .lf-handle-n { left: 50%; top: 0; cursor: ns-resize; }
+.lf-handle-ne { left: 100%; top: 0; cursor: nesw-resize; } .lf-handle-e { left: 100%; top: 50%; cursor: ew-resize; }
+.lf-handle-se { left: 100%; top: 100%; cursor: nwse-resize; } .lf-handle-s { left: 50%; top: 100%; cursor: ns-resize; }
+.lf-handle-sw { left: 0; top: 100%; cursor: nesw-resize; } .lf-handle-w { left: 0; top: 50%; cursor: ew-resize; }
+.lf-marquee { position: absolute; border: 1px solid var(--accent); background: var(--accent-soft); opacity: 0.7; pointer-events: none; }
+
+/* Controls */
+.lf-ctl { box-sizing: border-box; width: 100%; height: 100%; font: inherit; color: var(--fg); }
+.lf-input, .lf-cell, .lf-select, .lf-textarea { box-sizing: border-box; font: inherit; color: var(--fg); background: var(--card);
+  border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; min-width: 0; }
+.lf-input:focus, .lf-cell:focus, .lf-select:focus, .lf-textarea:focus { outline: none; border-color: var(--accent); }
+.lf-input[readonly], .lf-cell[readonly] { background: var(--bg); }
+.lf-numeric { display: flex; align-items: center; gap: 6px; }
+.lf-numeric .lf-input { flex: 1; width: 100%; height: 100%; font-variant-numeric: tabular-nums; text-align: right; }
+.lf-unit { color: var(--muted); font-size: 12px; }
+.lf-text, .lf-select { width: 100%; height: 100%; }
+.lf-textarea { width: 100%; height: 100%; resize: none; }
+.lf-slider { display: flex; align-items: center; gap: 8px; }
+.lf-slider input[type='range'] { flex: 1; accent-color: var(--accent); }
+.lf-slider-value { min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
+.lf-gauge-track { fill: none; stroke: var(--border); stroke-width: 8; stroke-linecap: round; }
+.lf-gauge-fill { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; }
+.lf-gauge-needle { stroke: var(--fg); stroke-width: 2; stroke-linecap: round; }
+.lf-gauge-hub { fill: var(--fg); }
+.lf-gauge-text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.lf-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 0 8px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--card); cursor: pointer; font: inherit; color: var(--muted); }
+.lf-toggle[data-on='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.lf-toggle-knob { width: 16px; height: 16px; border-radius: 50%; background: var(--subtle); }
+.lf-toggle[data-on='true'] .lf-toggle-knob { background: var(--accent); }
+.lf-toggle:disabled { cursor: inherit; }
+.lf-button { border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; font: inherit; }
+.lf-button[data-on='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.lf-button:disabled { cursor: inherit; }
+.lf-led { display: block; border-radius: 50%; background: var(--border); border: 1px solid var(--subtle); width: 100%; height: 100%; }
+.lf-led[data-on='true'][data-token='ok'] { background: var(--ok); border-color: var(--ok); }
+.lf-led[data-on='true'][data-token='bad'] { background: var(--bad); border-color: var(--bad); }
+.lf-led[data-on='true'][data-token='accent'] { background: var(--accent); border-color: var(--accent); }
+.lf-path { display: flex; gap: 6px; } .lf-path .lf-input { flex: 1; min-width: 0; }
+.lf-array, .lf-record, .lf-table { overflow: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--card); padding: 4px; }
+.lf-array-row, .lf-record-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.lf-index { width: 20px; text-align: right; color: var(--subtle); font-size: 11px; }
+.lf-record-name { width: 64px; color: var(--muted); font-size: 12px; }
+.lf-cell { width: 100%; padding: 2px 6px; }
+.lf-cell-static { color: var(--muted); }
+.lf-array-tools { display: flex; gap: 6px; margin-top: 4px; }
+.lf-empty { color: var(--subtle); font-size: 12px; padding: 4px; }
+.lf-table table { border-collapse: collapse; width: 100%; } .lf-table td { padding: 1px; }
+.lf-errorbox { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); font-size: 12px; }
+.lf-errorbox[data-bad='true'] { border-color: var(--bad); color: var(--bad); }
+.lf-errorbox-state { font-weight: 600; } .lf-errorbox-source { color: var(--muted); }
+.lf-label-deco { display: flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--fg); }
+
+/* Composite controls */
+.lf-composite { position: relative; }
+.lf-composite[data-bad='true'] { outline: 1px solid var(--bad); outline-offset: 1px; border-radius: 4px; }
+.lf-comp-child { position: absolute; box-sizing: border-box; }
+.lf-comp-label { position: absolute; left: 0; bottom: 100%; padding-bottom: 2px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.lf-comp-note { display: flex; align-items: center; justify-content: center; padding: 4px 8px; border: 1px dashed var(--border); border-radius: 6px; color: var(--muted); font-size: 12px; }
+.lf-comp-note[data-bad='true'] { border-color: var(--bad); color: var(--bad); }
+.lf-comp-error { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 4px; font-size: 10px; color: var(--bad); background: var(--card); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Run-time properties set by property nodes. Tones use tokens only. */
+.lf-panel-editor[data-mode='run'] .lf-item[data-hidden='true'] { visibility: hidden; }
+.lf-panel-editor[data-mode='run'] .lf-item[data-disabled='true'] .lf-item-body { opacity: 0.45; pointer-events: none; }
+.lf-item[data-tone] .lf-item-body { border-radius: 4px; box-shadow: 0 0 0 2px var(--lf-tone); }
+.lf-item[data-tone] .lf-item-label { color: var(--lf-tone); }
+.lf-item[data-tone='ok'] { --lf-tone: var(--ok); }
+.lf-item[data-tone='warn'] { --lf-tone: var(--warn); }
+.lf-item[data-tone='bad'] { --lf-tone: var(--bad); }
+.lf-item[data-tone='accent'] { --lf-tone: var(--accent); }
+
+/* Tab pages, drawing order and window resize */
+.lf-item[data-off-page='true'] { display: none; }
+.lf-panel-scroll[data-fit='true'] { overflow: hidden; }
+.lf-panel-resize { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.lf-panel-resize select { font: inherit; font-size: 12px; padding: 2px 4px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); }
+
+/* Tab control */
+.lf-tabctl { display: flex; flex-direction: column; }
+.lf-tab-head { display: flex; gap: 2px; height: 28px; flex: none; align-items: flex-end; pointer-events: auto; overflow: hidden; }
+.lf-tab-cap { font: inherit; font-size: 12px; height: 26px; padding: 0 12px; border: 1px solid var(--border); border-bottom: none;
+  border-radius: 6px 6px 0 0; background: var(--bg); color: var(--muted); cursor: pointer; white-space: nowrap; }
+.lf-tab-cap[aria-selected='true'] { background: var(--card); color: var(--fg); height: 28px; border-color: var(--accent); }
+.lf-tab-cap:disabled { cursor: default; }
+.lf-tab-page { flex: 1; border: 1px solid var(--border); border-radius: 0 6px 6px 6px; background: var(--card); }
+
+/* Ring and enum, menu style */
+.lf-select[data-style='menu'] { border-color: transparent; background: transparent; font-weight: 600; }
+.lf-select[data-style='menu']:hover:not(:disabled) { border-color: var(--border); background: var(--card); }
+
+/* Listbox, multicolumn listbox and tree */
+.lf-listbox { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--card); }
+.lf-list-head { display: grid; grid-template-columns: repeat(var(--lf-cols, 1), minmax(0, 1fr)); flex: none; border-bottom: 1px solid var(--border); background: var(--bg); font-size: 12px; font-weight: 600; color: var(--muted); }
+.lf-list-rows { flex: 1; overflow: auto; outline: none; }
+.lf-tree { overflow: auto; outline: none; }
+.lf-list-row { display: grid; grid-template-columns: repeat(var(--lf-cols, 1), minmax(0, 1fr)); align-items: center; min-height: 22px; padding: 0 4px; cursor: default; user-select: none; }
+.lf-tree-row { display: flex; gap: 4px; }
+.lf-list-row[aria-selected='true'] { background: var(--accent-soft); color: var(--accent); }
+.lf-list-rows:focus-visible .lf-list-row[aria-selected='true'], .lf-tree:focus-visible .lf-list-row[aria-selected='true'] { outline: 1px solid var(--accent); outline-offset: -1px; }
+.lf-list-cell { padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-list-head .lf-list-cell { padding: 3px 6px; }
+.lf-tree-twist { width: 14px; height: 14px; padding: 0; border: none; background: none; cursor: pointer; position: relative; flex: none; }
+.lf-tree-twist::before { content: ''; position: absolute; left: 4px; top: 3px; border: 4px solid transparent; border-left: 5px solid var(--muted);
+  transition: transform 0.1s; transform-origin: 2px 4px; }
+.lf-tree-twist[data-open='true']::before { transform: rotate(90deg); }
+.lf-tree-leaf { width: 14px; flex: none; }
+
+/* Decorations */
+.lf-deco { display: block; box-sizing: border-box; border: 1px solid var(--border); background: var(--card); }
+.lf-deco[data-shape='roundRect'] { border-radius: 10px; }
+.lf-deco[data-shape='ellipse'] { border-radius: 50%; }
+.lf-deco-frame { position: relative; background: transparent; border-color: var(--subtle); border-radius: 6px; }
+.lf-deco-caption { position: absolute; left: 10px; top: 0; transform: translateY(-50%); padding: 0 4px; background: var(--panel); font-size: 12px; color: var(--muted); }
+.lf-deco-line line { stroke: var(--subtle); stroke-width: 2; }
+
+/* Slider variants and knob */
+.lf-slider[data-orient='vertical'] { flex-direction: column-reverse; }
+.lf-slider[data-orient='vertical'] input[type='range'] { writing-mode: vertical-lr; direction: rtl; flex: 1; min-height: 0; }
+.lf-fill-track { position: relative; flex: 1; align-self: stretch; margin: 4px 0; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); overflow: hidden; }
+.lf-fill-bar { position: absolute; left: 0; bottom: 0; top: 0; background: var(--accent); }
+.lf-fill[data-orient='vertical'] .lf-fill-track { margin: 0 auto; width: 60%; }
+.lf-fill[data-orient='vertical'] .lf-fill-bar { top: auto; right: 0; }
+.lf-fill-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lf-fill[data-orient='vertical'] .lf-fill-input { writing-mode: vertical-lr; direction: rtl; }
+.lf-gauge[data-style='knob'] { cursor: grab; outline: none; }
+.lf-gauge[data-style='knob']:focus-visible .lf-gauge-track { stroke: var(--accent); }
+.lf-knob-face { fill: var(--card); stroke: var(--border); }
+
+/* Tab onto a panel item while editing shows where focus is. */
+.lf-item:focus { outline: none; }
+.lf-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }

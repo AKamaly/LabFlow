@@ -1,0 +1,2 @@
+/* Settings > Python. The path takes the room; Check and Save Path sit at their own width. */
+.lf-set-form.lf-py-form { grid-template-columns: 1fr auto auto; }

@@ -1,0 +1,15 @@
+{
+  "format": "labflow.driver",
+  "version": 1,
+  "class": "scope",
+  "name": "LabFlow simulated oscilloscope",
+  "match": { "idn": "^LabFlow,SIM-SCOPE," },
+  "ops": {
+    "configure": {
+      "write": ["CHAN{{channel}}:SCAL {{vdiv}}", "CHAN{{channel}}:COUP {{coupling}}", "TIM:SCAL {{timebase}}", "TRIG:LEV {{trigger}}"],
+      "map": { "coupling": { "dc": "DC", "ac": "AC", "gnd": "GND" } }
+    },
+    "acquire": { "write": ["WAV:SOUR CHAN{{channel}}"], "query": "WAV:DATA?", "parse": "csvNumbers" },
+    "acquire.dt": { "query": "WAV:XINC?", "parse": "number" }
+  }
+}

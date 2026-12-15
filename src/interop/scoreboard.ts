@@ -1,0 +1,130 @@
+// Fidelity scoreboard: every licensed fixture and every synthetic case goes through translate, compile and
+// run, and the results are compared with the recorded outputs. The table goes to docs/interop/FIDELITY.md.
+// Bar, per measured set: at least 90% of cases with recorded outputs have outputs equal, and 100% compile apart from
+// known unmapped functions. While docs/interop/LEGAL.md is pending there are no fixtures, so the fixture set reads
+// "0 fixtures (pending legal)" and only the synthetic suite is measured.
+//
+// LabVIEW is a trademark of National Instruments.
+import { formatPercent } from './coverage';
+import { runCase, type FidelityCase } from './fidelity';
+import { listFixtures, loadFixture, fixtureCase, PENDING_LEGAL } from './fixtures';
+import type { InteropProfile } from './format';
+import type { FunctionMap } from './function-map';
+
+export const OUTPUTS_BAR = 0.9;
+export const TRADEMARK = 'LabVIEW is a trademark of National Instruments.';
+
+export interface ScoreRow {
+  name: string;
+  /** null when the fixture could not be decoded. */
+  mapped: number | null;
+  compileOk: boolean;
+  /** null when there are no recorded outputs, or the case did not compile. */
+  outputsEqual: boolean | null;
+  ms: number;
+  note: string;
+}
+
+export interface SetScore {
+  title: string;
+  rows: ScoreRow[];
+  compiled: number;
+  /** Cases with recorded outputs that ran. */
+  compared: number;
+  equal: number;
+  /** false when the set has no cases, so it is not measured. */
+  measured: boolean;
+  pass: boolean;
+}
+
+export interface Scoreboard {
+  fixtures: SetScore;
+  synthetic: SetScore;
+  pass: boolean;
+  markdown: string;
+}
+
+async function caseRow(c: FidelityCase, map: FunctionMap): Promise<ScoreRow> {
+  const r = await runCase(c, map);
+  const notes = [...r.errors, ...r.mismatches];
+  if (c.knownUnmapped?.length) notes.unshift(`known unmapped: ${c.knownUnmapped.join(', ')}`);
+  return { name: c.name, mapped: r.mapped, compileOk: r.compileOk, outputsEqual: r.outputsEqual, ms: r.ms, note: notes.join(' ') };
+}
+
+function score(title: string, rows: ScoreRow[]): SetScore {
+  const compiled = rows.filter((r) => r.compileOk).length;
+  const compared = rows.filter((r) => r.outputsEqual !== null).length;
+  const equal = rows.filter((r) => r.outputsEqual === true).length;
+  // Cases with recorded outputs that did not compile count as not equal.
+  const owed = compared + rows.filter((r) => r.outputsEqual === null && !r.compileOk).length;
+  const measured = rows.length > 0;
+  const pass = !measured || (compiled === rows.length && (owed === 0 || equal / owed >= OUTPUTS_BAR));
+  return { title, rows, compiled, compared: owed, equal, measured, pass };
+}
+
+const yes = (b: boolean | null) => (b === null ? 'not run' : b ? 'yes' : 'no');
+const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ');
+
+function table(s: SetScore): string[] {
+  const L = ['| Case | Mapped | Compile ok | Outputs equal | Time | Notes |', '| --- | --- | --- | --- | --- | --- |'];
+  for (const r of s.rows) {
+    L.push(`| ${cell(r.name)} | ${r.mapped === null ? 'n/a' : formatPercent(r.mapped)} | ${r.compileOk ? 'yes' : 'no'} | ${yes(r.outputsEqual)} | ${r.ms.toFixed(0)} ms | ${cell(r.note)} |`);
+  }
+  return L;
+}
+
+function summary(s: SetScore): string {
+  if (!s.measured) return `${s.title}: not measured.`;
+  const eq = s.compared === 0 ? 'no recorded outputs' : `${s.equal} of ${s.compared} with outputs equal (${formatPercent(s.equal / s.compared)})`;
+  return `${s.title}: ${s.rows.length} case(s), ${s.compiled} compile ok, ${eq}. ${s.pass ? 'Meets the bar.' : 'Below the bar.'}`;
+}
+
+export interface ScoreboardOptions {
+  map: FunctionMap;
+  fixturesDir: string;
+  /** Synthetic cases (test/fixtures/interop/synthetic-vis.ts), filtered by `only` when given. */
+  synthetic: FidelityCase[];
+  only?: string[];
+  profile?: InteropProfile;
+}
+
+export async function runScoreboard(o: ScoreboardOptions): Promise<Scoreboard> {
+  const fxRows: ScoreRow[] = [];
+  for (const f of listFixtures(o.fixturesDir)) {
+    const l = loadFixture(f, o.profile);
+    if (!l.vi) {
+      fxRows.push({ name: f.name, mapped: null, compileOk: false, outputsEqual: null, ms: 0, note: `Could not be decoded: ${l.error}` });
+      continue;
+    }
+    fxRows.push(await caseRow(fixtureCase({ ...l, vi: l.vi }), o.map));
+  }
+  let cases = o.synthetic;
+  if (o.only) {
+    const missing = o.only.filter((n) => !o.synthetic.some((c) => c.name === n));
+    if (missing.length) throw new Error(`cases.json lists synthetic case(s) that do not exist: ${missing.join(', ')}.`);
+    cases = o.only.map((n) => o.synthetic.find((c) => c.name === n)!);
+  }
+  const synRows: ScoreRow[] = [];
+  for (const c of cases) synRows.push(await caseRow(c, o.map));
+
+  const fixtures = score('Fixtures', fxRows);
+  const synthetic = score('Synthetic suite', synRows);
+  const pass = fixtures.pass && synthetic.pass;
+
+  const L: string[] = [
+    '# Translation fidelity',
+    '',
+    'Generated by `node evals/interop/run.mjs`. Do not edit by hand.',
+    '',
+    `Bar, per set: at least ${formatPercent(OUTPUTS_BAR)} of cases with recorded outputs have outputs equal, and every case compiles apart from known unmapped functions. Integers and text must match exactly; fractional numbers within 1e-9 relative.`,
+    '',
+    'The bar is the gate for calling the importer ready. Only the fixture set counts for that; the synthetic suite is our own decoded models and proves the translator, not the reader.',
+    '',
+    '## Fixtures',
+    '',
+  ];
+  if (!fixtures.measured) L.push(`0 fixtures (${PENDING_LEGAL}). See docs/interop/LEGAL.md.`);
+  else L.push(summary(fixtures), '', ...table(fixtures));
+  L.push('', '## Synthetic suite', '', summary(synthetic), '', ...table(synthetic), '', `Overall: ${pass ? 'meets the bar' : 'below the bar'}${fixtures.measured ? '' : ' (synthetic suite only; fixtures pending legal)'}.`, '', TRADEMARK, '');
+  return { fixtures, synthetic, pass, markdown: L.join('\n') };
+}

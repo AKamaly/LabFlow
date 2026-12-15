@@ -1,0 +1,597 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-tdms-log",
+  "name": "TDMS Log",
+  "description": "Writes a 50 Hz sine to a TDMS file with properties, then reads it back as a waveform.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "path",
+        "kind": "path",
+        "role": "control",
+        "label": "TDMS file",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 200,
+        "h": 28,
+        "type": {
+          "k": "path"
+        },
+        "value": "/tmp/labflow-example.tdms",
+        "props": {
+          "mode": "save"
+        }
+      },
+      {
+        "id": "trace",
+        "kind": "graph",
+        "role": "indicator",
+        "label": "Read back",
+        "showLabel": true,
+        "x": 40,
+        "y": 100,
+        "w": 360,
+        "h": 180,
+        "type": {
+          "k": "waveform"
+        },
+        "value": {
+          "t0": 0,
+          "dt": 1,
+          "y": []
+        },
+        "props": {}
+      },
+      {
+        "id": "count",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Samples in file",
+        "showLabel": true,
+        "x": 420,
+        "y": 100,
+        "w": 160,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "channels",
+        "kind": "array",
+        "role": "indicator",
+        "label": "Groups",
+        "showLabel": true,
+        "x": 420,
+        "y": 160,
+        "w": 200,
+        "h": 90,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "string"
+          }
+        },
+        "value": [],
+        "props": {}
+      },
+      {
+        "id": "err",
+        "kind": "errorBox",
+        "role": "indicator",
+        "label": "Error",
+        "showLabel": true,
+        "x": 420,
+        "y": 280,
+        "w": 220,
+        "h": 90,
+        "type": {
+          "k": "error"
+        },
+        "value": {
+          "status": false,
+          "code": 0,
+          "source": ""
+        },
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "path",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "path"
+        }
+      },
+      {
+        "id": "f",
+        "kind": "const",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 50
+        }
+      },
+      {
+        "id": "n",
+        "kind": "const",
+        "x": 40,
+        "y": 170,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 200
+        }
+      },
+      {
+        "id": "fs",
+        "kind": "const",
+        "x": 40,
+        "y": 220,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 2000
+        }
+      },
+      {
+        "id": "tone",
+        "kind": "sig.sine",
+        "x": 200,
+        "y": 120,
+        "config": {}
+      },
+      {
+        "id": "grp",
+        "kind": "const",
+        "x": 200,
+        "y": 260,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "Bench"
+        }
+      },
+      {
+        "id": "ch",
+        "kind": "const",
+        "x": 200,
+        "y": 310,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "Vout"
+        }
+      },
+      {
+        "id": "props",
+        "kind": "const",
+        "x": 200,
+        "y": 360,
+        "config": {
+          "type": {
+            "k": "record",
+            "fields": [
+              {
+                "name": "unit_string",
+                "type": {
+                  "k": "string"
+                }
+              },
+              {
+                "name": "operator",
+                "type": {
+                  "k": "string"
+                }
+              }
+            ]
+          },
+          "value": {
+            "unit_string": "V",
+            "operator": "LabFlow example"
+          }
+        }
+      },
+      {
+        "id": "open",
+        "kind": "tdms.open",
+        "x": 380,
+        "y": 40,
+        "config": {
+          "mode": "replace"
+        }
+      },
+      {
+        "id": "write",
+        "kind": "tdms.write",
+        "x": 540,
+        "y": 120,
+        "config": {}
+      },
+      {
+        "id": "setp",
+        "kind": "tdms.setProps",
+        "x": 700,
+        "y": 120,
+        "config": {}
+      },
+      {
+        "id": "read",
+        "kind": "tdms.read",
+        "x": 860,
+        "y": 120,
+        "config": {
+          "type": "waveform"
+        }
+      },
+      {
+        "id": "list",
+        "kind": "tdms.list",
+        "x": 1020,
+        "y": 120,
+        "config": {}
+      },
+      {
+        "id": "close",
+        "kind": "tdms.close",
+        "x": 1180,
+        "y": 120,
+        "config": {}
+      },
+      {
+        "id": "trace",
+        "kind": "terminal",
+        "x": 1020,
+        "y": 40,
+        "config": {
+          "item": "trace"
+        }
+      },
+      {
+        "id": "count",
+        "kind": "terminal",
+        "x": 1020,
+        "y": 260,
+        "config": {
+          "item": "count"
+        }
+      },
+      {
+        "id": "channels",
+        "kind": "terminal",
+        "x": 1180,
+        "y": 260,
+        "config": {
+          "item": "channels"
+        }
+      },
+      {
+        "id": "err",
+        "kind": "terminal",
+        "x": 1340,
+        "y": 120,
+        "config": {
+          "item": "err"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "path",
+          "port": "value"
+        },
+        "to": {
+          "node": "open",
+          "port": "path"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "f",
+          "port": "value"
+        },
+        "to": {
+          "node": "tone",
+          "port": "freq"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "tone",
+          "port": "n"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "fs",
+          "port": "value"
+        },
+        "to": {
+          "node": "tone",
+          "port": "fs"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "open",
+          "port": "ref"
+        },
+        "to": {
+          "node": "write",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "open",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "write",
+          "port": "errIn"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "grp",
+          "port": "value"
+        },
+        "to": {
+          "node": "write",
+          "port": "group"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "ch",
+          "port": "value"
+        },
+        "to": {
+          "node": "write",
+          "port": "channel"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "tone",
+          "port": "wave"
+        },
+        "to": {
+          "node": "write",
+          "port": "data"
+        }
+      },
+      {
+        "id": "w10",
+        "from": {
+          "node": "write",
+          "port": "ref"
+        },
+        "to": {
+          "node": "setp",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w11",
+        "from": {
+          "node": "write",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "setp",
+          "port": "errIn"
+        }
+      },
+      {
+        "id": "w12",
+        "from": {
+          "node": "grp",
+          "port": "value"
+        },
+        "to": {
+          "node": "setp",
+          "port": "group"
+        }
+      },
+      {
+        "id": "w13",
+        "from": {
+          "node": "ch",
+          "port": "value"
+        },
+        "to": {
+          "node": "setp",
+          "port": "channel"
+        }
+      },
+      {
+        "id": "w14",
+        "from": {
+          "node": "props",
+          "port": "value"
+        },
+        "to": {
+          "node": "setp",
+          "port": "properties"
+        }
+      },
+      {
+        "id": "w15",
+        "from": {
+          "node": "setp",
+          "port": "ref"
+        },
+        "to": {
+          "node": "read",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w16",
+        "from": {
+          "node": "setp",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "read",
+          "port": "errIn"
+        }
+      },
+      {
+        "id": "w17",
+        "from": {
+          "node": "grp",
+          "port": "value"
+        },
+        "to": {
+          "node": "read",
+          "port": "group"
+        }
+      },
+      {
+        "id": "w18",
+        "from": {
+          "node": "ch",
+          "port": "value"
+        },
+        "to": {
+          "node": "read",
+          "port": "channel"
+        }
+      },
+      {
+        "id": "w19",
+        "from": {
+          "node": "read",
+          "port": "data"
+        },
+        "to": {
+          "node": "trace",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w20",
+        "from": {
+          "node": "read",
+          "port": "total"
+        },
+        "to": {
+          "node": "count",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w21",
+        "from": {
+          "node": "read",
+          "port": "ref"
+        },
+        "to": {
+          "node": "list",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w22",
+        "from": {
+          "node": "read",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "list",
+          "port": "errIn"
+        }
+      },
+      {
+        "id": "w23",
+        "from": {
+          "node": "list",
+          "port": "ref"
+        },
+        "to": {
+          "node": "close",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w24",
+        "from": {
+          "node": "list",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "close",
+          "port": "errorIn"
+        }
+      },
+      {
+        "id": "w25",
+        "from": {
+          "node": "close",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "err",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w26",
+        "from": {
+          "node": "list",
+          "port": "groups"
+        },
+        "to": {
+          "node": "channels",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "trace",
+      "count"
+    ]
+  },
+  "icon": {
+    "text": "TDMS",
+    "glyph": "wave"
+  }
+}

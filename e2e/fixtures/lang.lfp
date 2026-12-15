@@ -1,0 +1,42 @@
+{
+  "format": "labflow.program", "version": 1, "id": "e2e-lang", "name": "Lang Semantics", "description": "",
+  "panel": { "width": 800, "height": 600, "items": [
+    { "id": "evens", "kind": "array", "role": "indicator", "label": "Evens", "showLabel": true, "x": 40, "y": 40, "w": 160, "h": 80,
+      "type": { "k": "array", "of": { "k": "i32" } }, "value": [], "props": {} }
+  ] },
+  "diagram": {
+    "nodes": [
+      { "id": "n", "kind": "const", "x": 20, "y": 60, "config": { "type": { "k": "i32" }, "value": 6 } },
+      { "id": "L", "kind": "loop.for", "x": 120, "y": 20, "w": 420, "h": 260,
+        "config": { "tunnels": [{ "id": "o", "dir": "out", "mode": "conditional" }], "shifts": [] },
+        "frames": [{ "id": "f0", "diagram": {
+          "nodes": [
+            { "id": "two", "kind": "const", "x": 20, "y": 90, "config": { "type": { "k": "i32" }, "value": 2 } },
+            { "id": "zero", "kind": "const", "x": 20, "y": 150, "config": { "type": { "k": "i32" }, "value": 0 } },
+            { "id": "m", "kind": "math.mod", "x": 120, "y": 60, "config": {} },
+            { "id": "eq", "kind": "cmp.eq", "x": 220, "y": 100, "config": {} },
+            { "id": "fb", "kind": "feedback", "x": 100, "y": 190, "config": { "type": { "k": "f64" } } },
+            { "id": "inc", "kind": "num.inc", "x": 260, "y": 150, "config": {} }
+          ],
+          "wires": [
+            { "id": "w1", "from": { "node": "@in", "port": "i" }, "to": { "node": "m", "port": "a" } },
+            { "id": "w2", "from": { "node": "two", "port": "value" }, "to": { "node": "m", "port": "b" } },
+            { "id": "w3", "from": { "node": "m", "port": "value" }, "to": { "node": "eq", "port": "a" } },
+            { "id": "w4", "from": { "node": "zero", "port": "value" }, "to": { "node": "eq", "port": "b" } },
+            { "id": "w5", "from": { "node": "@in", "port": "i" }, "to": { "node": "@out", "port": "tun:o" } },
+            { "id": "w6", "from": { "node": "eq", "port": "value" }, "to": { "node": "@out", "port": "cond:o" } },
+            { "id": "w7", "from": { "node": "fb", "port": "out" }, "to": { "node": "inc", "port": "x" } },
+            { "id": "w8", "from": { "node": "inc", "port": "value" }, "to": { "node": "fb", "port": "in" } }
+          ],
+          "notes": [] } }] },
+      { "id": "evens", "kind": "terminal", "x": 600, "y": 100, "config": { "item": "evens" } }
+    ],
+    "wires": [
+      { "id": "w10", "from": { "node": "n", "port": "value" }, "to": { "node": "L", "port": "count" } },
+      { "id": "w11", "from": { "node": "L", "port": "tun:o" }, "to": { "node": "evens", "port": "value" } }
+    ],
+    "notes": []
+  },
+  "connector": { "inputs": [], "outputs": [] },
+  "icon": { "text": "Lang", "glyph": "none" }
+}

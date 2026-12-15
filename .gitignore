@@ -1,0 +1,10 @@
+node_modules
+out
+dist
+# Windows native packages staged for the Windows build (scripts/win-natives.cjs).
+build/win-natives/
+test-results
+playwright-report
+build/icon.iconset
+e2e/screenshots/
+.DS_Store

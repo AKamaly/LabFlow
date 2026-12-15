@@ -1,0 +1,7 @@
+Title,SCPI Command,CMD TYPE,Data Name,Arg 1 Type,Arg 1 Values,Arg 2 Type,Arg 2 Values,Arg 3 Type,Arg 3 Values,Description,Library,Library Call,Bound To,Python Example,Notes
+Identify,*IDN?,Query,Identify,None,None,None,None,None,None,Identification.,,,,,
+Set_Voltage_Current,"APPLy <Channel>,<Voltage>,<Current>",Order,Set_Voltage_Current,Text,"CH1,CH2",Number,volts,Number,amperes,"Set one output's voltage and current limit.",,,,,
+Output_On,":OUTPut:STATe <Channel>,ON",Order,Output_On,Text,"CH1,CH2",None,None,None,None,Output on.,,,,,
+Output_Off,":OUTPut:STATe <Channel>,OFF",Order,Output_Off,Text,"CH1,CH2",None,None,None,None,Output off.,,,,,
+Measure_Voltage,:MEASure:VOLTage? <Channel>,Query,Measure_Voltage,Text,"CH1,CH2",None,None,None,None,Measured volts.,,,,,
+Math,<Output Variable>=<Equation>,Order,Math,Number,None,Text,None,None,None,Engine primitive.,,,,,

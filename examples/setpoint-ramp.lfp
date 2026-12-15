@@ -1,0 +1,329 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-setpoint-ramp",
+  "name": "Setpoint Ramp",
+  "description": "Ramp and rate limit.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "target",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Target",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 10,
+        "props": {}
+      },
+      {
+        "id": "v",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Ramp value",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "done",
+        "kind": "led",
+        "role": "indicator",
+        "label": "Done",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "bool"
+        },
+        "value": false,
+        "props": {}
+      },
+      {
+        "id": "lv",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Limited",
+        "showLabel": true,
+        "x": 40,
+        "y": 232,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "target",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "target"
+        }
+      },
+      {
+        "id": "rate",
+        "kind": "const",
+        "x": 40,
+        "y": 100,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 2
+        }
+      },
+      {
+        "id": "dt",
+        "kind": "const",
+        "x": 40,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 0.5
+        }
+      },
+      {
+        "id": "init",
+        "kind": "const",
+        "x": 40,
+        "y": 220,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 0
+        }
+      },
+      {
+        "id": "ramp",
+        "kind": "ctl.ramp",
+        "x": 220,
+        "y": 80,
+        "config": {}
+      },
+      {
+        "id": "lim",
+        "kind": "ctl.limit",
+        "x": 400,
+        "y": 80,
+        "config": {}
+      },
+      {
+        "id": "rise",
+        "kind": "const",
+        "x": 400,
+        "y": 200,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 1
+        }
+      },
+      {
+        "id": "fall",
+        "kind": "const",
+        "x": 400,
+        "y": 260,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 1
+        }
+      },
+      {
+        "id": "v",
+        "kind": "terminal",
+        "x": 580,
+        "y": 40,
+        "config": {
+          "item": "v"
+        }
+      },
+      {
+        "id": "done",
+        "kind": "terminal",
+        "x": 580,
+        "y": 100,
+        "config": {
+          "item": "done"
+        }
+      },
+      {
+        "id": "lv",
+        "kind": "terminal",
+        "x": 580,
+        "y": 160,
+        "config": {
+          "item": "lv"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "target",
+          "port": "value"
+        },
+        "to": {
+          "node": "ramp",
+          "port": "target"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "rate",
+          "port": "value"
+        },
+        "to": {
+          "node": "ramp",
+          "port": "rate"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "dt",
+          "port": "value"
+        },
+        "to": {
+          "node": "ramp",
+          "port": "dt"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "init",
+          "port": "value"
+        },
+        "to": {
+          "node": "ramp",
+          "port": "initial"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "ramp",
+          "port": "value"
+        },
+        "to": {
+          "node": "lim",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "rise",
+          "port": "value"
+        },
+        "to": {
+          "node": "lim",
+          "port": "rise"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "fall",
+          "port": "value"
+        },
+        "to": {
+          "node": "lim",
+          "port": "fall"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "dt",
+          "port": "value"
+        },
+        "to": {
+          "node": "lim",
+          "port": "dt"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "ramp",
+          "port": "value"
+        },
+        "to": {
+          "node": "v",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w10",
+        "from": {
+          "node": "ramp",
+          "port": "done"
+        },
+        "to": {
+          "node": "done",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w11",
+        "from": {
+          "node": "lim",
+          "port": "y"
+        },
+        "to": {
+          "node": "lv",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "target"
+    ],
+    "outputs": [
+      "v",
+      "done",
+      "lv"
+    ]
+  },
+  "icon": {
+    "text": "Setpoint Ram",
+    "glyph": "loop"
+  }
+}

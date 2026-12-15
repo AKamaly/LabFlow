@@ -1,0 +1,255 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-image-blobs",
+  "name": "Image Blobs",
+  "description": "Counts blobs in a simulated frame.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "img",
+        "kind": "image",
+        "role": "indicator",
+        "label": "Frame",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 240,
+        "h": 180,
+        "type": {
+          "k": "image"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "count",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Blob count",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "i32"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "areas",
+        "kind": "array",
+        "role": "indicator",
+        "label": "Areas",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 200,
+        "h": 80,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "cam",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "SIM::camera"
+        }
+      },
+      {
+        "id": "grab",
+        "kind": "img.grab",
+        "x": 200,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "gray",
+        "kind": "img.grayscale",
+        "x": 360,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "thr",
+        "kind": "img.threshold",
+        "x": 520,
+        "y": 40,
+        "config": {
+          "mode": "otsu"
+        }
+      },
+      {
+        "id": "lvl",
+        "kind": "const",
+        "x": 360,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 128
+        }
+      },
+      {
+        "id": "blobs",
+        "kind": "img.blobs",
+        "x": 700,
+        "y": 40,
+        "config": {
+          "level": 127,
+          "minArea": 4
+        }
+      },
+      {
+        "id": "img",
+        "kind": "terminal",
+        "x": 700,
+        "y": 200,
+        "config": {
+          "item": "img"
+        }
+      },
+      {
+        "id": "count",
+        "kind": "terminal",
+        "x": 900,
+        "y": 40,
+        "config": {
+          "item": "count"
+        }
+      },
+      {
+        "id": "areas",
+        "kind": "terminal",
+        "x": 900,
+        "y": 100,
+        "config": {
+          "item": "areas"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "cam",
+          "port": "value"
+        },
+        "to": {
+          "node": "grab",
+          "port": "device"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "grab",
+          "port": "image"
+        },
+        "to": {
+          "node": "gray",
+          "port": "image"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "gray",
+          "port": "image"
+        },
+        "to": {
+          "node": "thr",
+          "port": "image"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "lvl",
+          "port": "value"
+        },
+        "to": {
+          "node": "thr",
+          "port": "level"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "thr",
+          "port": "image"
+        },
+        "to": {
+          "node": "blobs",
+          "port": "image"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "grab",
+          "port": "image"
+        },
+        "to": {
+          "node": "img",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "blobs",
+          "port": "count"
+        },
+        "to": {
+          "node": "count",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "blobs",
+          "port": "areas"
+        },
+        "to": {
+          "node": "areas",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "img",
+      "count",
+      "areas"
+    ]
+  },
+  "icon": {
+    "text": "Image Blobs",
+    "glyph": "check"
+  }
+}

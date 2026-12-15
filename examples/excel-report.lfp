@@ -1,0 +1,341 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-excel-report",
+  "name": "Excel Report",
+  "description": "Writes results to a workbook.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "path",
+        "kind": "path",
+        "role": "control",
+        "label": "Workbook",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 240,
+        "h": 28,
+        "type": {
+          "k": "path"
+        },
+        "value": "/tmp/labflow-results.xlsx",
+        "props": {
+          "mode": "save"
+        }
+      },
+      {
+        "id": "saved",
+        "kind": "path",
+        "role": "indicator",
+        "label": "Saved to",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 240,
+        "h": 28,
+        "type": {
+          "k": "path"
+        },
+        "value": "",
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "path",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "path"
+        }
+      },
+      {
+        "id": "sheet",
+        "kind": "const",
+        "x": 240,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "Results"
+        }
+      },
+      {
+        "id": "c1",
+        "kind": "const",
+        "x": 240,
+        "y": 220,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "A1"
+        }
+      },
+      {
+        "id": "title",
+        "kind": "const",
+        "x": 240,
+        "y": 280,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "Bench results"
+        }
+      },
+      {
+        "id": "c2",
+        "kind": "const",
+        "x": 440,
+        "y": 220,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "A3"
+        }
+      },
+      {
+        "id": "data",
+        "kind": "const",
+        "x": 440,
+        "y": 280,
+        "config": {
+          "type": {
+            "k": "array",
+            "of": {
+              "k": "array",
+              "of": {
+                "k": "f64"
+              }
+            }
+          },
+          "value": [
+            [
+              1,
+              3.3
+            ],
+            [
+              2,
+              3.31
+            ],
+            [
+              3,
+              3.29
+            ]
+          ]
+        }
+      },
+      {
+        "id": "hdr",
+        "kind": "const",
+        "x": 440,
+        "y": 340,
+        "config": {
+          "type": {
+            "k": "array",
+            "of": {
+              "k": "string"
+            }
+          },
+          "value": [
+            "Run",
+            "Volts"
+          ]
+        }
+      },
+      {
+        "id": "open",
+        "kind": "xl.open",
+        "x": 240,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "cell",
+        "kind": "xl.writeCell",
+        "x": 440,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "tbl",
+        "kind": "xl.writeTable",
+        "x": 640,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "save",
+        "kind": "xl.save",
+        "x": 840,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "saved",
+        "kind": "terminal",
+        "x": 1000,
+        "y": 40,
+        "config": {
+          "item": "saved"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "path",
+          "port": "value"
+        },
+        "to": {
+          "node": "open",
+          "port": "path"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "open",
+          "port": "wb"
+        },
+        "to": {
+          "node": "cell",
+          "port": "wb"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "sheet",
+          "port": "value"
+        },
+        "to": {
+          "node": "cell",
+          "port": "sheet"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "c1",
+          "port": "value"
+        },
+        "to": {
+          "node": "cell",
+          "port": "cell"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "title",
+          "port": "value"
+        },
+        "to": {
+          "node": "cell",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "cell",
+          "port": "wb"
+        },
+        "to": {
+          "node": "tbl",
+          "port": "wb"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "sheet",
+          "port": "value"
+        },
+        "to": {
+          "node": "tbl",
+          "port": "sheet"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "c2",
+          "port": "value"
+        },
+        "to": {
+          "node": "tbl",
+          "port": "cell"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "data",
+          "port": "value"
+        },
+        "to": {
+          "node": "tbl",
+          "port": "data"
+        }
+      },
+      {
+        "id": "w10",
+        "from": {
+          "node": "hdr",
+          "port": "value"
+        },
+        "to": {
+          "node": "tbl",
+          "port": "header"
+        }
+      },
+      {
+        "id": "w11",
+        "from": {
+          "node": "tbl",
+          "port": "wb"
+        },
+        "to": {
+          "node": "save",
+          "port": "wb"
+        }
+      },
+      {
+        "id": "w12",
+        "from": {
+          "node": "save",
+          "port": "path"
+        },
+        "to": {
+          "node": "saved",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "path"
+    ],
+    "outputs": [
+      "saved"
+    ]
+  },
+  "icon": {
+    "text": "Excel Report",
+    "glyph": "file"
+  }
+}

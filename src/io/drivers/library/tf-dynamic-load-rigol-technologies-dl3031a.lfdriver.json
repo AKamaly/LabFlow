@@ -1,0 +1,54 @@
+{
+  "format": "labflow.driver",
+  "version": 1,
+  "class": "eload",
+  "name": "Rigol Technologies DL3031A",
+  "source": "testflow-catalog:Dynamic-Load-Rigol-Technologies-DL3031A",
+  "match": {
+    "idn": "^[^,]*,\\s*DL3031A(?![A-Z0-9])"
+  },
+  "ops": {
+    "set.cc": {
+      "write": [
+        "SOUR:FUNC CURR",
+        "SOUR:CURR:LEV:IMM {{value}}"
+      ]
+    },
+    "set.cv": {
+      "write": [
+        "SOUR:FUNC VOLT",
+        "SOUR:VOLT:LEV:IMM {{value}}"
+      ]
+    },
+    "set.cr": {
+      "write": [
+        "SOUR:FUNC RES",
+        "SOUR:RES:LEV:IMM {{value}}"
+      ]
+    },
+    "set.cp": {
+      "write": [
+        "SOUR:FUNC POW",
+        "SOUR:POW:LEV:IMM {{value}}"
+      ]
+    },
+    "input.on": {
+      "write": [
+        "SOURCE:INPUT:STAT ON"
+      ]
+    },
+    "input.off": {
+      "write": [
+        "SOURCE:INPUT:STAT OFF"
+      ]
+    },
+    "measure.volts": {
+      "query": "MEAS:VOLT:DC?",
+      "parse": "number"
+    },
+    "measure.amps": {
+      "query": "MEAS:CURR:DC?",
+      "parse": "number"
+    }
+  }
+}

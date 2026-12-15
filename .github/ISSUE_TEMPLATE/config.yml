@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas (Discussions)
+    url: https://github.com/AKamaly/LabFlow/discussions
+    about: Ask how to do something, share a program, or float an idea before filing an issue.
+  - name: TestFlow website
+    url: https://testflowinc.com
+    about: About TestFlow, the team that builds LabFlow.

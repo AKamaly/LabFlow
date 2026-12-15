@@ -1,0 +1,36 @@
+.lf-inspector {
+  position: absolute; top: 52px; inset-inline-end: 12px; width: 300px; max-height: calc(100% - 72px); z-index: 50;
+  display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: var(--shadow); font-size: 12px; color: var(--fg);
+}
+.lf-insp-bar {
+  display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid var(--border); font-weight: 600; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.lf-insp-bar button { border: none; background: transparent; color: var(--subtle); font-size: 16px; cursor: pointer; }
+.lf-insp-body { overflow: auto; padding: 10px 12px 12px; }
+.lf-insp-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.lf-insp-title { font-size: 14px; font-weight: 600; }
+.lf-insp-kind { font-family: var(--mono); font-size: 10px; color: var(--subtle); }
+.lf-insp-section { margin: 12px 0 6px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); }
+.lf-insp-row { display: grid; grid-template-columns: 96px 1fr; align-items: start; gap: 8px; margin-bottom: 6px; }
+.lf-insp-label { color: var(--muted); padding-top: 4px; }
+.lf-insp-control { min-width: 0; display: flex; }
+.lf-insp-control input[type='text'], .lf-insp-control input[type='number'], .lf-insp-control input:not([type]),
+.lf-insp-control select, .lf-insp-control textarea, .lf-insp-list input, .lf-insp-list select {
+  width: 100%; min-width: 0; box-sizing: border-box; padding: 3px 6px; font: inherit; color: var(--fg);
+  background: var(--card); border: 1px solid var(--border); border-radius: 5px;
+}
+.lf-insp-control input:focus, .lf-insp-control select:focus, .lf-insp-control textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.lf-insp-control textarea { resize: vertical; }
+.lf-insp-static { padding-top: 4px; color: var(--fg); }
+.lf-insp-static.grow { flex: 1; padding-top: 2px; }
+.lf-insp-note { color: var(--subtle); padding: 4px 0; }
+.lf-insp-doc { margin: 0; color: var(--muted); line-height: 1.45; }
+.lf-insp-json { margin: 0; font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: pre-wrap; }
+.lf-insp-list { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.lf-insp-list-row { display: flex; gap: 4px; align-items: center; }
+.lf-insp-list-row button, .lf-insp-add {
+  border: 1px solid var(--border); background: var(--card); color: var(--muted); border-radius: 5px; padding: 1px 6px; cursor: pointer; font: inherit;
+}
+.lf-insp-add { align-self: flex-start; }

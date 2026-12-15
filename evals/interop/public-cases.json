@@ -1,0 +1,24 @@
+{
+  "about": "Expected outputs for VIs in the public set (public-vis/). Each case names where its numbers come from; none is taken from running LabVIEW. LabVIEW is a trademark of National Instruments.",
+  "cases": [
+    { "repo": "emilybache__Parrot-Refactoring-Kata", "vi": "LabVIEW/Parrot/Load Factor.vi", "inputs": {}, "expected": { "Load Factor": 9 },
+      "source": "kata spec: load factor 9.0 (same constant in the kata's other languages)" },
+    { "repo": "emilybache__Parrot-Refactoring-Kata", "vi": "LabVIEW/Parrot/Compute Base Speed.vi", "inputs": {}, "expected": { "Base Speed": 12 },
+      "source": "kata spec: base speed 12.0" },
+    { "repo": "rcpacini__LabVIEW-Hashlib", "vi": "Source/reverse_bits.vi", "inputs": { "U8 Bits in": 1 }, "expected": { "Reversed Bits U8 out": 128 },
+      "source": "bit reversal of 00000001 is 10000000" },
+    { "repo": "rcpacini__LabVIEW-Hashlib", "vi": "Source/reverse_bits.vi", "inputs": { "U8 Bits in": 6 }, "expected": { "Reversed Bits U8 out": 96 },
+      "source": "bit reversal of 00000110 is 01100000" },
+    { "repo": "rfporter__Modbus-Master", "vi": "MB_ADU_ASCII/Calc LRC-8.vi", "inputs": { "Frame in": [17, 3, 0, 107, 0, 3] }, "expected": { "LRC-8": 126 },
+      "source": "Modbus over serial line guide, LRC example: 11 03 00 6B 00 03 gives 7E" },
+    { "repo": "rfporter__Modbus-Master", "vi": "MB_ADU_ASCII/Calc LRC-8.vi", "inputs": { "Frame in": [1, 2] }, "expected": { "LRC-8": 253 },
+      "source": "LRC is the two's complement of the 8-bit sum: -(1+2) mod 256 = 253" },
+    { "repo": "rfporter__Modbus-Master", "vi": "MB_PDU/Build_Read Holding Registers.vi", "inputs": { "starting address": 107, "quantity": 3 },
+      "expected": { "MB_PDU": { "Function Code": 3, "Data": [0, 107, 0, 3], "RTU_DataBytes": 7 } },
+      "source": "Modbus application protocol, Read Holding Registers request example: function 03, starting address 00 6B, quantity 00 03 (big-endian); RTU_DataBytes is quantity x 2 + 1 on the VI's own diagram" },
+    { "repo": "EasonNYC__NASA-Robot-2014-Labview", "vi": "Battery Percentage (SubVI).vi", "inputs": { "Min Battery Voltage": 10, "Max Battery Voltage": 14, "Battery Voltage": 12 },
+      "expected": { "Battery Percent Remaining": 50 }, "source": "derived from the labels: 100 * (V - min) / (max - min)" },
+    { "repo": "SoftwareMinimalist__Tree-Map-API", "vi": "Source/Utility/Build Node Path.vi", "inputs": { "Parent Path": "root", "Node Name": "leaf" },
+      "expected": { "Node Path": "root\\leaf" }, "source": "derived from the labels: parent path, backslash, node name" }
+  ]
+}

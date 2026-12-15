@@ -1,0 +1,481 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "template-workers",
+  "name": "{{name}}",
+  "description": "Workers: the main program starts N copies of Worker without waiting, each puts its result on a shared queue named \"results\", then the main program waits for every job and takes N results off the queue.",
+  "panel": {
+    "width": 640,
+    "height": 480,
+    "items": [
+      {
+        "id": "n",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Workers",
+        "showLabel": true,
+        "x": 32,
+        "y": 176,
+        "w": 160,
+        "h": 24,
+        "type": {
+          "k": "i32"
+        },
+        "value": 3,
+        "props": {}
+      },
+      {
+        "id": "results",
+        "kind": "array",
+        "role": "indicator",
+        "label": "Results",
+        "showLabel": true,
+        "x": 320,
+        "y": 240,
+        "w": 160,
+        "h": 24,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      },
+      {
+        "id": "returned",
+        "kind": "array",
+        "role": "indicator",
+        "label": "Returned values",
+        "showLabel": true,
+        "x": 320,
+        "y": 304,
+        "w": 160,
+        "h": 24,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "qname",
+        "kind": "const",
+        "x": 20,
+        "y": 20,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "results"
+        }
+      },
+      {
+        "id": "mkq",
+        "kind": "q.create",
+        "x": 100,
+        "y": 20,
+        "config": {
+          "type": {
+            "k": "f64"
+          }
+        }
+      },
+      {
+        "id": "n",
+        "kind": "terminal",
+        "x": 20,
+        "y": 120,
+        "config": {
+          "item": "n"
+        }
+      },
+      {
+        "id": "starts",
+        "kind": "loop.for",
+        "x": 220,
+        "y": 40,
+        "w": 480,
+        "h": 260,
+        "label": "Start workers",
+        "config": {
+          "tunnels": [
+            {
+              "dir": "in",
+              "id": "q"
+            },
+            {
+              "dir": "out",
+              "id": "jobs",
+              "mode": "index"
+            }
+          ]
+        },
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "start",
+                  "kind": "prog.start",
+                  "x": 40,
+                  "y": 40,
+                  "config": {
+                    "path": "Worker.lfp"
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w13",
+                  "from": {
+                    "node": "@in",
+                    "port": "i"
+                  },
+                  "to": {
+                    "node": "start",
+                    "port": "in:index"
+                  }
+                },
+                {
+                  "id": "w14",
+                  "from": {
+                    "node": "start",
+                    "port": "job"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:jobs"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "waits",
+        "kind": "loop.for",
+        "x": 220,
+        "y": 240,
+        "w": 480,
+        "h": 260,
+        "label": "Wait for workers",
+        "config": {
+          "tunnels": [
+            {
+              "dir": "in",
+              "id": "jobs",
+              "mode": "index"
+            },
+            {
+              "dir": "out",
+              "id": "done",
+              "mode": "index"
+            }
+          ]
+        },
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "wait",
+                  "kind": "prog.wait",
+                  "x": 40,
+                  "y": 40,
+                  "config": {
+                    "path": "Worker.lfp"
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w15",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:jobs"
+                  },
+                  "to": {
+                    "node": "wait",
+                    "port": "job"
+                  }
+                },
+                {
+                  "id": "w16",
+                  "from": {
+                    "node": "wait",
+                    "port": "out:value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:done"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "collect",
+        "kind": "loop.for",
+        "x": 220,
+        "y": 440,
+        "w": 480,
+        "h": 260,
+        "label": "Collect results",
+        "config": {
+          "tunnels": [
+            {
+              "dir": "in",
+              "id": "q"
+            },
+            {
+              "dir": "in",
+              "id": "after"
+            },
+            {
+              "dir": "out",
+              "id": "vals",
+              "mode": "index"
+            },
+            {
+              "dir": "out",
+              "id": "qOut",
+              "mode": "last"
+            }
+          ]
+        },
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "deq",
+                  "kind": "q.dequeue",
+                  "x": 40,
+                  "y": 40,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w17",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:q"
+                  },
+                  "to": {
+                    "node": "deq",
+                    "port": "queue"
+                  }
+                },
+                {
+                  "id": "w18",
+                  "from": {
+                    "node": "deq",
+                    "port": "element"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:vals"
+                  }
+                },
+                {
+                  "id": "w19",
+                  "from": {
+                    "node": "deq",
+                    "port": "queueOut"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:qOut"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "sort",
+        "kind": "arr.sort",
+        "x": 760,
+        "y": 440,
+        "config": {}
+      },
+      {
+        "id": "release",
+        "kind": "q.release",
+        "x": 760,
+        "y": 520,
+        "config": {}
+      },
+      {
+        "id": "results",
+        "kind": "terminal",
+        "x": 900,
+        "y": 440,
+        "config": {
+          "item": "results"
+        }
+      },
+      {
+        "id": "returned",
+        "kind": "terminal",
+        "x": 900,
+        "y": 240,
+        "config": {
+          "item": "returned"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w20",
+        "from": {
+          "node": "qname",
+          "port": "value"
+        },
+        "to": {
+          "node": "mkq",
+          "port": "name"
+        }
+      },
+      {
+        "id": "w21",
+        "from": {
+          "node": "mkq",
+          "port": "queue"
+        },
+        "to": {
+          "node": "starts",
+          "port": "tun:q"
+        }
+      },
+      {
+        "id": "w22",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "starts",
+          "port": "count"
+        }
+      },
+      {
+        "id": "w23",
+        "from": {
+          "node": "starts",
+          "port": "tun:jobs"
+        },
+        "to": {
+          "node": "waits",
+          "port": "tun:jobs"
+        }
+      },
+      {
+        "id": "w24",
+        "from": {
+          "node": "waits",
+          "port": "tun:done"
+        },
+        "to": {
+          "node": "returned",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w25",
+        "from": {
+          "node": "mkq",
+          "port": "queue"
+        },
+        "to": {
+          "node": "collect",
+          "port": "tun:q"
+        }
+      },
+      {
+        "id": "w26",
+        "from": {
+          "node": "waits",
+          "port": "tun:done"
+        },
+        "to": {
+          "node": "collect",
+          "port": "tun:after"
+        }
+      },
+      {
+        "id": "w27",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "collect",
+          "port": "count"
+        }
+      },
+      {
+        "id": "w28",
+        "from": {
+          "node": "collect",
+          "port": "tun:vals"
+        },
+        "to": {
+          "node": "sort",
+          "port": "arr"
+        }
+      },
+      {
+        "id": "w29",
+        "from": {
+          "node": "sort",
+          "port": "arr"
+        },
+        "to": {
+          "node": "results",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w30",
+        "from": {
+          "node": "collect",
+          "port": "tun:qOut"
+        },
+        "to": {
+          "node": "release",
+          "port": "queue"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": []
+  },
+  "icon": {
+    "text": "{{name}}",
+    "glyph": "loop"
+  }
+}

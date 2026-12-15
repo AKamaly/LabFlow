@@ -1,0 +1,11 @@
+{
+  "name": "State machine",
+  "description": "A While loop and a Case that step through Init, Idle, Measure and Stop.",
+  "params": [
+    {
+      "key": "name",
+      "label": "Project name",
+      "default": "State Machine"
+    }
+  ]
+}

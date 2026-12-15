@@ -1,0 +1,307 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-list-statistics",
+  "name": "List Statistics",
+  "description": "Summarises a list of readings.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "osum",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Sum",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "omean",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Mean",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "osd",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Std dev",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "omin",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Min",
+        "showLabel": true,
+        "x": 40,
+        "y": 232,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "omax",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Max",
+        "showLabel": true,
+        "x": 40,
+        "y": 296,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "data",
+        "kind": "const",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "type": {
+            "k": "array",
+            "of": {
+              "k": "f64"
+            }
+          },
+          "value": [
+            3.3,
+            3.31,
+            3.29,
+            3.32,
+            3.28
+          ]
+        }
+      },
+      {
+        "id": "sum",
+        "kind": "arr.sum",
+        "x": 220,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "mean",
+        "kind": "arr.mean",
+        "x": 220,
+        "y": 120,
+        "config": {}
+      },
+      {
+        "id": "sd",
+        "kind": "arr.stdev",
+        "x": 220,
+        "y": 200,
+        "config": {}
+      },
+      {
+        "id": "mm",
+        "kind": "arr.minMax",
+        "x": 220,
+        "y": 280,
+        "config": {}
+      },
+      {
+        "id": "osum",
+        "kind": "terminal",
+        "x": 400,
+        "y": 40,
+        "config": {
+          "item": "osum"
+        }
+      },
+      {
+        "id": "omean",
+        "kind": "terminal",
+        "x": 400,
+        "y": 120,
+        "config": {
+          "item": "omean"
+        }
+      },
+      {
+        "id": "osd",
+        "kind": "terminal",
+        "x": 400,
+        "y": 200,
+        "config": {
+          "item": "osd"
+        }
+      },
+      {
+        "id": "omin",
+        "kind": "terminal",
+        "x": 400,
+        "y": 280,
+        "config": {
+          "item": "omin"
+        }
+      },
+      {
+        "id": "omax",
+        "kind": "terminal",
+        "x": 400,
+        "y": 340,
+        "config": {
+          "item": "omax"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "data",
+          "port": "value"
+        },
+        "to": {
+          "node": "sum",
+          "port": "arr"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "data",
+          "port": "value"
+        },
+        "to": {
+          "node": "mean",
+          "port": "arr"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "data",
+          "port": "value"
+        },
+        "to": {
+          "node": "sd",
+          "port": "arr"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "data",
+          "port": "value"
+        },
+        "to": {
+          "node": "mm",
+          "port": "arr"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "sum",
+          "port": "value"
+        },
+        "to": {
+          "node": "osum",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "mean",
+          "port": "value"
+        },
+        "to": {
+          "node": "omean",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "sd",
+          "port": "value"
+        },
+        "to": {
+          "node": "osd",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "mm",
+          "port": "min"
+        },
+        "to": {
+          "node": "omin",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "mm",
+          "port": "max"
+        },
+        "to": {
+          "node": "omax",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "osum",
+      "omean",
+      "osd",
+      "omin",
+      "omax"
+    ]
+  },
+  "icon": {
+    "text": "List Statist",
+    "glyph": "none"
+  }
+}

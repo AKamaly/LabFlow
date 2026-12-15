@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- LabFlow app icon (TestFlow, 2026-12-14). Our own mark: two input
+       terminals wired into a function node, flowing out to the right,
+       dark ink on an amber tile. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD94A"/>
+      <stop offset="1" stop-color="#F5A800"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#tile)"/>
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#gloss)"/>
+  <g transform="translate(-26 0)">
+    <g fill="none" stroke="#1b1608" stroke-width="40" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M330 352 H420 V452 H520"/>
+      <path d="M330 672 H420 V572 H520"/>
+      <path d="M720 512 H800"/>
+    </g>
+    <g fill="#1b1608">
+      <rect x="204" y="292" width="126" height="120" rx="26"/>
+      <rect x="204" y="612" width="126" height="120" rx="26"/>
+      <rect x="520" y="392" width="200" height="240" rx="48"/>
+      <path d="M790 452 L870 512 L790 572 Z" stroke="#1b1608" stroke-width="16" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

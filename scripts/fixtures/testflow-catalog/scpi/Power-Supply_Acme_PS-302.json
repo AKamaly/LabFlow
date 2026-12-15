@@ -1,0 +1,7 @@
+{
+  "docId": "Power-Supply-Acme-PS-302",
+  "instrumentType": "Power-Supply",
+  "manufacturer": "Acme",
+  "model": "PS-302",
+  "flags": { "language": "scpi" }
+}

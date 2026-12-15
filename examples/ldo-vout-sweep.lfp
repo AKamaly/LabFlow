@@ -1,0 +1,1632 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-ldo-vout-sweep",
+  "name": "LDO Vout Sweep",
+  "description": "Sweeps an LDO input and checks its output stays within 3.3 V +/-2%.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "psu",
+        "kind": "resource",
+        "role": "control",
+        "label": "PSU resource",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 216,
+        "h": 28,
+        "type": {
+          "k": "string"
+        },
+        "value": "SIM::PSU",
+        "props": {}
+      },
+      {
+        "id": "dmm",
+        "kind": "resource",
+        "role": "control",
+        "label": "DMM resource",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 216,
+        "h": 28,
+        "type": {
+          "k": "string"
+        },
+        "value": "SIM::DMM",
+        "props": {}
+      },
+      {
+        "id": "start",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Vin start (V)",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 3.6,
+        "props": {}
+      },
+      {
+        "id": "stop",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Vin stop (V)",
+        "showLabel": true,
+        "x": 40,
+        "y": 232,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 5.5,
+        "props": {}
+      },
+      {
+        "id": "step",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Vin step (V)",
+        "showLabel": true,
+        "x": 40,
+        "y": 296,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0.1,
+        "props": {}
+      },
+      {
+        "id": "ilim",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Current limit (A)",
+        "showLabel": true,
+        "x": 40,
+        "y": 360,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0.5,
+        "props": {}
+      },
+      {
+        "id": "settle",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Settle (ms)",
+        "showLabel": true,
+        "x": 320,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 50,
+        "props": {}
+      },
+      {
+        "id": "lo",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Vout low (V)",
+        "showLabel": true,
+        "x": 320,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 3.234,
+        "props": {}
+      },
+      {
+        "id": "hi",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Vout high (V)",
+        "showLabel": true,
+        "x": 320,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 3.366,
+        "props": {}
+      },
+      {
+        "id": "graph",
+        "kind": "xyGraph",
+        "role": "indicator",
+        "label": "Vout vs Vin",
+        "showLabel": true,
+        "x": 320,
+        "y": 232,
+        "w": 360,
+        "h": 200,
+        "type": {
+          "k": "record",
+          "fields": [
+            {
+              "name": "x",
+              "type": {
+                "k": "array",
+                "of": {
+                  "k": "f64"
+                }
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "k": "array",
+                "of": {
+                  "k": "f64"
+                }
+              }
+            }
+          ]
+        },
+        "value": 0,
+        "props": {
+          "xLabel": "Vin (V)",
+          "yLabel": "Vout (V)",
+          "lowLimit": 3.234,
+          "highLimit": 3.366
+        }
+      },
+      {
+        "id": "pass",
+        "kind": "led",
+        "role": "indicator",
+        "label": "PASS",
+        "showLabel": true,
+        "x": 320,
+        "y": 296,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "bool"
+        },
+        "value": false,
+        "props": {}
+      },
+      {
+        "id": "points",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Points",
+        "showLabel": true,
+        "x": 320,
+        "y": 360,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "i32"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "worstv",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Worst Vout (V)",
+        "showLabel": true,
+        "x": 600,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "reg",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Line regulation (mV)",
+        "showLabel": true,
+        "x": 600,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "status",
+        "kind": "text",
+        "role": "indicator",
+        "label": "Status",
+        "showLabel": true,
+        "x": 600,
+        "y": 168,
+        "w": 280,
+        "h": 28,
+        "type": {
+          "k": "string"
+        },
+        "value": "",
+        "props": {}
+      },
+      {
+        "id": "err",
+        "kind": "errorBox",
+        "role": "indicator",
+        "label": "Error",
+        "showLabel": true,
+        "x": 600,
+        "y": 232,
+        "w": 240,
+        "h": 56,
+        "type": {
+          "k": "error"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "psu",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "psu"
+        }
+      },
+      {
+        "id": "dmm",
+        "kind": "terminal",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "item": "dmm"
+        }
+      },
+      {
+        "id": "start",
+        "kind": "terminal",
+        "x": 40,
+        "y": 200,
+        "config": {
+          "item": "start"
+        }
+      },
+      {
+        "id": "stop",
+        "kind": "terminal",
+        "x": 40,
+        "y": 260,
+        "config": {
+          "item": "stop"
+        }
+      },
+      {
+        "id": "step",
+        "kind": "terminal",
+        "x": 40,
+        "y": 320,
+        "config": {
+          "item": "step"
+        }
+      },
+      {
+        "id": "ilim",
+        "kind": "terminal",
+        "x": 40,
+        "y": 380,
+        "config": {
+          "item": "ilim"
+        }
+      },
+      {
+        "id": "settle",
+        "kind": "terminal",
+        "x": 40,
+        "y": 440,
+        "config": {
+          "item": "settle"
+        }
+      },
+      {
+        "id": "lo",
+        "kind": "terminal",
+        "x": 40,
+        "y": 500,
+        "config": {
+          "item": "lo"
+        }
+      },
+      {
+        "id": "hi",
+        "kind": "terminal",
+        "x": 40,
+        "y": 560,
+        "config": {
+          "item": "hi"
+        }
+      },
+      {
+        "id": "op",
+        "kind": "instr.open",
+        "x": 240,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "od",
+        "kind": "instr.open",
+        "x": 240,
+        "y": 120,
+        "config": {}
+      },
+      {
+        "id": "span",
+        "kind": "num.sub",
+        "x": 240,
+        "y": 220,
+        "config": {}
+      },
+      {
+        "id": "div",
+        "kind": "num.div",
+        "x": 360,
+        "y": 220,
+        "config": {}
+      },
+      {
+        "id": "rnd",
+        "kind": "num.round",
+        "x": 480,
+        "y": 220,
+        "config": {}
+      },
+      {
+        "id": "n",
+        "kind": "num.inc",
+        "x": 600,
+        "y": 220,
+        "config": {}
+      },
+      {
+        "id": "L",
+        "kind": "loop.for",
+        "x": 720,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "ps",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "ds",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "e",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "st",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "sp",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "il",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "se",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "ps2",
+              "dir": "out",
+              "mode": "last"
+            },
+            {
+              "id": "ds2",
+              "dir": "out",
+              "mode": "last"
+            },
+            {
+              "id": "e2",
+              "dir": "out",
+              "mode": "last"
+            },
+            {
+              "id": "vin",
+              "dir": "out",
+              "mode": "index"
+            },
+            {
+              "id": "vout",
+              "dir": "out",
+              "mode": "index"
+            }
+          ],
+          "shifts": []
+        },
+        "w": 720,
+        "h": 300,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "m",
+                  "kind": "num.mul",
+                  "x": 40,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "v",
+                  "kind": "num.add",
+                  "x": 160,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "set",
+                  "kind": "sub",
+                  "x": 280,
+                  "y": 40,
+                  "config": {
+                    "path": "set-psu-voltage.lfp"
+                  }
+                },
+                {
+                  "id": "rd",
+                  "kind": "sub",
+                  "x": 460,
+                  "y": 40,
+                  "config": {
+                    "path": "read-dmm-vout.lfp"
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "i"
+                  },
+                  "to": {
+                    "node": "m",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:sp"
+                  },
+                  "to": {
+                    "node": "m",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:st"
+                  },
+                  "to": {
+                    "node": "v",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "m",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "v",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w5",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:ps"
+                  },
+                  "to": {
+                    "node": "set",
+                    "port": "in:session"
+                  }
+                },
+                {
+                  "id": "w6",
+                  "from": {
+                    "node": "v",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "set",
+                    "port": "in:vin"
+                  }
+                },
+                {
+                  "id": "w7",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:il"
+                  },
+                  "to": {
+                    "node": "set",
+                    "port": "in:ilim"
+                  }
+                },
+                {
+                  "id": "w8",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:e"
+                  },
+                  "to": {
+                    "node": "set",
+                    "port": "in:errin"
+                  }
+                },
+                {
+                  "id": "w9",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:ds"
+                  },
+                  "to": {
+                    "node": "rd",
+                    "port": "in:session"
+                  }
+                },
+                {
+                  "id": "w10",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:se"
+                  },
+                  "to": {
+                    "node": "rd",
+                    "port": "in:settle"
+                  }
+                },
+                {
+                  "id": "w11",
+                  "from": {
+                    "node": "set",
+                    "port": "out:errout"
+                  },
+                  "to": {
+                    "node": "rd",
+                    "port": "in:errin"
+                  }
+                },
+                {
+                  "id": "w12",
+                  "from": {
+                    "node": "set",
+                    "port": "out:sessout"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:ps2"
+                  }
+                },
+                {
+                  "id": "w13",
+                  "from": {
+                    "node": "rd",
+                    "port": "out:sessout"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:ds2"
+                  }
+                },
+                {
+                  "id": "w14",
+                  "from": {
+                    "node": "rd",
+                    "port": "out:errout"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:e2"
+                  }
+                },
+                {
+                  "id": "w15",
+                  "from": {
+                    "node": "v",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:vin"
+                  }
+                },
+                {
+                  "id": "w16",
+                  "from": {
+                    "node": "rd",
+                    "port": "out:vout"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:vout"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "cp",
+        "kind": "instr.close",
+        "x": 1500,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "cd",
+        "kind": "instr.close",
+        "x": 1640,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "xy",
+        "kind": "rec.bundle",
+        "x": 1500,
+        "y": 200,
+        "config": {
+          "fields": [
+            {
+              "name": "x",
+              "type": {
+                "k": "array",
+                "of": {
+                  "k": "f64"
+                }
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "k": "array",
+                "of": {
+                  "k": "f64"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "mm",
+        "kind": "arr.minMax",
+        "x": 1500,
+        "y": 320,
+        "config": {}
+      },
+      {
+        "id": "cnt",
+        "kind": "arr.length",
+        "x": 1500,
+        "y": 440,
+        "config": {}
+      },
+      {
+        "id": "nom",
+        "kind": "const",
+        "x": 1500,
+        "y": 520,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 3.3
+        }
+      },
+      {
+        "id": "dlo",
+        "kind": "num.sub",
+        "x": 1660,
+        "y": 320,
+        "config": {}
+      },
+      {
+        "id": "dhi",
+        "kind": "num.sub",
+        "x": 1660,
+        "y": 400,
+        "config": {}
+      },
+      {
+        "id": "alo",
+        "kind": "num.abs",
+        "x": 1780,
+        "y": 320,
+        "config": {}
+      },
+      {
+        "id": "ahi",
+        "kind": "num.abs",
+        "x": 1780,
+        "y": 400,
+        "config": {}
+      },
+      {
+        "id": "far",
+        "kind": "cmp.gt",
+        "x": 1900,
+        "y": 360,
+        "config": {}
+      },
+      {
+        "id": "worst",
+        "kind": "cmp.select",
+        "x": 2020,
+        "y": 360,
+        "config": {}
+      },
+      {
+        "id": "pp",
+        "kind": "num.sub",
+        "x": 1660,
+        "y": 480,
+        "config": {}
+      },
+      {
+        "id": "k",
+        "kind": "const",
+        "x": 1660,
+        "y": 560,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 1000
+        }
+      },
+      {
+        "id": "mv",
+        "kind": "num.mul",
+        "x": 1780,
+        "y": 520,
+        "config": {}
+      },
+      {
+        "id": "inlo",
+        "kind": "cmp.inRange",
+        "x": 1660,
+        "y": 640,
+        "config": {}
+      },
+      {
+        "id": "inhi",
+        "kind": "cmp.inRange",
+        "x": 1660,
+        "y": 720,
+        "config": {}
+      },
+      {
+        "id": "ok",
+        "kind": "bool.and",
+        "x": 1780,
+        "y": 680,
+        "config": {}
+      },
+      {
+        "id": "ptxt",
+        "kind": "const",
+        "x": 1780,
+        "y": 760,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "PASS: every point is within limits"
+        }
+      },
+      {
+        "id": "ftxt",
+        "kind": "const",
+        "x": 1780,
+        "y": 820,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "FAIL: Vout left the limits"
+        }
+      },
+      {
+        "id": "stat",
+        "kind": "cmp.select",
+        "x": 1900,
+        "y": 760,
+        "config": {}
+      },
+      {
+        "id": "graph",
+        "kind": "terminal",
+        "x": 2160,
+        "y": 40,
+        "config": {
+          "item": "graph"
+        }
+      },
+      {
+        "id": "pass",
+        "kind": "terminal",
+        "x": 2160,
+        "y": 280,
+        "config": {
+          "item": "pass"
+        }
+      },
+      {
+        "id": "points",
+        "kind": "terminal",
+        "x": 2160,
+        "y": 340,
+        "config": {
+          "item": "points"
+        }
+      },
+      {
+        "id": "worstv",
+        "kind": "terminal",
+        "x": 2160,
+        "y": 400,
+        "config": {
+          "item": "worstv"
+        }
+      },
+      {
+        "id": "reg",
+        "kind": "terminal",
+        "x": 2160,
+        "y": 460,
+        "config": {
+          "item": "reg"
+        }
+      },
+      {
+        "id": "status",
+        "kind": "terminal",
+        "x": 2160,
+        "y": 520,
+        "config": {
+          "item": "status"
+        }
+      },
+      {
+        "id": "err",
+        "kind": "terminal",
+        "x": 2160,
+        "y": 580,
+        "config": {
+          "item": "err"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "psu",
+          "port": "value"
+        },
+        "to": {
+          "node": "op",
+          "port": "resource"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "dmm",
+          "port": "value"
+        },
+        "to": {
+          "node": "od",
+          "port": "resource"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "op",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "od",
+          "port": "errIn"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "stop",
+          "port": "value"
+        },
+        "to": {
+          "node": "span",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "start",
+          "port": "value"
+        },
+        "to": {
+          "node": "span",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "span",
+          "port": "value"
+        },
+        "to": {
+          "node": "div",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "step",
+          "port": "value"
+        },
+        "to": {
+          "node": "div",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "div",
+          "port": "value"
+        },
+        "to": {
+          "node": "rnd",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "rnd",
+          "port": "value"
+        },
+        "to": {
+          "node": "n",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w10",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "count"
+        }
+      },
+      {
+        "id": "w11",
+        "from": {
+          "node": "op",
+          "port": "session"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:ps"
+        }
+      },
+      {
+        "id": "w12",
+        "from": {
+          "node": "od",
+          "port": "session"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:ds"
+        }
+      },
+      {
+        "id": "w13",
+        "from": {
+          "node": "od",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:e"
+        }
+      },
+      {
+        "id": "w14",
+        "from": {
+          "node": "start",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:st"
+        }
+      },
+      {
+        "id": "w15",
+        "from": {
+          "node": "step",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:sp"
+        }
+      },
+      {
+        "id": "w16",
+        "from": {
+          "node": "ilim",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:il"
+        }
+      },
+      {
+        "id": "w17",
+        "from": {
+          "node": "settle",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:se"
+        }
+      },
+      {
+        "id": "w18",
+        "from": {
+          "node": "L",
+          "port": "tun:ps2"
+        },
+        "to": {
+          "node": "cp",
+          "port": "session"
+        }
+      },
+      {
+        "id": "w19",
+        "from": {
+          "node": "L",
+          "port": "tun:e2"
+        },
+        "to": {
+          "node": "cp",
+          "port": "errorIn"
+        }
+      },
+      {
+        "id": "w20",
+        "from": {
+          "node": "L",
+          "port": "tun:ds2"
+        },
+        "to": {
+          "node": "cd",
+          "port": "session"
+        }
+      },
+      {
+        "id": "w21",
+        "from": {
+          "node": "cp",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "cd",
+          "port": "errorIn"
+        }
+      },
+      {
+        "id": "w22",
+        "from": {
+          "node": "cd",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "err",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w23",
+        "from": {
+          "node": "L",
+          "port": "tun:vin"
+        },
+        "to": {
+          "node": "xy",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w24",
+        "from": {
+          "node": "L",
+          "port": "tun:vout"
+        },
+        "to": {
+          "node": "xy",
+          "port": "y"
+        }
+      },
+      {
+        "id": "w25",
+        "from": {
+          "node": "xy",
+          "port": "rec"
+        },
+        "to": {
+          "node": "graph",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w26",
+        "from": {
+          "node": "L",
+          "port": "tun:vout"
+        },
+        "to": {
+          "node": "mm",
+          "port": "arr"
+        }
+      },
+      {
+        "id": "w27",
+        "from": {
+          "node": "L",
+          "port": "tun:vout"
+        },
+        "to": {
+          "node": "cnt",
+          "port": "arr"
+        }
+      },
+      {
+        "id": "w28",
+        "from": {
+          "node": "cnt",
+          "port": "value"
+        },
+        "to": {
+          "node": "points",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w29",
+        "from": {
+          "node": "mm",
+          "port": "min"
+        },
+        "to": {
+          "node": "dlo",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w30",
+        "from": {
+          "node": "nom",
+          "port": "value"
+        },
+        "to": {
+          "node": "dlo",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w31",
+        "from": {
+          "node": "mm",
+          "port": "max"
+        },
+        "to": {
+          "node": "dhi",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w32",
+        "from": {
+          "node": "nom",
+          "port": "value"
+        },
+        "to": {
+          "node": "dhi",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w33",
+        "from": {
+          "node": "dlo",
+          "port": "value"
+        },
+        "to": {
+          "node": "alo",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w34",
+        "from": {
+          "node": "dhi",
+          "port": "value"
+        },
+        "to": {
+          "node": "ahi",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w35",
+        "from": {
+          "node": "ahi",
+          "port": "value"
+        },
+        "to": {
+          "node": "far",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w36",
+        "from": {
+          "node": "alo",
+          "port": "value"
+        },
+        "to": {
+          "node": "far",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w37",
+        "from": {
+          "node": "far",
+          "port": "value"
+        },
+        "to": {
+          "node": "worst",
+          "port": "s"
+        }
+      },
+      {
+        "id": "w38",
+        "from": {
+          "node": "mm",
+          "port": "max"
+        },
+        "to": {
+          "node": "worst",
+          "port": "t"
+        }
+      },
+      {
+        "id": "w39",
+        "from": {
+          "node": "mm",
+          "port": "min"
+        },
+        "to": {
+          "node": "worst",
+          "port": "f"
+        }
+      },
+      {
+        "id": "w40",
+        "from": {
+          "node": "worst",
+          "port": "value"
+        },
+        "to": {
+          "node": "worstv",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w41",
+        "from": {
+          "node": "mm",
+          "port": "max"
+        },
+        "to": {
+          "node": "pp",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w42",
+        "from": {
+          "node": "mm",
+          "port": "min"
+        },
+        "to": {
+          "node": "pp",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w43",
+        "from": {
+          "node": "pp",
+          "port": "value"
+        },
+        "to": {
+          "node": "mv",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w44",
+        "from": {
+          "node": "k",
+          "port": "value"
+        },
+        "to": {
+          "node": "mv",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w45",
+        "from": {
+          "node": "mv",
+          "port": "value"
+        },
+        "to": {
+          "node": "reg",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w46",
+        "from": {
+          "node": "lo",
+          "port": "value"
+        },
+        "to": {
+          "node": "inlo",
+          "port": "lo"
+        }
+      },
+      {
+        "id": "w47",
+        "from": {
+          "node": "mm",
+          "port": "min"
+        },
+        "to": {
+          "node": "inlo",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w48",
+        "from": {
+          "node": "hi",
+          "port": "value"
+        },
+        "to": {
+          "node": "inlo",
+          "port": "hi"
+        }
+      },
+      {
+        "id": "w49",
+        "from": {
+          "node": "lo",
+          "port": "value"
+        },
+        "to": {
+          "node": "inhi",
+          "port": "lo"
+        }
+      },
+      {
+        "id": "w50",
+        "from": {
+          "node": "mm",
+          "port": "max"
+        },
+        "to": {
+          "node": "inhi",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w51",
+        "from": {
+          "node": "hi",
+          "port": "value"
+        },
+        "to": {
+          "node": "inhi",
+          "port": "hi"
+        }
+      },
+      {
+        "id": "w52",
+        "from": {
+          "node": "inlo",
+          "port": "inRange"
+        },
+        "to": {
+          "node": "ok",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w53",
+        "from": {
+          "node": "inhi",
+          "port": "inRange"
+        },
+        "to": {
+          "node": "ok",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w54",
+        "from": {
+          "node": "ok",
+          "port": "value"
+        },
+        "to": {
+          "node": "pass",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w55",
+        "from": {
+          "node": "ok",
+          "port": "value"
+        },
+        "to": {
+          "node": "stat",
+          "port": "s"
+        }
+      },
+      {
+        "id": "w56",
+        "from": {
+          "node": "ptxt",
+          "port": "value"
+        },
+        "to": {
+          "node": "stat",
+          "port": "t"
+        }
+      },
+      {
+        "id": "w57",
+        "from": {
+          "node": "ftxt",
+          "port": "value"
+        },
+        "to": {
+          "node": "stat",
+          "port": "f"
+        }
+      },
+      {
+        "id": "w58",
+        "from": {
+          "node": "stat",
+          "port": "value"
+        },
+        "to": {
+          "node": "status",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "psu",
+      "dmm",
+      "start",
+      "stop",
+      "step",
+      "ilim",
+      "settle",
+      "lo",
+      "hi"
+    ],
+    "outputs": [
+      "graph",
+      "pass",
+      "points",
+      "worstv",
+      "reg",
+      "status",
+      "err"
+    ]
+  },
+  "icon": {
+    "text": "LDO Vout Swe",
+    "glyph": "meter"
+  }
+}

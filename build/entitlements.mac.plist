@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Electron's V8 needs JIT and writable executable memory under the hardened runtime. -->
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+  <!-- native.call, the DAQ packs and .NET load libraries the user installs (not signed by us). -->
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+  <!-- Image grabs from a camera (NSCameraUsageDescription in Info.plist). -->
+  <key>com.apple.security.device.camera</key>
+  <true/>
+  <!-- USBTMC and USB DAQ devices. -->
+  <key>com.apple.security.device.usb</key>
+  <true/>
+  <!-- Serial instruments. -->
+  <key>com.apple.security.device.serial</key>
+  <true/>
+  <!-- LXI, VXI-11, HiSLIP, Modbus TCP. -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+  <key>com.apple.security.network.server</key>
+  <true/>
+</dict>
+</plist>

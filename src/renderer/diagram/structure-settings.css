@@ -1,0 +1,13 @@
+.lf-ss { display: flex; flex-direction: column; gap: 8px; padding: 12px; font-family: var(--font); font-size: 12px; color: var(--fg);
+  background: var(--card); border: 1px solid var(--border); border-radius: 6px; }
+.lf-ss-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 8px; }
+.lf-ss input, .lf-ss select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 3px 6px; }
+.lf-ss input[type="radio"] { padding: 0; }
+.lf-ss-frame { display: flex; align-items: center; gap: 8px; }
+.lf-ss-index { min-width: 20px; font-family: var(--mono); color: var(--muted); }
+.lf-ss-cond { flex: 1; font-family: var(--mono); }
+.lf-ss-check { display: flex; align-items: center; gap: 4px; color: var(--muted); }
+.lf-ss-note { margin: 0; color: var(--muted); line-height: 1.4; }
+.lf-ss-error { margin: 0; color: var(--bad); }
+.lf-ss-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.lf-ss button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 3px 8px; cursor: pointer; }

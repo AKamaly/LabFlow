@@ -1,0 +1,10 @@
+{
+  "id": "core",
+  "name": "LabFlow Core",
+  "version": "0.1.0",
+  "engineApi": 1,
+  "entry": "builtin",
+  "description": "The built-in nodes: math, logic, text, lists, records, errors, timing, files, instruments, signals, reports and the rest of the standard library. Built into LabFlow; it cannot be disabled or uninstalled.",
+  "author": "TestFlow Technologies Inc.",
+  "permissions": ["files", "network", "instruments", "native"]
+}

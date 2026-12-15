@@ -1,0 +1,93 @@
+{
+  "format": "labflow.driver",
+  "version": 1,
+  "class": "dmm",
+  "name": "UNI-T UT8805E",
+  "source": "testflow-catalog:Multimeter-UNI-T-UT8805E",
+  "match": {
+    "idn": "^[^,]*,\\s*UT8805E(?![A-Z0-9])"
+  },
+  "ops": {
+    "configure.vdc": {
+      "write": [
+        "CONF:VOLT:DC",
+        "VOLT:DC:RANG {{range}}"
+      ]
+    },
+    "configure.vdc.auto": {
+      "write": [
+        "CONF:VOLT:DC",
+        "VOLT:DC:RANG:AUTO ON"
+      ]
+    },
+    "configure.vac": {
+      "write": [
+        "CONF:VOLT:AC",
+        "VOLT:AC:RANG {{range}}"
+      ]
+    },
+    "configure.vac.auto": {
+      "write": [
+        "CONF:VOLT:AC",
+        "VOLT:AC:RANG:AUTO ON"
+      ]
+    },
+    "configure.idc": {
+      "write": [
+        "CONF:CURR:DC",
+        "CURR:DC:RANG {{range}}"
+      ]
+    },
+    "configure.idc.auto": {
+      "write": [
+        "CONF:CURR:DC",
+        "CURR:DC:RANG:AUTO ON"
+      ]
+    },
+    "configure.iac": {
+      "write": [
+        "CONF:CURR:AC",
+        "CURR:AC:RANG {{range}}"
+      ]
+    },
+    "configure.iac.auto": {
+      "write": [
+        "CONF:CURR:AC",
+        "CURR:AC:RANG:AUTO ON"
+      ]
+    },
+    "configure.res2w": {
+      "write": [
+        "CONF:RES",
+        "RES:RANG {{range}}"
+      ]
+    },
+    "configure.res2w.auto": {
+      "write": [
+        "CONF:RES",
+        "RES:RANG:AUTO ON"
+      ]
+    },
+    "configure.res4w": {
+      "write": [
+        "CONF:FRES",
+        "FRES:RANG {{range}}"
+      ]
+    },
+    "configure.res4w.auto": {
+      "write": [
+        "CONF:FRES",
+        "FRES:RANG:AUTO ON"
+      ]
+    },
+    "configure.freq.auto": {
+      "write": [
+        "CONF:FREQ"
+      ]
+    },
+    "read": {
+      "query": "READ?",
+      "parse": "number"
+    }
+  }
+}

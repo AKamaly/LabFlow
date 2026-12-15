@@ -1,0 +1,324 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-limit-report",
+  "name": "Limit Report",
+  "description": "Writes a pass or fail report.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "v",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Measured volts",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 3.31,
+        "props": {}
+      },
+      {
+        "id": "out",
+        "kind": "path",
+        "role": "control",
+        "label": "Report file",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 240,
+        "h": 28,
+        "type": {
+          "k": "path"
+        },
+        "value": "/tmp/limit-report.html",
+        "props": {
+          "mode": "save"
+        }
+      },
+      {
+        "id": "ok",
+        "kind": "led",
+        "role": "indicator",
+        "label": "Overall pass",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "bool"
+        },
+        "value": false,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "v",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "v"
+        }
+      },
+      {
+        "id": "out",
+        "kind": "terminal",
+        "x": 40,
+        "y": 240,
+        "config": {
+          "item": "out"
+        }
+      },
+      {
+        "id": "ok",
+        "kind": "terminal",
+        "x": 900,
+        "y": 80,
+        "config": {
+          "item": "ok"
+        }
+      },
+      {
+        "id": "t",
+        "kind": "const",
+        "x": 40,
+        "y": 140,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "Output voltage check"
+        }
+      },
+      {
+        "id": "new",
+        "kind": "rpt.new",
+        "x": 200,
+        "y": 140,
+        "config": {}
+      },
+      {
+        "id": "nm",
+        "kind": "const",
+        "x": 200,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "Vout"
+        }
+      },
+      {
+        "id": "un",
+        "kind": "const",
+        "x": 200,
+        "y": 20,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "V"
+        }
+      },
+      {
+        "id": "lo",
+        "kind": "const",
+        "x": 360,
+        "y": 20,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 3.2
+        }
+      },
+      {
+        "id": "hi",
+        "kind": "const",
+        "x": 360,
+        "y": 20,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 3.4
+        }
+      },
+      {
+        "id": "m",
+        "kind": "rpt.measurement",
+        "x": 520,
+        "y": 80,
+        "config": {}
+      },
+      {
+        "id": "fmt",
+        "kind": "const",
+        "x": 520,
+        "y": 260,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "html"
+        }
+      },
+      {
+        "id": "save",
+        "kind": "rpt.save",
+        "x": 700,
+        "y": 120,
+        "config": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "t",
+          "port": "value"
+        },
+        "to": {
+          "node": "new",
+          "port": "title"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "new",
+          "port": "report"
+        },
+        "to": {
+          "node": "m",
+          "port": "report"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "nm",
+          "port": "value"
+        },
+        "to": {
+          "node": "m",
+          "port": "name"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "v",
+          "port": "value"
+        },
+        "to": {
+          "node": "m",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "un",
+          "port": "value"
+        },
+        "to": {
+          "node": "m",
+          "port": "unit"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "lo",
+          "port": "value"
+        },
+        "to": {
+          "node": "m",
+          "port": "low"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "hi",
+          "port": "value"
+        },
+        "to": {
+          "node": "m",
+          "port": "high"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "m",
+          "port": "report"
+        },
+        "to": {
+          "node": "save",
+          "port": "report"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "out",
+          "port": "value"
+        },
+        "to": {
+          "node": "save",
+          "port": "path"
+        }
+      },
+      {
+        "id": "w10",
+        "from": {
+          "node": "fmt",
+          "port": "value"
+        },
+        "to": {
+          "node": "save",
+          "port": "format"
+        }
+      },
+      {
+        "id": "w11",
+        "from": {
+          "node": "save",
+          "port": "pass"
+        },
+        "to": {
+          "node": "ok",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "v",
+      "out"
+    ],
+    "outputs": [
+      "ok"
+    ]
+  },
+  "icon": {
+    "text": "Limit Report",
+    "glyph": "check"
+  }
+}

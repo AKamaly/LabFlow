@@ -1,0 +1,198 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-config-file",
+  "name": "Config File",
+  "description": "Stores a setting.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "path",
+        "kind": "path",
+        "role": "control",
+        "label": "Config file",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 240,
+        "h": 28,
+        "type": {
+          "k": "path"
+        },
+        "value": "/tmp/labflow-example.ini",
+        "props": {
+          "mode": "save"
+        }
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "path",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "path"
+        }
+      },
+      {
+        "id": "sec",
+        "kind": "const",
+        "x": 240,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "bench"
+        }
+      },
+      {
+        "id": "key",
+        "kind": "const",
+        "x": 240,
+        "y": 220,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "limit"
+        }
+      },
+      {
+        "id": "val",
+        "kind": "const",
+        "x": 240,
+        "y": 280,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "3.4"
+        }
+      },
+      {
+        "id": "open",
+        "kind": "ini.open",
+        "x": 240,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "set",
+        "kind": "ini.set",
+        "x": 420,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "save",
+        "kind": "ini.save",
+        "x": 600,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "close",
+        "kind": "ini.close",
+        "x": 760,
+        "y": 40,
+        "config": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "path",
+          "port": "value"
+        },
+        "to": {
+          "node": "open",
+          "port": "path"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "open",
+          "port": "ref"
+        },
+        "to": {
+          "node": "set",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "sec",
+          "port": "value"
+        },
+        "to": {
+          "node": "set",
+          "port": "section"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "key",
+          "port": "value"
+        },
+        "to": {
+          "node": "set",
+          "port": "key"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "val",
+          "port": "value"
+        },
+        "to": {
+          "node": "set",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "set",
+          "port": "ref"
+        },
+        "to": {
+          "node": "save",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "save",
+          "port": "ref"
+        },
+        "to": {
+          "node": "close",
+          "port": "ref"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "path"
+    ],
+    "outputs": []
+  },
+  "icon": {
+    "text": "Config File",
+    "glyph": "file"
+  }
+}

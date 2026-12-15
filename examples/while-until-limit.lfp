@@ -1,0 +1,234 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-while-until-limit",
+  "name": "Count To Limit",
+  "description": "Counts up until a limit.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "limit",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Limit",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "i32"
+        },
+        "value": 10,
+        "props": {}
+      },
+      {
+        "id": "count",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Count",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "i32"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "limit",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "limit"
+        }
+      },
+      {
+        "id": "zero",
+        "kind": "const",
+        "x": 40,
+        "y": 200,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 0
+        }
+      },
+      {
+        "id": "L",
+        "kind": "loop.while",
+        "x": 160,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "t1",
+              "dir": "in",
+              "mode": "value"
+            }
+          ],
+          "shifts": [
+            {
+              "id": "s1",
+              "type": {
+                "k": "i32"
+              }
+            }
+          ],
+          "stopWhen": "true"
+        },
+        "w": 400,
+        "h": 240,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "inc",
+                  "kind": "num.inc",
+                  "x": 60,
+                  "y": 56,
+                  "config": {}
+                },
+                {
+                  "id": "ge",
+                  "kind": "cmp.ge",
+                  "x": 200,
+                  "y": 120,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "sr:s1"
+                  },
+                  "to": {
+                    "node": "inc",
+                    "port": "x"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "inc",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "sr:s1"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "inc",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "ge",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:t1"
+                  },
+                  "to": {
+                    "node": "ge",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w5",
+                  "from": {
+                    "node": "ge",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "stop"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "count",
+        "kind": "terminal",
+        "x": 640,
+        "y": 120,
+        "config": {
+          "item": "count"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "limit",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:t1"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "zero",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "sr:s1"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "L",
+          "port": "sr:s1"
+        },
+        "to": {
+          "node": "count",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "limit"
+    ],
+    "outputs": [
+      "count"
+    ]
+  },
+  "icon": {
+    "text": "Count To Lim",
+    "glyph": "loop"
+  }
+}

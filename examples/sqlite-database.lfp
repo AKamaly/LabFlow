@@ -1,0 +1,272 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-sqlite-database",
+  "name": "SQLite Database",
+  "description": "Stores and reads results in SQLite.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "rows",
+        "kind": "table",
+        "role": "indicator",
+        "label": "Rows",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 280,
+        "h": 140,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "array",
+            "of": {
+              "k": "string"
+            }
+          }
+        },
+        "value": [],
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "conn",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "sqlite:///tmp/labflow-example.db"
+        }
+      },
+      {
+        "id": "open",
+        "kind": "db.open",
+        "x": 240,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "create",
+        "kind": "const",
+        "x": 240,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "CREATE TABLE IF NOT EXISTS results (name TEXT, volts REAL)"
+        }
+      },
+      {
+        "id": "mk",
+        "kind": "db.exec",
+        "x": 400,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "ins",
+        "kind": "const",
+        "x": 400,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "INSERT INTO results (name, volts) VALUES (?, ?)"
+        }
+      },
+      {
+        "id": "prm",
+        "kind": "const",
+        "x": 400,
+        "y": 220,
+        "config": {
+          "type": {
+            "k": "array",
+            "of": {
+              "k": "string"
+            }
+          },
+          "value": [
+            "Vout",
+            "3.31"
+          ]
+        }
+      },
+      {
+        "id": "in",
+        "kind": "db.exec",
+        "x": 600,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "sel",
+        "kind": "const",
+        "x": 600,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "SELECT name, volts FROM results"
+        }
+      },
+      {
+        "id": "q",
+        "kind": "db.query",
+        "x": 800,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "close",
+        "kind": "db.close",
+        "x": 1000,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "rows",
+        "kind": "terminal",
+        "x": 1000,
+        "y": 140,
+        "config": {
+          "item": "rows"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "conn",
+          "port": "value"
+        },
+        "to": {
+          "node": "open",
+          "port": "connection"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "open",
+          "port": "ref"
+        },
+        "to": {
+          "node": "mk",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "create",
+          "port": "value"
+        },
+        "to": {
+          "node": "mk",
+          "port": "sql"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "mk",
+          "port": "ref"
+        },
+        "to": {
+          "node": "in",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "ins",
+          "port": "value"
+        },
+        "to": {
+          "node": "in",
+          "port": "sql"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "prm",
+          "port": "value"
+        },
+        "to": {
+          "node": "in",
+          "port": "params"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "in",
+          "port": "ref"
+        },
+        "to": {
+          "node": "q",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "sel",
+          "port": "value"
+        },
+        "to": {
+          "node": "q",
+          "port": "sql"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "q",
+          "port": "ref"
+        },
+        "to": {
+          "node": "close",
+          "port": "ref"
+        }
+      },
+      {
+        "id": "w10",
+        "from": {
+          "node": "q",
+          "port": "rows"
+        },
+        "to": {
+          "node": "rows",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "rows"
+    ]
+  },
+  "icon": {
+    "text": "SQLite Datab",
+    "glyph": "file"
+  }
+}

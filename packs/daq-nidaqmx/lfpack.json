@@ -1,0 +1,10 @@
+{
+  "id": "daq-nidaqmx",
+  "name": "NI-DAQmx (experimental)",
+  "version": "0.1.0",
+  "engineApi": 1,
+  "entry": "entry.ts",
+  "description": "Experimental. Tasks, analog and digital channels, sample clock timing and reads and writes on devices that the NI-DAQmx driver supports, through the public DAQmx C API in your installed driver. Windows and Linux only: DAQmx does not exist for macOS. Tested against fake libraries only; not tested on real hardware.",
+  "author": "TestFlow Technologies Inc.",
+  "permissions": ["instruments", "native"]
+}

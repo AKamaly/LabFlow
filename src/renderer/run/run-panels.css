@@ -1,0 +1,36 @@
+/* Analyzer panel and Test Explorer. Tokens only. */
+.lf-rp { display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; overflow: hidden; background: var(--panel); color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 13px; }
+.lf-rp-head { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.lf-rp-title { font-weight: 600; }
+.lf-rp-summary { color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-rp-btn { font: inherit; padding: 3px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
+.lf-rp-btn:disabled { color: var(--subtle); cursor: default; }
+.lf-rp-btn[data-primary='true'] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.lf-rp-filters { display: flex; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--border); }
+.lf-rp-chip { font: inherit; font-size: 12px; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+.lf-rp-chip[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.lf-rp-body { flex: 1; min-height: 0; overflow: auto; }
+.lf-rp-none { padding: 16px; color: var(--subtle); }
+.lf-rp-group { margin: 0; padding: 6px 12px 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.lf-rp-list { list-style: none; margin: 0; padding: 0 6px 6px; }
+.lf-rp-row { display: flex; gap: 8px; align-items: flex-start; padding: 5px 8px; border-radius: 8px; cursor: pointer; line-height: 1.35; }
+.lf-rp-row:hover { background: var(--accent-soft); }
+.lf-rp-row[data-selected='true'] { background: var(--accent-soft); }
+.lf-rp-row[data-static='true'] { cursor: default; }
+.lf-rp-dot { flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: var(--subtle); }
+.lf-rp-dot[data-k='error'], .lf-rp-dot[data-k='fail'] { background: var(--bad); }
+.lf-rp-dot[data-k='warning'] { background: var(--warn); }
+.lf-rp-dot[data-k='info'] { background: var(--wire-number); }
+.lf-rp-dot[data-k='pass'] { background: var(--ok); }
+.lf-rp-dot[data-k='running'] { background: var(--accent); }
+.lf-rp-main { flex: 1; min-width: 0; }
+.lf-rp-rule { font-size: 11px; color: var(--subtle); }
+.lf-rp-msg { overflow-wrap: anywhere; }
+.lf-rp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-rp-time { flex: none; color: var(--subtle); font-size: 12px; }
+.lf-rp-nest { margin-inline-start: 22px; }
+.lf-rp-detail { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.lf-rp-error { padding: 4px 8px 6px 30px; color: var(--bad); }
+.lf-rp-play { flex: none; font: inherit; font-size: 11px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); cursor: pointer; }
+.lf-rp-play:disabled { color: var(--subtle); cursor: default; }

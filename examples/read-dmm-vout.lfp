@@ -1,0 +1,424 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-read-dmm-vout",
+  "name": "Read DMM Vout",
+  "description": "Waits to settle, then reads Vout.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "session",
+        "kind": "text",
+        "role": "control",
+        "label": "session",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "session"
+        },
+        "value": "",
+        "props": {}
+      },
+      {
+        "id": "settle",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Settle (ms)",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 50,
+        "props": {}
+      },
+      {
+        "id": "errin",
+        "kind": "errorBox",
+        "role": "control",
+        "label": "error in",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 240,
+        "h": 56,
+        "type": {
+          "k": "error"
+        },
+        "value": {
+          "status": false,
+          "code": 0,
+          "source": ""
+        },
+        "props": {}
+      },
+      {
+        "id": "vout",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Vout (V)",
+        "showLabel": true,
+        "x": 40,
+        "y": 232,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "sessout",
+        "kind": "text",
+        "role": "indicator",
+        "label": "session out",
+        "showLabel": true,
+        "x": 40,
+        "y": 296,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "session"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "errout",
+        "kind": "errorBox",
+        "role": "indicator",
+        "label": "error out",
+        "showLabel": true,
+        "x": 40,
+        "y": 360,
+        "w": 240,
+        "h": 56,
+        "type": {
+          "k": "error"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "session",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "session"
+        }
+      },
+      {
+        "id": "settle",
+        "kind": "terminal",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "item": "settle"
+        }
+      },
+      {
+        "id": "errin",
+        "kind": "terminal",
+        "x": 40,
+        "y": 200,
+        "config": {
+          "item": "errin"
+        }
+      },
+      {
+        "id": "S",
+        "kind": "sequence",
+        "x": 220,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "ms",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "s",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "e",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "so",
+              "dir": "out",
+              "mode": "value"
+            },
+            {
+              "id": "v",
+              "dir": "out",
+              "mode": "value"
+            },
+            {
+              "id": "eo",
+              "dir": "out",
+              "mode": "value"
+            }
+          ],
+          "shifts": []
+        },
+        "w": 400,
+        "h": 220,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "w",
+                  "kind": "time.wait",
+                  "x": 60,
+                  "y": 40,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:ms"
+                  },
+                  "to": {
+                    "node": "w",
+                    "port": "ms"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          },
+          {
+            "id": "f1",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "q",
+                  "kind": "instr.queryNumber",
+                  "x": 80,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "cmd",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 140,
+                  "config": {
+                    "type": {
+                      "k": "string"
+                    },
+                    "value": "MEAS:VOLT:DC?"
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:s"
+                  },
+                  "to": {
+                    "node": "q",
+                    "port": "session"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "cmd",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "q",
+                    "port": "command"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:e"
+                  },
+                  "to": {
+                    "node": "q",
+                    "port": "errIn"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "q",
+                    "port": "session"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:so"
+                  }
+                },
+                {
+                  "id": "w5",
+                  "from": {
+                    "node": "q",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:v"
+                  }
+                },
+                {
+                  "id": "w6",
+                  "from": {
+                    "node": "q",
+                    "port": "errOut"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:eo"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "vout",
+        "kind": "terminal",
+        "x": 700,
+        "y": 40,
+        "config": {
+          "item": "vout"
+        }
+      },
+      {
+        "id": "sessout",
+        "kind": "terminal",
+        "x": 700,
+        "y": 120,
+        "config": {
+          "item": "sessout"
+        }
+      },
+      {
+        "id": "errout",
+        "kind": "terminal",
+        "x": 700,
+        "y": 200,
+        "config": {
+          "item": "errout"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "settle",
+          "port": "value"
+        },
+        "to": {
+          "node": "S",
+          "port": "tun:ms"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "session",
+          "port": "value"
+        },
+        "to": {
+          "node": "S",
+          "port": "tun:s"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "errin",
+          "port": "value"
+        },
+        "to": {
+          "node": "S",
+          "port": "tun:e"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "S",
+          "port": "tun:so"
+        },
+        "to": {
+          "node": "sessout",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "S",
+          "port": "tun:v"
+        },
+        "to": {
+          "node": "vout",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "S",
+          "port": "tun:eo"
+        },
+        "to": {
+          "node": "errout",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "session",
+      "settle",
+      "errin"
+    ],
+    "outputs": [
+      "vout",
+      "sessout",
+      "errout"
+    ]
+  },
+  "icon": {
+    "text": "Read DMM Vou",
+    "glyph": "meter"
+  }
+}

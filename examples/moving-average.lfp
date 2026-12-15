@@ -1,0 +1,207 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-moving-average",
+  "name": "Moving Average",
+  "description": "Smooths noise.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "raw",
+        "kind": "graph",
+        "role": "indicator",
+        "label": "Raw",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 320,
+        "h": 160,
+        "type": {
+          "k": "waveform"
+        },
+        "value": {
+          "t0": 0,
+          "dt": 1,
+          "y": []
+        },
+        "props": {}
+      },
+      {
+        "id": "smooth",
+        "kind": "graph",
+        "role": "indicator",
+        "label": "Smoothed",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 320,
+        "h": 160,
+        "type": {
+          "k": "waveform"
+        },
+        "value": {
+          "t0": 0,
+          "dt": 1,
+          "y": []
+        },
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "amp",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 0.5
+        }
+      },
+      {
+        "id": "n",
+        "kind": "const",
+        "x": 40,
+        "y": 100,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 500
+        }
+      },
+      {
+        "id": "fs",
+        "kind": "const",
+        "x": 40,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 5000
+        }
+      },
+      {
+        "id": "noise",
+        "kind": "sig.noise",
+        "x": 200,
+        "y": 80,
+        "config": {}
+      },
+      {
+        "id": "ma",
+        "kind": "dsp.movingAverage",
+        "x": 380,
+        "y": 80,
+        "config": {
+          "width": 15
+        }
+      },
+      {
+        "id": "raw",
+        "kind": "terminal",
+        "x": 540,
+        "y": 20,
+        "config": {
+          "item": "raw"
+        }
+      },
+      {
+        "id": "smooth",
+        "kind": "terminal",
+        "x": 540,
+        "y": 200,
+        "config": {
+          "item": "smooth"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "amp",
+          "port": "value"
+        },
+        "to": {
+          "node": "noise",
+          "port": "amp"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "noise",
+          "port": "n"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "fs",
+          "port": "value"
+        },
+        "to": {
+          "node": "noise",
+          "port": "fs"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "noise",
+          "port": "wave"
+        },
+        "to": {
+          "node": "ma",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "noise",
+          "port": "wave"
+        },
+        "to": {
+          "node": "raw",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "ma",
+          "port": "y"
+        },
+        "to": {
+          "node": "smooth",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "raw",
+      "smooth"
+    ]
+  },
+  "icon": {
+    "text": "Moving Avera",
+    "glyph": "wave"
+  }
+}

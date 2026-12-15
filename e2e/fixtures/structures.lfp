@@ -1,0 +1,58 @@
+{
+  "format": "labflow.program", "version": 1, "id": "e2e-structures", "name": "Count To Limit", "description": "",
+  "panel": { "width": 800, "height": 600, "items": [
+    { "id": "limit", "kind": "numeric", "role": "control", "label": "Limit", "showLabel": true, "x": 40, "y": 40, "w": 96, "h": 28,
+      "type": { "k": "i32" }, "value": 10, "props": {} },
+    { "id": "count", "kind": "numeric", "role": "indicator", "label": "Count", "showLabel": true, "x": 40, "y": 100, "w": 96, "h": 28,
+      "type": { "k": "i32" }, "value": 0, "props": {} },
+    { "id": "summary", "kind": "record", "role": "indicator", "label": "Summary", "showLabel": true, "x": 40, "y": 160, "w": 160, "h": 80,
+      "type": { "k": "record", "fields": [{ "name": "vout", "type": { "k": "f64" } }, { "name": "pass", "type": { "k": "bool" } }] }, "value": { "vout": 0, "pass": false }, "props": {} } ] },
+  "diagram": {
+    "nodes": [
+      { "id": "c0", "kind": "const", "x": 16, "y": 168, "config": { "type": { "k": "i32" }, "value": 0 } },
+      { "id": "tl", "kind": "terminal", "x": 0, "y": 64, "config": { "item": "limit" } },
+      { "id": "L", "kind": "loop.while", "x": 128, "y": 24, "w": 560, "h": 304,
+        "config": { "stopWhen": "true", "shifts": [{ "id": "s1", "type": { "k": "i32" } }],
+          "tunnels": [{ "id": "t1", "dir": "in", "mode": "value" }, { "id": "t2", "dir": "out", "mode": "last" }] },
+        "frames": [{ "id": "f0", "diagram": {
+          "nodes": [
+            { "id": "inc", "kind": "num.inc", "x": 56, "y": 136, "config": {} },
+            { "id": "ge", "kind": "cmp.ge", "x": 184, "y": 216, "config": {} },
+            { "id": "K", "kind": "case", "x": 272, "y": 40, "w": 232, "h": 152,
+              "config": { "tunnels": [{ "id": "t1", "dir": "in", "mode": "value" }], "shifts": [] },
+              "frames": [
+                { "id": "f0", "match": ["true"], "diagram": {
+                  "nodes": [
+                    { "id": "fmt", "kind": "str.format", "x": 96, "y": 48, "config": { "pattern": "%d" } }
+                  ],
+                  "wires": [ { "id": "w1", "from": { "node": "@in", "port": "tun:t1" }, "to": { "node": "fmt", "port": "in0" } } ],
+                  "notes": [] } },
+                { "id": "f1", "match": ["false"], "diagram": { "nodes": [], "wires": [], "notes": [] } }
+              ] }
+          ],
+          "wires": [
+            { "id": "w1", "from": { "node": "@in", "port": "sr:s1" }, "to": { "node": "inc", "port": "x" } },
+            { "id": "w2", "from": { "node": "inc", "port": "value" }, "to": { "node": "@out", "port": "sr:s1" } },
+            { "id": "w3", "from": { "node": "inc", "port": "value" }, "to": { "node": "ge", "port": "a" } },
+            { "id": "w4", "from": { "node": "@in", "port": "tun:t1" }, "to": { "node": "ge", "port": "b" } },
+            { "id": "w5", "from": { "node": "ge", "port": "value" }, "to": { "node": "@out", "port": "stop" } },
+            { "id": "w6", "from": { "node": "ge", "port": "value" }, "to": { "node": "K", "port": "select" } },
+            { "id": "w7", "from": { "node": "inc", "port": "value" }, "to": { "node": "K", "port": "tun:t1" } },
+            { "id": "w8", "from": { "node": "inc", "port": "value" }, "to": { "node": "@out", "port": "tun:t2" } }
+          ],
+          "notes": [] } }] },
+      { "id": "tc", "kind": "terminal", "x": 744, "y": 104, "config": { "item": "count" } },
+      { "id": "b1", "kind": "rec.bundle", "x": 760, "y": 224, "config": { "fields": [{ "name": "vout", "type": { "k": "f64" } }, { "name": "pass", "type": { "k": "bool" } }] } },
+      { "id": "ts", "kind": "terminal", "x": 864, "y": 232, "config": { "item": "summary" } }
+    ],
+    "wires": [
+      { "id": "w1", "from": { "node": "c0", "port": "value" }, "to": { "node": "L", "port": "sr:s1" } },
+      { "id": "w2", "from": { "node": "tl", "port": "value" }, "to": { "node": "L", "port": "tun:t1" } },
+      { "id": "w3", "from": { "node": "L", "port": "tun:t2" }, "to": { "node": "tc", "port": "value" } },
+      { "id": "w4", "from": { "node": "b1", "port": "value" }, "to": { "node": "ts", "port": "value" } }
+    ],
+    "notes": []
+  },
+  "connector": { "inputs": ["limit"], "outputs": ["count"] },
+  "icon": { "text": "Count", "glyph": "loop" }
+}

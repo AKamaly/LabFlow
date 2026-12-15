@@ -1,0 +1,15 @@
+{
+  "format": "labflow.project",
+  "version": 1,
+  "name": "{{name}}",
+  "programs": [
+    "Main.lfp",
+    "Worker.lfp"
+  ],
+  "instruments": [
+    {
+      "alias": "DMM",
+      "resource": "SIM::DMM"
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-pid-simulation",
+  "name": "PID Simulation",
+  "description": "Closed loop PID on a first order plant.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "sp",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Setpoint",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 50,
+        "props": {}
+      },
+      {
+        "id": "resp",
+        "kind": "graph",
+        "role": "indicator",
+        "label": "Response",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 360,
+        "h": 200,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "sp",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "sp"
+        }
+      },
+      {
+        "id": "y0",
+        "kind": "const",
+        "x": 40,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 0
+        }
+      },
+      {
+        "id": "steps",
+        "kind": "const",
+        "x": 160,
+        "y": 360,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 100
+        }
+      },
+      {
+        "id": "L",
+        "kind": "loop.for",
+        "x": 160,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "sp",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "trace",
+              "dir": "out",
+              "mode": "index"
+            }
+          ],
+          "shifts": [
+            {
+              "id": "y",
+              "type": {
+                "k": "f64"
+              }
+            }
+          ]
+        },
+        "w": 520,
+        "h": 330,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "pid",
+                  "kind": "ctl.pid",
+                  "x": 80,
+                  "y": 40,
+                  "config": {
+                    "outMin": 0,
+                    "outMax": 100
+                  }
+                },
+                {
+                  "id": "plant",
+                  "kind": "ctl.plant1",
+                  "x": 280,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "kp",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 180,
+                  "config": {
+                    "type": {
+                      "k": "f64"
+                    },
+                    "value": 2
+                  }
+                },
+                {
+                  "id": "ki",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 240,
+                  "config": {
+                    "type": {
+                      "k": "f64"
+                    },
+                    "value": 1
+                  }
+                },
+                {
+                  "id": "dt",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 300,
+                  "config": {
+                    "type": {
+                      "k": "f64"
+                    },
+                    "value": 0.1
+                  }
+                },
+                {
+                  "id": "K",
+                  "kind": "const",
+                  "x": 220,
+                  "y": 180,
+                  "config": {
+                    "type": {
+                      "k": "f64"
+                    },
+                    "value": 1
+                  }
+                },
+                {
+                  "id": "tau",
+                  "kind": "const",
+                  "x": 220,
+                  "y": 240,
+                  "config": {
+                    "type": {
+                      "k": "f64"
+                    },
+                    "value": 2
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:sp"
+                  },
+                  "to": {
+                    "node": "pid",
+                    "port": "setpoint"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "@in",
+                    "port": "sr:y"
+                  },
+                  "to": {
+                    "node": "pid",
+                    "port": "measured"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "kp",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "pid",
+                    "port": "kp"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "ki",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "pid",
+                    "port": "ki"
+                  }
+                },
+                {
+                  "id": "w5",
+                  "from": {
+                    "node": "dt",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "pid",
+                    "port": "dt"
+                  }
+                },
+                {
+                  "id": "w6",
+                  "from": {
+                    "node": "pid",
+                    "port": "output"
+                  },
+                  "to": {
+                    "node": "plant",
+                    "port": "u"
+                  }
+                },
+                {
+                  "id": "w7",
+                  "from": {
+                    "node": "K",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "plant",
+                    "port": "K"
+                  }
+                },
+                {
+                  "id": "w8",
+                  "from": {
+                    "node": "tau",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "plant",
+                    "port": "tau"
+                  }
+                },
+                {
+                  "id": "w9",
+                  "from": {
+                    "node": "dt",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "plant",
+                    "port": "dt"
+                  }
+                },
+                {
+                  "id": "w10",
+                  "from": {
+                    "node": "plant",
+                    "port": "y"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "sr:y"
+                  }
+                },
+                {
+                  "id": "w11",
+                  "from": {
+                    "node": "plant",
+                    "port": "y"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:trace"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "resp",
+        "kind": "terminal",
+        "x": 740,
+        "y": 100,
+        "config": {
+          "item": "resp"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "sp",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:sp"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "y0",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "sr:y"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "steps",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "count"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "L",
+          "port": "tun:trace"
+        },
+        "to": {
+          "node": "resp",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "sp"
+    ],
+    "outputs": [
+      "resp"
+    ]
+  },
+  "icon": {
+    "text": "PID Simulati",
+    "glyph": "loop"
+  }
+}

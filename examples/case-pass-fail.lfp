@@ -1,0 +1,252 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-case-pass-fail",
+  "name": "Pass Or Fail",
+  "description": "Judges a reading against a limit.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "v",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Reading",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 3.28,
+        "props": {}
+      },
+      {
+        "id": "lim",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Upper limit",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 3.4,
+        "props": {}
+      },
+      {
+        "id": "verdict",
+        "kind": "text",
+        "role": "indicator",
+        "label": "Verdict",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "string"
+        },
+        "value": "",
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "v",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "v"
+        }
+      },
+      {
+        "id": "lim",
+        "kind": "terminal",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "item": "lim"
+        }
+      },
+      {
+        "id": "le",
+        "kind": "cmp.le",
+        "x": 220,
+        "y": 80,
+        "config": {}
+      },
+      {
+        "id": "K",
+        "kind": "case",
+        "x": 360,
+        "y": 40,
+        "config": {
+          "tunnels": [
+            {
+              "id": "t1",
+              "dir": "out",
+              "mode": "value"
+            }
+          ],
+          "shifts": []
+        },
+        "w": 240,
+        "h": 140,
+        "frames": [
+          {
+            "id": "f0",
+            "match": [
+              "true"
+            ],
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "t",
+                  "kind": "const",
+                  "x": 80,
+                  "y": 56,
+                  "config": {
+                    "type": {
+                      "k": "string"
+                    },
+                    "value": "PASS"
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "t",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:t1"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          },
+          {
+            "id": "f1",
+            "match": [
+              "false"
+            ],
+            "isDefault": true,
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "t",
+                  "kind": "const",
+                  "x": 80,
+                  "y": 56,
+                  "config": {
+                    "type": {
+                      "k": "string"
+                    },
+                    "value": "FAIL"
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "t",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:t1"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "verdict",
+        "kind": "terminal",
+        "x": 680,
+        "y": 80,
+        "config": {
+          "item": "verdict"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "v",
+          "port": "value"
+        },
+        "to": {
+          "node": "le",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "lim",
+          "port": "value"
+        },
+        "to": {
+          "node": "le",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "le",
+          "port": "value"
+        },
+        "to": {
+          "node": "K",
+          "port": "select"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "K",
+          "port": "tun:t1"
+        },
+        "to": {
+          "node": "verdict",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "v",
+      "lim"
+    ],
+    "outputs": [
+      "verdict"
+    ]
+  },
+  "icon": {
+    "text": "Pass Or Fail",
+    "glyph": "check"
+  }
+}

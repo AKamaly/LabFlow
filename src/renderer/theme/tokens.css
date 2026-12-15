@@ -1,0 +1,77 @@
+/* LabFlow theme tokens.
+   Light and dark follow macOS through prefers-color-scheme. Components use these tokens only. */
+:root {
+  color-scheme: light dark;
+  --font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: "SF Mono", Menlo, monospace;
+
+  --bg: #faf9f5;
+  --panel: #ffffff;
+  --card: #ffffff;
+  --border: #e6e4dd;
+  --fg: #282725;
+  --muted: #5f5d58;
+  --subtle: #6b6963;
+  --accent: #5e16a4;
+  --accent-soft: #efe7f8;
+  --ok: #2b6e43;
+  --warn: #83560f;
+  --bad: #a8372a;
+  --grid: #ecebe6;
+
+  --wire-number: #2f5f9e;
+  --wire-bool: #1f7a7a;
+  --wire-string: #9a6a12;
+  --wire-record: #4d5a6a;
+  --wire-error: #8a8780;
+  --wire-session: #5e16a4;
+
+  /* Derived, so components never need a raw colour. */
+  --wire-other: var(--subtle);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --on-accent: var(--panel);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151515;
+    --panel: #1a1a19;
+    --card: #20201f;
+    --border: #2c2c2a;
+    --fg: #f0efec;
+    --muted: #c3c2b7;
+    --subtle: #898781;
+    --accent: #c4b5fd;
+    --accent-soft: #2a2540;
+    --ok: #35b231;
+    --warn: #db9300;
+    --bad: #ec7e7e;
+    --grid: #202020;
+
+    --wire-number: #7ea6e0;
+    --wire-bool: #5cc8c8;
+    --wire-string: #e2b55c;
+    --wire-record: #9fb0c4;
+    --wire-error: #b9b6ad;
+    --wire-session: #c4b5fd;
+
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --on-accent: var(--bg);
+  }
+}
+
+/* Text only screen readers hear (live regions, canvas instructions). */
+.lf-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* With reduced motion asked for, nothing pulses, slides or fades (Highlight Flow uses a still dot). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}

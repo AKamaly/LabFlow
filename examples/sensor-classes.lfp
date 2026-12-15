@@ -1,0 +1,443 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-sensor-classes",
+  "name": "Sensor Classes",
+  "description": "A child class, its inherited fields and a cast to the parent.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "tag",
+        "kind": "text",
+        "role": "control",
+        "label": "Tag",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "string"
+        },
+        "value": "TC1",
+        "props": {}
+      },
+      {
+        "id": "otag",
+        "kind": "text",
+        "role": "indicator",
+        "label": "Sensor tag",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "string"
+        },
+        "value": "",
+        "props": {}
+      },
+      {
+        "id": "ooff",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Offset",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "reading",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Reading",
+        "showLabel": true,
+        "x": 40,
+        "y": 232,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "tag",
+        "kind": "terminal",
+        "x": 40,
+        "y": 300,
+        "config": {
+          "item": "tag"
+        }
+      },
+      {
+        "id": "off",
+        "kind": "const",
+        "x": 200,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 1
+        }
+      },
+      {
+        "id": "g",
+        "kind": "const",
+        "x": 360,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 0.04
+        }
+      },
+      {
+        "id": "t",
+        "kind": "const",
+        "x": 760,
+        "y": 260,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 25
+        }
+      },
+      {
+        "id": "new",
+        "kind": "obj.new",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "class": "sensor-classes/Thermocouple.lfclass"
+        }
+      },
+      {
+        "id": "setOff",
+        "kind": "obj.set",
+        "x": 200,
+        "y": 40,
+        "config": {
+          "field": "offset"
+        }
+      },
+      {
+        "id": "setGain",
+        "kind": "obj.set",
+        "x": 360,
+        "y": 40,
+        "config": {
+          "field": "gain"
+        }
+      },
+      {
+        "id": "setTag",
+        "kind": "obj.set",
+        "x": 520,
+        "y": 40,
+        "config": {
+          "field": "tag"
+        }
+      },
+      {
+        "id": "cast",
+        "kind": "obj.cast",
+        "x": 680,
+        "y": 40,
+        "config": {
+          "class": "sensor-classes/Sensor.lfclass"
+        }
+      },
+      {
+        "id": "getOff",
+        "kind": "obj.get",
+        "x": 840,
+        "y": 20,
+        "config": {
+          "field": "offset"
+        }
+      },
+      {
+        "id": "getTag",
+        "kind": "obj.get",
+        "x": 840,
+        "y": 100,
+        "config": {
+          "field": "tag"
+        }
+      },
+      {
+        "id": "getGain",
+        "kind": "obj.get",
+        "x": 680,
+        "y": 200,
+        "config": {
+          "field": "gain"
+        }
+      },
+      {
+        "id": "mul",
+        "kind": "num.mul",
+        "x": 840,
+        "y": 220,
+        "config": {}
+      },
+      {
+        "id": "add",
+        "kind": "num.add",
+        "x": 1000,
+        "y": 120,
+        "config": {}
+      },
+      {
+        "id": "otag",
+        "kind": "terminal",
+        "x": 1160,
+        "y": 40,
+        "config": {
+          "item": "otag"
+        }
+      },
+      {
+        "id": "ooff",
+        "kind": "terminal",
+        "x": 1160,
+        "y": 100,
+        "config": {
+          "item": "ooff"
+        }
+      },
+      {
+        "id": "reading",
+        "kind": "terminal",
+        "x": 1160,
+        "y": 160,
+        "config": {
+          "item": "reading"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "new",
+          "port": "object"
+        },
+        "to": {
+          "node": "setOff",
+          "port": "object"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "off",
+          "port": "value"
+        },
+        "to": {
+          "node": "setOff",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "setOff",
+          "port": "object"
+        },
+        "to": {
+          "node": "setGain",
+          "port": "object"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "g",
+          "port": "value"
+        },
+        "to": {
+          "node": "setGain",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "setGain",
+          "port": "object"
+        },
+        "to": {
+          "node": "setTag",
+          "port": "object"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "tag",
+          "port": "value"
+        },
+        "to": {
+          "node": "setTag",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "setTag",
+          "port": "object"
+        },
+        "to": {
+          "node": "cast",
+          "port": "object"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "cast",
+          "port": "object"
+        },
+        "to": {
+          "node": "getOff",
+          "port": "object"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "cast",
+          "port": "object"
+        },
+        "to": {
+          "node": "getTag",
+          "port": "object"
+        }
+      },
+      {
+        "id": "w10",
+        "from": {
+          "node": "setTag",
+          "port": "object"
+        },
+        "to": {
+          "node": "getGain",
+          "port": "object"
+        }
+      },
+      {
+        "id": "w11",
+        "from": {
+          "node": "getGain",
+          "port": "value"
+        },
+        "to": {
+          "node": "mul",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w12",
+        "from": {
+          "node": "t",
+          "port": "value"
+        },
+        "to": {
+          "node": "mul",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w13",
+        "from": {
+          "node": "getOff",
+          "port": "value"
+        },
+        "to": {
+          "node": "add",
+          "port": "a"
+        }
+      },
+      {
+        "id": "w14",
+        "from": {
+          "node": "mul",
+          "port": "value"
+        },
+        "to": {
+          "node": "add",
+          "port": "b"
+        }
+      },
+      {
+        "id": "w15",
+        "from": {
+          "node": "getTag",
+          "port": "value"
+        },
+        "to": {
+          "node": "otag",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w16",
+        "from": {
+          "node": "getOff",
+          "port": "value"
+        },
+        "to": {
+          "node": "ooff",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w17",
+        "from": {
+          "node": "add",
+          "port": "value"
+        },
+        "to": {
+          "node": "reading",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "tag"
+    ],
+    "outputs": [
+      "otag",
+      "ooff",
+      "reading"
+    ]
+  },
+  "icon": {
+    "text": "Sensor Class",
+    "glyph": "check"
+  }
+}

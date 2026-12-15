@@ -1,0 +1,154 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-format-message",
+  "name": "Format Message",
+  "description": "Formats a reading as text.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "v",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Voltage",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 3.314,
+        "props": {}
+      },
+      {
+        "id": "msg",
+        "kind": "text",
+        "role": "indicator",
+        "label": "Message",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 240,
+        "h": 28,
+        "type": {
+          "k": "string"
+        },
+        "value": "",
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "v",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "v"
+        }
+      },
+      {
+        "id": "fmt",
+        "kind": "str.format",
+        "x": 200,
+        "y": 40,
+        "config": {
+          "pattern": "Vout = %.2f V"
+        }
+      },
+      {
+        "id": "pre",
+        "kind": "const",
+        "x": 200,
+        "y": 140,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "Result: "
+        }
+      },
+      {
+        "id": "cat",
+        "kind": "str.concat",
+        "x": 380,
+        "y": 80,
+        "config": {}
+      },
+      {
+        "id": "msg",
+        "kind": "terminal",
+        "x": 540,
+        "y": 80,
+        "config": {
+          "item": "msg"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "v",
+          "port": "value"
+        },
+        "to": {
+          "node": "fmt",
+          "port": "in0"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "pre",
+          "port": "value"
+        },
+        "to": {
+          "node": "cat",
+          "port": "in0"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "fmt",
+          "port": "value"
+        },
+        "to": {
+          "node": "cat",
+          "port": "in1"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "cat",
+          "port": "value"
+        },
+        "to": {
+          "node": "msg",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "v"
+    ],
+    "outputs": [
+      "msg"
+    ]
+  },
+  "icon": {
+    "text": "Format Messa",
+    "glyph": "none"
+  }
+}

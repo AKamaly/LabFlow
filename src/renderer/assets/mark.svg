@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="456" viewBox="170 284 708 456">
+  <!-- LabFlow mark: the app icon's glyph (two inputs wired into a node, flowing out), without the tile. -->
+  <g transform="translate(-26 0)">
+    <g fill="none" stroke="currentColor" stroke-width="40" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M330 352 H420 V452 H520"/>
+      <path d="M330 672 H420 V572 H520"/>
+      <path d="M720 512 H800"/>
+    </g>
+    <g fill="currentColor">
+      <rect x="204" y="292" width="126" height="120" rx="26"/>
+      <rect x="204" y="612" width="126" height="120" rx="26"/>
+      <rect x="520" y="392" width="200" height="240" rx="48"/>
+      <path d="M790 452 L870 512 L790 572 Z" stroke="currentColor" stroke-width="16" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

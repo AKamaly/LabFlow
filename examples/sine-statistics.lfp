@@ -1,0 +1,313 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-sine-statistics",
+  "name": "Sine Statistics",
+  "description": "Generates and measures a sine wave.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "freq",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Frequency (Hz)",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 50,
+        "props": {}
+      },
+      {
+        "id": "wave",
+        "kind": "graph",
+        "role": "indicator",
+        "label": "Wave",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 360,
+        "h": 200,
+        "type": {
+          "k": "waveform"
+        },
+        "value": {
+          "t0": 0,
+          "dt": 1,
+          "y": []
+        },
+        "props": {}
+      },
+      {
+        "id": "mean",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Mean",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "rms",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "RMS",
+        "showLabel": true,
+        "x": 40,
+        "y": 232,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "pp",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Peak to peak",
+        "showLabel": true,
+        "x": 40,
+        "y": 296,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "freq",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "freq"
+        }
+      },
+      {
+        "id": "amp",
+        "kind": "const",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 1.5
+        }
+      },
+      {
+        "id": "n",
+        "kind": "const",
+        "x": 40,
+        "y": 180,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 1000
+        }
+      },
+      {
+        "id": "fs",
+        "kind": "const",
+        "x": 40,
+        "y": 240,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 10000
+        }
+      },
+      {
+        "id": "sin",
+        "kind": "sig.sine",
+        "x": 220,
+        "y": 120,
+        "config": {}
+      },
+      {
+        "id": "st",
+        "kind": "sig.stats",
+        "x": 400,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "wave",
+        "kind": "terminal",
+        "x": 560,
+        "y": 200,
+        "config": {
+          "item": "wave"
+        }
+      },
+      {
+        "id": "mean",
+        "kind": "terminal",
+        "x": 560,
+        "y": 20,
+        "config": {
+          "item": "mean"
+        }
+      },
+      {
+        "id": "rms",
+        "kind": "terminal",
+        "x": 560,
+        "y": 60,
+        "config": {
+          "item": "rms"
+        }
+      },
+      {
+        "id": "pp",
+        "kind": "terminal",
+        "x": 560,
+        "y": 100,
+        "config": {
+          "item": "pp"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "freq",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "freq"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "amp",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "amp"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "n"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "fs",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "fs"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "sin",
+          "port": "wave"
+        },
+        "to": {
+          "node": "wave",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "sin",
+          "port": "wave"
+        },
+        "to": {
+          "node": "st",
+          "port": "signal"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "st",
+          "port": "mean"
+        },
+        "to": {
+          "node": "mean",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w8",
+        "from": {
+          "node": "st",
+          "port": "rms"
+        },
+        "to": {
+          "node": "rms",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w9",
+        "from": {
+          "node": "st",
+          "port": "pp"
+        },
+        "to": {
+          "node": "pp",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "freq"
+    ],
+    "outputs": [
+      "wave",
+      "mean",
+      "rms",
+      "pp"
+    ]
+  },
+  "icon": {
+    "text": "Sine Statist",
+    "glyph": "wave"
+  }
+}

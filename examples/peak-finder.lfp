@@ -1,0 +1,221 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-peak-finder",
+  "name": "Peak Finder",
+  "description": "Locates peaks.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "count",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Peak count",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "i32"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "at",
+        "kind": "array",
+        "role": "indicator",
+        "label": "Peak positions",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 200,
+        "h": 80,
+        "type": {
+          "k": "array",
+          "of": {
+            "k": "f64"
+          }
+        },
+        "value": [],
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "f",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 25
+        }
+      },
+      {
+        "id": "n",
+        "kind": "const",
+        "x": 40,
+        "y": 100,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 400
+        }
+      },
+      {
+        "id": "fs",
+        "kind": "const",
+        "x": 40,
+        "y": 160,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 2000
+        }
+      },
+      {
+        "id": "sin",
+        "kind": "sig.sine",
+        "x": 200,
+        "y": 60,
+        "config": {}
+      },
+      {
+        "id": "pk",
+        "kind": "dsp.peaks",
+        "x": 380,
+        "y": 60,
+        "config": {
+          "threshold": 0.5,
+          "width": 3
+        }
+      },
+      {
+        "id": "len",
+        "kind": "arr.length",
+        "x": 560,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "count",
+        "kind": "terminal",
+        "x": 720,
+        "y": 40,
+        "config": {
+          "item": "count"
+        }
+      },
+      {
+        "id": "at",
+        "kind": "terminal",
+        "x": 720,
+        "y": 100,
+        "config": {
+          "item": "at"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "f",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "freq"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "n",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "n"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "fs",
+          "port": "value"
+        },
+        "to": {
+          "node": "sin",
+          "port": "fs"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "sin",
+          "port": "wave"
+        },
+        "to": {
+          "node": "pk",
+          "port": "x"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "pk",
+          "port": "locations"
+        },
+        "to": {
+          "node": "len",
+          "port": "arr"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "len",
+          "port": "value"
+        },
+        "to": {
+          "node": "count",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "pk",
+          "port": "locations"
+        },
+        "to": {
+          "node": "at",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [],
+    "outputs": [
+      "count",
+      "at"
+    ]
+  },
+  "icon": {
+    "text": "Peak Finder",
+    "glyph": "wave"
+  }
+}

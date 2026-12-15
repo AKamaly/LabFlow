@@ -1,0 +1,432 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-psu-ramp-csv",
+  "name": "PSU Ramp",
+  "description": "Steps a simulated supply and logs the readback.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "path",
+        "kind": "path",
+        "role": "control",
+        "label": "Log file",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 240,
+        "h": 28,
+        "type": {
+          "k": "path"
+        },
+        "value": "/tmp/psu-ramp.csv",
+        "props": {
+          "mode": "save"
+        }
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "path",
+        "kind": "terminal",
+        "x": 40,
+        "y": 200,
+        "config": {
+          "item": "path"
+        }
+      },
+      {
+        "id": "res",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "string"
+          },
+          "value": "SIM::PSU"
+        }
+      },
+      {
+        "id": "open",
+        "kind": "instr.open",
+        "x": 200,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "cnt",
+        "kind": "const",
+        "x": 360,
+        "y": 340,
+        "config": {
+          "type": {
+            "k": "i32"
+          },
+          "value": 8
+        }
+      },
+      {
+        "id": "L",
+        "kind": "loop.for",
+        "x": 360,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "s",
+              "dir": "in",
+              "mode": "value"
+            },
+            {
+              "id": "s2",
+              "dir": "out",
+              "mode": "last"
+            },
+            {
+              "id": "p",
+              "dir": "in",
+              "mode": "value"
+            }
+          ],
+          "shifts": []
+        },
+        "w": 1000,
+        "h": 320,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "mul",
+                  "kind": "num.mul",
+                  "x": 60,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "step",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 140,
+                  "config": {
+                    "type": {
+                      "k": "f64"
+                    },
+                    "value": 0.5
+                  }
+                },
+                {
+                  "id": "fmt",
+                  "kind": "str.format",
+                  "x": 200,
+                  "y": 40,
+                  "config": {
+                    "pattern": "VOLT %.2f"
+                  }
+                },
+                {
+                  "id": "wr",
+                  "kind": "instr.write",
+                  "x": 340,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "rq",
+                  "kind": "instr.queryNumber",
+                  "x": 500,
+                  "y": 40,
+                  "config": {}
+                },
+                {
+                  "id": "m",
+                  "kind": "const",
+                  "x": 340,
+                  "y": 160,
+                  "config": {
+                    "type": {
+                      "k": "string"
+                    },
+                    "value": "MEAS:VOLT?"
+                  }
+                },
+                {
+                  "id": "row",
+                  "kind": "arr.build",
+                  "x": 660,
+                  "y": 120,
+                  "config": {
+                    "count": 2
+                  }
+                },
+                {
+                  "id": "s1",
+                  "kind": "str.fromNumber",
+                  "x": 660,
+                  "y": 220,
+                  "config": {
+                    "format": "%.2f"
+                  }
+                },
+                {
+                  "id": "s2",
+                  "kind": "str.fromNumber",
+                  "x": 660,
+                  "y": 280,
+                  "config": {
+                    "format": "%.3f"
+                  }
+                },
+                {
+                  "id": "csv",
+                  "kind": "file.appendCsvRow",
+                  "x": 820,
+                  "y": 40,
+                  "config": {}
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "@in",
+                    "port": "i"
+                  },
+                  "to": {
+                    "node": "mul",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "step",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "mul",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "mul",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "fmt",
+                    "port": "in0"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:s"
+                  },
+                  "to": {
+                    "node": "wr",
+                    "port": "session"
+                  }
+                },
+                {
+                  "id": "w5",
+                  "from": {
+                    "node": "fmt",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "wr",
+                    "port": "command"
+                  }
+                },
+                {
+                  "id": "w6",
+                  "from": {
+                    "node": "wr",
+                    "port": "session"
+                  },
+                  "to": {
+                    "node": "rq",
+                    "port": "session"
+                  }
+                },
+                {
+                  "id": "w7",
+                  "from": {
+                    "node": "m",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "rq",
+                    "port": "command"
+                  }
+                },
+                {
+                  "id": "w8",
+                  "from": {
+                    "node": "rq",
+                    "port": "session"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "tun:s2"
+                  }
+                },
+                {
+                  "id": "w9",
+                  "from": {
+                    "node": "mul",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "s1",
+                    "port": "x"
+                  }
+                },
+                {
+                  "id": "w10",
+                  "from": {
+                    "node": "rq",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "s2",
+                    "port": "x"
+                  }
+                },
+                {
+                  "id": "w11",
+                  "from": {
+                    "node": "s1",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "row",
+                    "port": "in0"
+                  }
+                },
+                {
+                  "id": "w12",
+                  "from": {
+                    "node": "s2",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "row",
+                    "port": "in1"
+                  }
+                },
+                {
+                  "id": "w13",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:p"
+                  },
+                  "to": {
+                    "node": "csv",
+                    "port": "path"
+                  }
+                },
+                {
+                  "id": "w14",
+                  "from": {
+                    "node": "row",
+                    "port": "arr"
+                  },
+                  "to": {
+                    "node": "csv",
+                    "port": "values"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "close",
+        "kind": "instr.close",
+        "x": 1420,
+        "y": 40,
+        "config": {}
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "res",
+          "port": "value"
+        },
+        "to": {
+          "node": "open",
+          "port": "resource"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "open",
+          "port": "session"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:s"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "cnt",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "count"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "path",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:p"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "L",
+          "port": "tun:s2"
+        },
+        "to": {
+          "node": "close",
+          "port": "session"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "path"
+    ],
+    "outputs": []
+  },
+  "icon": {
+    "text": "PSU Ramp",
+    "glyph": "meter"
+  }
+}

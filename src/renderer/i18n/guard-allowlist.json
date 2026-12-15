@@ -1,0 +1,133 @@
+{
+  "note": "Strings the localization guard lets stay in source: product names, units, symbols, ids, undo-group names and data. 'files' applies to one .tsx or .ts file, 'tsFiles' to one .ts module. Folders in skip are dev-only harnesses.",
+  "skip": [
+    "src/renderer/dev/"
+  ],
+  "strings": [
+    "LabFlow",
+    "TestFlow",
+    "TestFlow Agent",
+    "ms",
+    "s",
+    "Hz",
+    "dB",
+    "V",
+    "A",
+    "N",
+    "i",
+    "ƒ",
+    "⌘N",
+    "⌘O",
+    "⇧⌘O",
+    "x",
+    "y",
+    "f(x)",
+    "DAQ",
+    "TARGET == \"mac\"",
+    "Backspace",
+    "Delete",
+    "Escape",
+    "Enter",
+    "Arrow",
+    "Cmd+E",
+    "Cmd+Shift+E",
+    "untitled:",
+    "xMidYMid meet",
+    "input, textarea, select, button, [tabindex]",
+    "sr:"
+  ],
+  "files": {
+    "src/renderer/shell/TemplateDialog.tsx": [
+      "Project"
+    ],
+    "src/renderer/typedef/TypeDefEditor.tsx": [
+      "Type"
+    ],
+    "src/renderer/shell/InstrumentsWindow.tsx": [
+      "*IDN?"
+    ],
+    "src/renderer/shell/LogViewer.tsx": [
+      "&middot;"
+    ],
+    "src/renderer/inspector/Inspector.tsx": [
+      "Edit config"
+    ],
+    "src/renderer/shell/RunBar.tsx": [
+      "on paused"
+    ],
+    "src/renderer/palette/ControlPalette.tsx": [
+      "Project"
+    ],
+    "src/renderer/palette/NodePalette.tsx": [
+      "Subprograms"
+    ]
+  },
+  "tsFiles": {
+    "src/renderer/camera.ts": [
+      "Camera"
+    ],
+    "src/renderer/classic/place.ts": [
+      "Add"
+    ],
+    "src/renderer/palette/insert.ts": [
+      "Add"
+    ],
+    "src/renderer/shell/controls-store.ts": [
+      "Add"
+    ],
+    "src/renderer/panel/composite/host.ts": [
+      "value"
+    ],
+    "src/renderer/panel/composite/samples.ts": [
+      "Dual Readout",
+      "Two numbers side by side that report one record.",
+      "A number on a face. Edit the face and handlers to make it your own."
+    ],
+    "src/renderer/panel/controls/format.ts": [
+      "NaN",
+      "Inf"
+    ],
+    "src/renderer/shell/sim-resources.ts": [
+      "SIM::DMM",
+      "SIM::PSU",
+      "SIM::SCOPE"
+    ],
+    "src/renderer/typedef/typedef-edit.ts": [
+      "list."
+    ],
+    "src/renderer/palette/catalog.ts": [
+      "array constant",
+      "boolean constant",
+      "case structure",
+      "comment out",
+      "conditional disable",
+      "diagram disable",
+      "do while",
+      "enum constant",
+      "error constant",
+      "event structure",
+      "flat sequence",
+      "for each",
+      "for loop",
+      "in place",
+      "in place element",
+      "no error",
+      "numeric constant",
+      "path constant",
+      "run until stop",
+      "stacked sequence",
+      "stop button",
+      "string constant",
+      "timed loop",
+      "user interface",
+      "value change",
+      "while loop",
+      "whole number"
+    ],
+    "src/renderer/diagram/port-create.ts": [
+      "Create constant",
+      "Create control",
+      "Create indicator"
+    ]
+  }
+}

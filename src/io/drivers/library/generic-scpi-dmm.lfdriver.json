@@ -1,0 +1,100 @@
+{
+  "format": "labflow.driver",
+  "version": 1,
+  "class": "dmm",
+  "name": "Generic SCPI-99 multimeter",
+  "fallback": true,
+  "match": {
+    "idn": "^(?!LabFlow,SIM-).+"
+  },
+  "ops": {
+    "configure.vdc": {
+      "write": [
+        "CONF:VOLT:DC {{range}}",
+        "VOLT:DC:NPLC {{nplc}}"
+      ]
+    },
+    "configure.vdc.auto": {
+      "write": [
+        "CONF:VOLT:DC",
+        "VOLT:DC:RANG:AUTO ON",
+        "VOLT:DC:NPLC {{nplc}}"
+      ]
+    },
+    "configure.vac": {
+      "write": [
+        "CONF:VOLT:AC {{range}}"
+      ]
+    },
+    "configure.vac.auto": {
+      "write": [
+        "CONF:VOLT:AC",
+        "VOLT:AC:RANG:AUTO ON"
+      ]
+    },
+    "configure.idc": {
+      "write": [
+        "CONF:CURR:DC {{range}}",
+        "CURR:DC:NPLC {{nplc}}"
+      ]
+    },
+    "configure.idc.auto": {
+      "write": [
+        "CONF:CURR:DC",
+        "CURR:DC:RANG:AUTO ON",
+        "CURR:DC:NPLC {{nplc}}"
+      ]
+    },
+    "configure.iac": {
+      "write": [
+        "CONF:CURR:AC {{range}}"
+      ]
+    },
+    "configure.iac.auto": {
+      "write": [
+        "CONF:CURR:AC",
+        "CURR:AC:RANG:AUTO ON"
+      ]
+    },
+    "configure.res2w": {
+      "write": [
+        "CONF:RES {{range}}",
+        "RES:NPLC {{nplc}}"
+      ]
+    },
+    "configure.res2w.auto": {
+      "write": [
+        "CONF:RES",
+        "RES:RANG:AUTO ON",
+        "RES:NPLC {{nplc}}"
+      ]
+    },
+    "configure.res4w": {
+      "write": [
+        "CONF:FRES {{range}}",
+        "FRES:NPLC {{nplc}}"
+      ]
+    },
+    "configure.res4w.auto": {
+      "write": [
+        "CONF:FRES",
+        "FRES:RANG:AUTO ON",
+        "FRES:NPLC {{nplc}}"
+      ]
+    },
+    "configure.freq": {
+      "write": [
+        "CONF:FREQ {{range}}"
+      ]
+    },
+    "configure.freq.auto": {
+      "write": [
+        "CONF:FREQ"
+      ]
+    },
+    "read": {
+      "query": "READ?",
+      "parse": "number"
+    }
+  }
+}

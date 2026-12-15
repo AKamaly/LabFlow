@@ -1,0 +1,16 @@
+{
+  "format": "labflow.class",
+  "version": 1,
+  "name": "Thermocouple",
+  "parent": "Sensor.lfclass",
+  "fields": [
+    {
+      "name": "gain",
+      "type": {
+        "k": "f64"
+      },
+      "private": false
+    }
+  ],
+  "methods": []
+}

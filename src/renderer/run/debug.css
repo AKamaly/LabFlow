@@ -1,0 +1,49 @@
+/* Debug look. Theme tokens only. */
+
+/* Breakpoint: a 2 px --bad ring. */
+.lf-node.dbg-break .lf-node-box,
+.lf-terminal.dbg-break,
+.lf-const.dbg-break,
+.lf-structure.dbg-break { outline: 2px solid var(--bad); outline-offset: 2px; }
+
+/* Running under Highlight Flow: the node glows in the accent colour. */
+.lf-node.dbg-running .lf-node-box,
+.lf-terminal.dbg-running,
+.lf-const.dbg-running { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.lf-structure.dbg-running { box-shadow: 0 0 0 4px var(--accent-soft); }
+
+/* Paused here: a solid accent marker that pulses. */
+.lf-node.dbg-paused .lf-node-box,
+.lf-terminal.dbg-paused,
+.lf-const.dbg-paused,
+.lf-structure.dbg-paused { box-shadow: 0 0 0 3px var(--accent); animation: lf-paused-pulse 1.2s ease-in-out infinite; }
+.lf-node.dbg-paused .lf-node-box { background: var(--accent-soft); }
+@keyframes lf-paused-pulse { 50% { box-shadow: 0 0 0 6px var(--accent-soft); } }
+
+/* Highlight Flow: a dot travels the wire once, then fades. */
+.lf-flow-dot { fill: var(--accent); stroke: var(--panel); stroke-width: 1.5; animation-name: lf-dot-fade; animation-fill-mode: forwards; animation-timing-function: linear; pointer-events: none; }
+@keyframes lf-dot-fade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Value bubbles and probe badges sit at the wire's midpoint. */
+.lf-wire-debug { position: absolute; display: flex; align-items: center; gap: 3px; pointer-events: none; z-index: 5; }
+.lf-value-bubble {
+  font-family: var(--mono); font-size: 10px; line-height: 14px; padding: 0 5px; border-radius: 7px; white-space: nowrap;
+  background: var(--card); color: var(--fg); border: 1px solid var(--accent); box-shadow: var(--shadow);
+  animation: lf-bubble-in 160ms ease-out;
+}
+@keyframes lf-bubble-in { from { transform: scale(0.6); opacity: 0; } }
+.lf-probe-badge {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 14px; height: 14px; padding: 0 3px;
+  box-sizing: border-box; border-radius: 7px; font-size: 9px; font-weight: 700; background: var(--warn); color: var(--on-accent);
+}
+
+/* Probes dock. */
+.lf-probes { width: 100%; border-collapse: collapse; font-size: 12px; color: var(--fg); }
+.lf-probes th { text-align: start; font-weight: 600; color: var(--muted); padding: 4px 8px; border-bottom: 1px solid var(--border); }
+.lf-probes td { padding: 3px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.lf-probe-wire { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-probe-where { margin-inline-start: 8px; color: var(--subtle); font-size: 11px; }
+.lf-probe-value { font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
+.lf-probe-time { font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+.lf-probe-remove { border: none; background: transparent; color: var(--subtle); cursor: pointer; font-size: 14px; }
+.lf-probe-remove:hover { color: var(--bad); }

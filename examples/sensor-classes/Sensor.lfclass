@@ -1,0 +1,23 @@
+{
+  "format": "labflow.class",
+  "version": 1,
+  "name": "Sensor",
+  "parent": null,
+  "fields": [
+    {
+      "name": "offset",
+      "type": {
+        "k": "f64"
+      },
+      "private": false
+    },
+    {
+      "name": "tag",
+      "type": {
+        "k": "string"
+      },
+      "private": false
+    }
+  ],
+  "methods": []
+}

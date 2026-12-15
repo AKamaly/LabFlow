@@ -1,0 +1,283 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-set-psu-voltage",
+  "name": "Set PSU Voltage",
+  "description": "Sets the supply voltage and current limit, output on.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "session",
+        "kind": "text",
+        "role": "control",
+        "label": "session",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "session"
+        },
+        "value": "",
+        "props": {}
+      },
+      {
+        "id": "vin",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Vin (V)",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 3.6,
+        "props": {}
+      },
+      {
+        "id": "ilim",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Current limit (A)",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0.5,
+        "props": {}
+      },
+      {
+        "id": "errin",
+        "kind": "errorBox",
+        "role": "control",
+        "label": "error in",
+        "showLabel": true,
+        "x": 40,
+        "y": 232,
+        "w": 240,
+        "h": 56,
+        "type": {
+          "k": "error"
+        },
+        "value": {
+          "status": false,
+          "code": 0,
+          "source": ""
+        },
+        "props": {}
+      },
+      {
+        "id": "sessout",
+        "kind": "text",
+        "role": "indicator",
+        "label": "session out",
+        "showLabel": true,
+        "x": 40,
+        "y": 296,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "session"
+        },
+        "value": 0,
+        "props": {}
+      },
+      {
+        "id": "errout",
+        "kind": "errorBox",
+        "role": "indicator",
+        "label": "error out",
+        "showLabel": true,
+        "x": 40,
+        "y": 360,
+        "w": 240,
+        "h": 56,
+        "type": {
+          "k": "error"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "session",
+        "kind": "terminal",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "item": "session"
+        }
+      },
+      {
+        "id": "vin",
+        "kind": "terminal",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "item": "vin"
+        }
+      },
+      {
+        "id": "ilim",
+        "kind": "terminal",
+        "x": 40,
+        "y": 200,
+        "config": {
+          "item": "ilim"
+        }
+      },
+      {
+        "id": "errin",
+        "kind": "terminal",
+        "x": 40,
+        "y": 280,
+        "config": {
+          "item": "errin"
+        }
+      },
+      {
+        "id": "fmt",
+        "kind": "str.format",
+        "x": 220,
+        "y": 120,
+        "config": {
+          "pattern": "VOLT %.3f;CURR %.3f;OUTP ON"
+        }
+      },
+      {
+        "id": "wr",
+        "kind": "instr.write",
+        "x": 400,
+        "y": 40,
+        "config": {}
+      },
+      {
+        "id": "sessout",
+        "kind": "terminal",
+        "x": 600,
+        "y": 40,
+        "config": {
+          "item": "sessout"
+        }
+      },
+      {
+        "id": "errout",
+        "kind": "terminal",
+        "x": 600,
+        "y": 120,
+        "config": {
+          "item": "errout"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "vin",
+          "port": "value"
+        },
+        "to": {
+          "node": "fmt",
+          "port": "in0"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "ilim",
+          "port": "value"
+        },
+        "to": {
+          "node": "fmt",
+          "port": "in1"
+        }
+      },
+      {
+        "id": "w3",
+        "from": {
+          "node": "session",
+          "port": "value"
+        },
+        "to": {
+          "node": "wr",
+          "port": "session"
+        }
+      },
+      {
+        "id": "w4",
+        "from": {
+          "node": "fmt",
+          "port": "value"
+        },
+        "to": {
+          "node": "wr",
+          "port": "command"
+        }
+      },
+      {
+        "id": "w5",
+        "from": {
+          "node": "errin",
+          "port": "value"
+        },
+        "to": {
+          "node": "wr",
+          "port": "errIn"
+        }
+      },
+      {
+        "id": "w6",
+        "from": {
+          "node": "wr",
+          "port": "session"
+        },
+        "to": {
+          "node": "sessout",
+          "port": "value"
+        }
+      },
+      {
+        "id": "w7",
+        "from": {
+          "node": "wr",
+          "port": "errOut"
+        },
+        "to": {
+          "node": "errout",
+          "port": "value"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "session",
+      "vin",
+      "ilim",
+      "errin"
+    ],
+    "outputs": [
+      "sessout",
+      "errout"
+    ]
+  },
+  "icon": {
+    "text": "Set PSU Volt",
+    "glyph": "meter"
+  }
+}

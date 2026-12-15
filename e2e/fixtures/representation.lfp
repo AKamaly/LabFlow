@@ -1,0 +1,13 @@
+{
+  "format": "labflow.program", "version": 1, "id": "e2e-representation", "name": "Representation", "description": "",
+  "panel": { "width": 800, "height": 600, "items": [
+    { "id": "count", "kind": "numeric", "role": "control", "label": "Count", "showLabel": true, "x": 40, "y": 40, "w": 220, "h": 28,
+      "type": { "k": "f64" }, "value": 300.7, "props": { "format": "%.3f", "unit": "" } } ] },
+  "diagram": {
+    "nodes": [ { "id": "t1", "kind": "terminal", "x": 40, "y": 64, "config": { "item": "count" } } ],
+    "wires": [],
+    "notes": []
+  },
+  "connector": { "inputs": ["count"], "outputs": [] },
+  "icon": { "text": "Repr", "glyph": "none" }
+}

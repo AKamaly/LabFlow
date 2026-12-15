@@ -1,0 +1,451 @@
+{
+  "format": "labflow.program",
+  "version": 1,
+  "id": "example-event-structure",
+  "name": "Event Loop",
+  "description": "Handles a Stop button and a timeout in an Event Structure.",
+  "panel": {
+    "width": 800,
+    "height": 480,
+    "items": [
+      {
+        "id": "stop",
+        "kind": "button",
+        "role": "control",
+        "label": "Stop",
+        "showLabel": true,
+        "x": 40,
+        "y": 40,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "bool"
+        },
+        "value": false,
+        "props": {
+          "mechanical": "latch"
+        }
+      },
+      {
+        "id": "limit",
+        "kind": "numeric",
+        "role": "control",
+        "label": "Stop after (ticks)",
+        "showLabel": true,
+        "x": 40,
+        "y": 104,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 30,
+        "props": {}
+      },
+      {
+        "id": "ticks",
+        "kind": "numeric",
+        "role": "indicator",
+        "label": "Ticks",
+        "showLabel": true,
+        "x": 40,
+        "y": 168,
+        "w": 112,
+        "h": 28,
+        "type": {
+          "k": "f64"
+        },
+        "value": 0,
+        "props": {}
+      }
+    ]
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "limit",
+        "kind": "terminal",
+        "x": 40,
+        "y": 120,
+        "config": {
+          "item": "limit"
+        }
+      },
+      {
+        "id": "zero",
+        "kind": "const",
+        "x": 40,
+        "y": 40,
+        "config": {
+          "type": {
+            "k": "f64"
+          },
+          "value": 0
+        }
+      },
+      {
+        "id": "L",
+        "kind": "loop.while",
+        "x": 160,
+        "y": 24,
+        "config": {
+          "tunnels": [
+            {
+              "id": "lim",
+              "dir": "in",
+              "mode": "value"
+            }
+          ],
+          "shifts": [
+            {
+              "id": "n",
+              "type": {
+                "k": "f64"
+              }
+            }
+          ],
+          "stopWhen": "true"
+        },
+        "w": 720,
+        "h": 300,
+        "frames": [
+          {
+            "id": "f0",
+            "diagram": {
+              "nodes": [
+                {
+                  "id": "ms",
+                  "kind": "const",
+                  "x": 20,
+                  "y": 20,
+                  "config": {
+                    "type": {
+                      "k": "i32"
+                    },
+                    "value": 100
+                  }
+                },
+                {
+                  "id": "E",
+                  "kind": "event",
+                  "x": 80,
+                  "y": 40,
+                  "config": {
+                    "tunnels": [
+                      {
+                        "id": "stop",
+                        "dir": "out",
+                        "mode": "value"
+                      },
+                      {
+                        "id": "n",
+                        "dir": "in",
+                        "mode": "value"
+                      },
+                      {
+                        "id": "n2",
+                        "dir": "out",
+                        "mode": "value"
+                      }
+                    ],
+                    "shifts": []
+                  },
+                  "w": 320,
+                  "h": 200,
+                  "frames": [
+                    {
+                      "id": "f0",
+                      "events": [
+                        {
+                          "source": "stop",
+                          "type": "valueChange"
+                        }
+                      ],
+                      "diagram": {
+                        "nodes": [
+                          {
+                            "id": "stop",
+                            "kind": "terminal",
+                            "x": 60,
+                            "y": 40,
+                            "config": {
+                              "item": "stop"
+                            }
+                          },
+                          {
+                            "id": "yes",
+                            "kind": "const",
+                            "x": 60,
+                            "y": 110,
+                            "config": {
+                              "type": {
+                                "k": "bool"
+                              },
+                              "value": true
+                            }
+                          }
+                        ],
+                        "wires": [
+                          {
+                            "id": "w1",
+                            "from": {
+                              "node": "@in",
+                              "port": "tun:n"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:n2"
+                            }
+                          },
+                          {
+                            "id": "w2",
+                            "from": {
+                              "node": "yes",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:stop"
+                            }
+                          }
+                        ],
+                        "notes": []
+                      }
+                    },
+                    {
+                      "id": "f1",
+                      "events": [],
+                      "isTimeout": true,
+                      "diagram": {
+                        "nodes": [
+                          {
+                            "id": "inc",
+                            "kind": "num.inc",
+                            "x": 60,
+                            "y": 40,
+                            "config": {}
+                          },
+                          {
+                            "id": "no",
+                            "kind": "const",
+                            "x": 60,
+                            "y": 110,
+                            "config": {
+                              "type": {
+                                "k": "bool"
+                              },
+                              "value": false
+                            }
+                          }
+                        ],
+                        "wires": [
+                          {
+                            "id": "w1",
+                            "from": {
+                              "node": "@in",
+                              "port": "tun:n"
+                            },
+                            "to": {
+                              "node": "inc",
+                              "port": "x"
+                            }
+                          },
+                          {
+                            "id": "w2",
+                            "from": {
+                              "node": "inc",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:n2"
+                            }
+                          },
+                          {
+                            "id": "w3",
+                            "from": {
+                              "node": "no",
+                              "port": "value"
+                            },
+                            "to": {
+                              "node": "@out",
+                              "port": "tun:stop"
+                            }
+                          }
+                        ],
+                        "notes": []
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "ge",
+                  "kind": "cmp.ge",
+                  "x": 440,
+                  "y": 160,
+                  "config": {}
+                },
+                {
+                  "id": "or",
+                  "kind": "bool.or",
+                  "x": 520,
+                  "y": 100,
+                  "config": {}
+                },
+                {
+                  "id": "ticks",
+                  "kind": "terminal",
+                  "x": 600,
+                  "y": 40,
+                  "config": {
+                    "item": "ticks"
+                  }
+                }
+              ],
+              "wires": [
+                {
+                  "id": "w1",
+                  "from": {
+                    "node": "ms",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "E",
+                    "port": "timeout"
+                  }
+                },
+                {
+                  "id": "w2",
+                  "from": {
+                    "node": "@in",
+                    "port": "sr:n"
+                  },
+                  "to": {
+                    "node": "E",
+                    "port": "tun:n"
+                  }
+                },
+                {
+                  "id": "w3",
+                  "from": {
+                    "node": "E",
+                    "port": "tun:n2"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "sr:n"
+                  }
+                },
+                {
+                  "id": "w4",
+                  "from": {
+                    "node": "E",
+                    "port": "tun:n2"
+                  },
+                  "to": {
+                    "node": "ge",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w5",
+                  "from": {
+                    "node": "@in",
+                    "port": "tun:lim"
+                  },
+                  "to": {
+                    "node": "ge",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w6",
+                  "from": {
+                    "node": "E",
+                    "port": "tun:stop"
+                  },
+                  "to": {
+                    "node": "or",
+                    "port": "a"
+                  }
+                },
+                {
+                  "id": "w7",
+                  "from": {
+                    "node": "ge",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "or",
+                    "port": "b"
+                  }
+                },
+                {
+                  "id": "w8",
+                  "from": {
+                    "node": "or",
+                    "port": "value"
+                  },
+                  "to": {
+                    "node": "@out",
+                    "port": "stop"
+                  }
+                },
+                {
+                  "id": "w9",
+                  "from": {
+                    "node": "E",
+                    "port": "tun:n2"
+                  },
+                  "to": {
+                    "node": "ticks",
+                    "port": "value"
+                  }
+                }
+              ],
+              "notes": []
+            }
+          }
+        ]
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": {
+          "node": "zero",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "sr:n"
+        }
+      },
+      {
+        "id": "w2",
+        "from": {
+          "node": "limit",
+          "port": "value"
+        },
+        "to": {
+          "node": "L",
+          "port": "tun:lim"
+        }
+      }
+    ],
+    "notes": []
+  },
+  "connector": {
+    "inputs": [
+      "stop",
+      "limit"
+    ],
+    "outputs": [
+      "ticks"
+    ]
+  },
+  "icon": {
+    "text": "Event Loop",
+    "glyph": "loop"
+  }
+}
